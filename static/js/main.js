@@ -30,4 +30,38 @@ document.addEventListener('DOMContentLoaded', () => {
   // Set current year in footer
   const yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Global Loader Logic
+  const globalLoader = document.getElementById('global-loader');
+  if (globalLoader) {
+    // Hide loader when coming back from history cache (bfcache)
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        globalLoader.classList.remove('active');
+      }
+    });
+
+    // Show loader on link clicks
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const isExternal = this.target === '_blank';
+        const isHash = this.href.includes('#') && this.pathname === window.location.pathname;
+        const isDownload = this.hasAttribute('download');
+        const isJs = this.href.startsWith('javascript:');
+        const isModified = e.ctrlKey || e.metaKey || e.shiftKey;
+
+        // Only show loader for normal, same-tab page navigations
+        if (!isExternal && !isHash && !isDownload && !isJs && !isModified && this.href) {
+          globalLoader.classList.add('active');
+        }
+      });
+    });
+
+    // Show loader on form submissions
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', () => {
+        globalLoader.classList.add('active');
+      });
+    });
+  }
 });

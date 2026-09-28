@@ -13,9 +13,62 @@
 <meta name="google-site-verification" content="gSAajwAjVubEhIEQJK6pklvLvGY2pnjoJkdVvfxAgA0" />
 <link rel="icon" href="{% static 'img/logo-symbol.png' %}">
 <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<style>
+/* ---- Global Loader ---- */
+.global-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.global-loader.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.loader-container {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loader-spinner {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--line);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.loader-logo {
+  width: 34px;
+  height: auto;
+  border-radius: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.9); opacity: 0.8; } }
+</style>
 {% block extra_head %}{% endblock %}
 </head>
 <body>
+
+<!-- Global Loader -->
+<div id="global-loader" class="global-loader">
+  <div class="loader-container">
+    <div class="loader-spinner"></div>
+    <img src="{% static 'img/logo-symbol.png' %}" alt="Carregando..." class="loader-logo">
+  </div>
+</div>
 
 {% include 'includes/nav.html' %}
 
@@ -24,6 +77,33 @@
 {% include 'includes/footer.html' %}
 
 <script src="{% static 'js/main.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const globalLoader = document.getElementById('global-loader');
+    if (globalLoader) {
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) globalLoader.classList.remove('active');
+      });
+      document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const isExternal = this.target === '_blank';
+          const isHash = this.href.includes('#') && this.pathname === window.location.pathname;
+          const isDownload = this.hasAttribute('download');
+          const isJs = this.href.startsWith('javascript:');
+          const isModified = e.ctrlKey || e.metaKey || e.shiftKey;
+          if (!isExternal && !isHash && !isDownload && !isJs && !isModified && this.href) {
+            globalLoader.classList.add('active');
+          }
+        });
+      });
+      document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', () => {
+          globalLoader.classList.add('active');
+        });
+      });
+    }
+  });
+</script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>
