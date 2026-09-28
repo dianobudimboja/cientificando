@@ -15,41 +15,183 @@
       </div>
     </div>
     <div class="hero-visual reveal in">
-      <svg viewBox="0 0 480 480" width="100%" height="100%" aria-hidden="true" role="img" aria-label="Motivo orbital inspirado no símbolo da Cientificando">
+      <svg viewBox="0 0 480 480" width="100%" height="100%" aria-hidden="true" role="img" aria-label="Motivo orbital Cientificando">
         <defs>
           <linearGradient id="goldline" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#c9a227" stop-opacity="0.9"/>
             <stop offset="1" stop-color="#c9a227" stop-opacity="0.15"/>
           </linearGradient>
         </defs>
+
+        <!-- ═══ FUNDO: código a deslizar + engrenagens ═══ -->
+
+        <!-- Código a subir suavemente (coluna esquerda) -->
+        <g opacity="0.07" font-family="'JetBrains Mono', monospace" font-size="9" fill="#b7bcc4">
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -260" dur="30s" repeatCount="indefinite"/>
+          <text x="30" y="60">def build(self):</text>
+          <text x="30" y="78">  self.engine.start()</text>
+          <text x="30" y="96">  return Pipeline()</text>
+          <text x="30" y="114">import torch, os</text>
+          <text x="30" y="132">model = Sequential()</text>
+          <text x="30" y="150">optimizer.step()</text>
+          <text x="30" y="168">loss = criterion(y)</text>
+          <text x="30" y="186">data.transform()</text>
+          <text x="30" y="204">api.deploy(prod)</text>
+          <text x="30" y="222">class Agent(nn):</text>
+          <text x="30" y="240">  predict(input)</text>
+          <text x="30" y="258">  return output</text>
+          <text x="30" y="320">def build(self):</text>
+          <text x="30" y="338">  self.engine.start()</text>
+          <text x="30" y="356">  return Pipeline()</text>
+          <text x="30" y="374">import torch, os</text>
+          <text x="30" y="392">model = Sequential()</text>
+          <text x="30" y="410">optimizer.step()</text>
+          <text x="30" y="428">loss = criterion(y)</text>
+          <text x="30" y="446">data.transform()</text>
+          <text x="30" y="464">api.deploy(prod)</text>
+          <text x="30" y="482">class Agent(nn):</text>
+          <text x="30" y="500">  predict(input)</text>
+          <text x="30" y="518">  return output</text>
+        </g>
+
+        <!-- Código a descer suavemente (coluna direita) -->
+        <g opacity="0.06" font-family="'JetBrains Mono', monospace" font-size="8" fill="#c9a227">
+          <animateTransform attributeName="transform" type="translate" from="0 -260" to="0 0" dur="35s" repeatCount="indefinite"/>
+          <text x="370" y="60">git push origin</text>
+          <text x="370" y="78">npm run build</text>
+          <text x="370" y="96">docker compose up</text>
+          <text x="370" y="114">SELECT * FROM</text>
+          <text x="370" y="132">async fetch(url)</text>
+          <text x="370" y="150">render(template)</text>
+          <text x="370" y="168">jwt.verify(token)</text>
+          <text x="370" y="186">nginx.conf reload</text>
+          <text x="370" y="204">pytest --cov=src</text>
+          <text x="370" y="222">kubectl apply -f</text>
+          <text x="370" y="240">redis.cache.set()</text>
+          <text x="370" y="258">migrate --run</text>
+          <text x="370" y="320">git push origin</text>
+          <text x="370" y="338">npm run build</text>
+          <text x="370" y="356">docker compose up</text>
+          <text x="370" y="374">SELECT * FROM</text>
+          <text x="370" y="392">async fetch(url)</text>
+          <text x="370" y="410">render(template)</text>
+          <text x="370" y="428">jwt.verify(token)</text>
+          <text x="370" y="446">nginx.conf reload</text>
+          <text x="370" y="464">pytest --cov=src</text>
+          <text x="370" y="482">kubectl apply -f</text>
+          <text x="370" y="500">redis.cache.set()</text>
+          <text x="370" y="518">migrate --run</text>
+        </g>
+
+        <!-- Engrenagem grande (inferior direito) — dentes reais -->
+        <g opacity="0.06">
+          <animateTransform attributeName="transform" type="rotate" from="0 390 390" to="360 390 390" dur="40s" repeatCount="indefinite"/>
+          <path d="M390,348 L385,348 L383,340 L380,340 L378,348 L373,348 L373,348 A42,42 0 0,0 360,354 L356,350 L354,352 L349,346 L345,350 L350,356 L348,358 A42,42 0 0,0 348,373 L340,373 L340,378 L340,380 L340,383 L348,385 L348,390 A42,42 0 0,0 348,395 L340,397 L340,400 L340,403 L348,405 A42,42 0 0,0 348,418 L342,420 L344,424 L338,428 L342,432 L348,426 L350,428 A42,42 0 0,0 360,436 L358,442 L362,444 L360,450 L365,448 L367,442 A42,42 0 0,0 378,448 L378,456 L383,456 L385,448 A0,0 0 0,0 390,448 L395,448 L397,456 L402,456 L402,448 A42,42 0 0,0 413,444 L418,450 L422,446 L418,440 A42,42 0 0,0 428,432 L434,436 L438,432 L432,426 A42,42 0 0,0 438,416 L446,418 L446,413 L438,410 A42,42 0 0,0 438,395 L448,395 L448,390 L448,385 L438,385 A42,42 0 0,0 436,373 L444,369 L442,365 L434,369 A42,42 0 0,0 428,358 L432,352 L428,350 L424,356 A42,42 0 0,0 413,350 L415,342 L410,340 L408,348 A42,42 0 0,0 395,348 Z" fill="none" stroke="#b7bcc4" stroke-width="1"/>
+          <circle cx="390" cy="390" r="18" fill="none" stroke="#b7bcc4" stroke-width="1"/>
+          <circle cx="390" cy="390" r="6" fill="none" stroke="#b7bcc4" stroke-width="0.8"/>
+        </g>
+
+        <!-- Engrenagem média (encaixa na grande) — roda no sentido oposto -->
+        <g opacity="0.05">
+          <animateTransform attributeName="transform" type="rotate" from="360 340 355" to="0 340 355" dur="26s" repeatCount="indefinite"/>
+          <path d="M340,325 L336,325 L334,319 L331,319 L329,325 A30,30 0 0,0 318,330 L314,325 L311,327 L315,333 A30,30 0 0,0 312,344 L306,343 L305,346 L311,348 A30,30 0 0,0 311,355 L305,358 L306,361 L312,359 A30,30 0 0,0 315,370 L310,375 L313,377 L318,372 A30,30 0 0,0 329,378 L329,384 L334,384 L336,378 A0,0 0 0,0 340,378 L344,378 L346,384 L351,384 L351,378 A30,30 0 0,0 362,372 L367,377 L370,375 L365,370 A30,30 0 0,0 368,359 L374,361 L375,358 L369,355 A30,30 0 0,0 369,348 L375,346 L374,343 L368,344 A30,30 0 0,0 365,333 L370,327 L367,325 L362,330 A30,30 0 0,0 351,325 L351,319 L346,319 L344,325 Z" fill="none" stroke="#c9a227" stroke-width="0.8"/>
+          <circle cx="340" cy="355" r="12" fill="none" stroke="#c9a227" stroke-width="0.8"/>
+          <circle cx="340" cy="355" r="4" fill="none" stroke="#c9a227" stroke-width="0.6"/>
+        </g>
+
+        <!-- Engrenagem pequena (superior esquerdo) -->
+        <g opacity="0.04">
+          <animateTransform attributeName="transform" type="rotate" from="360 75 75" to="0 75 75" dur="22s" repeatCount="indefinite"/>
+          <path d="M75,50 L72,50 L70,45 L68,45 L66,50 A25,25 0 0,0 57,55 L53,51 L51,53 L55,57 A25,25 0 0,0 50,66 L45,65 L44,68 L49,70 A25,25 0 0,0 49,80 L44,82 L45,85 L50,84 A25,25 0 0,0 55,93 L51,97 L53,99 L57,95 A25,25 0 0,0 66,100 L68,105 L70,105 L72,100 A0,0 0 0,0 75,100 L78,100 L80,105 L82,105 L84,100 A25,25 0 0,0 93,95 L97,99 L99,97 L95,93 A25,25 0 0,0 100,84 L105,85 L106,82 L101,80 A25,25 0 0,0 101,70 L106,68 L105,65 L100,66 A25,25 0 0,0 95,57 L99,53 L97,51 L93,55 A25,25 0 0,0 84,50 L82,45 L80,45 L78,50 Z" fill="none" stroke="#c9a227" stroke-width="0.8"/>
+          <circle cx="75" cy="75" r="10" fill="none" stroke="#c9a227" stroke-width="0.8"/>
+          <circle cx="75" cy="75" r="3" fill="none" stroke="#c9a227" stroke-width="0.5"/>
+        </g>
+
+        <!-- ═══ FIM DO FUNDO ═══ -->
+
+        <!-- Círculo exterior — roda lentamente no sentido horário -->
         <g fill="none" stroke-width="1">
+          <animateTransform attributeName="transform" type="rotate" from="0 240 240" to="360 240 240" dur="80s" repeatCount="indefinite"/>
           <circle cx="240" cy="240" r="190" stroke="var(--line-dark)"/>
+        </g>
+
+        <!-- Círculo segundo — roda no sentido anti-horário -->
+        <g fill="none" stroke-width="1">
+          <animateTransform attributeName="transform" type="rotate" from="0 240 240" to="-360 240 240" dur="55s" repeatCount="indefinite"/>
           <circle cx="240" cy="240" r="150" stroke="var(--line-dark)"/>
+        </g>
+
+        <!-- Círculo dourado — roda no sentido horário -->
+        <g fill="none" stroke-width="1">
+          <animateTransform attributeName="transform" type="rotate" from="0 240 240" to="360 240 240" dur="35s" repeatCount="indefinite"/>
           <circle cx="240" cy="240" r="110" stroke="url(#goldline)"/>
+        </g>
+
+        <!-- Círculo interior — roda rápido no sentido anti-horário -->
+        <g fill="none" stroke-width="1">
+          <animateTransform attributeName="transform" type="rotate" from="0 240 240" to="-360 240 240" dur="22s" repeatCount="indefinite"/>
           <circle cx="240" cy="240" r="70" stroke="var(--line-dark)"/>
         </g>
-        <line x1="240" y1="50" x2="240" y2="430" stroke="var(--line-dark)" stroke-width="1"/>
-        <line x1="50" y1="240" x2="430" y2="240" stroke="var(--line-dark)" stroke-width="1"/>
-        <g fill="#c9a227">
-          <circle cx="240" cy="50"><animate attributeName="r" values="3;4.5;3" dur="4s" repeatCount="indefinite"/></circle>
-          <circle cx="240" cy="430" r="3"/>
-        </g>
-        <g fill="#b7bcc4">
-          <circle cx="50" cy="240" r="3"/>
-          <circle cx="430" cy="240" r="3"/>
-          <circle cx="350" cy="130" r="3.5"/>
-          <circle cx="130" cy="350" r="3.5"/>
-        </g>
-        <circle cx="240" cy="240" r="4" fill="#fff"/>
+
+        <!-- Eixos cruciformes -->
+        <line x1="240" y1="50" x2="240" y2="430" stroke="var(--line-dark)" stroke-width="1" opacity="0.5"/>
+        <line x1="50" y1="240" x2="430" y2="240" stroke="var(--line-dark)" stroke-width="1" opacity="0.5"/>
+
+        <!-- Pontos dourados orbitantes -->
+        <circle r="4" fill="#c9a227">
+          <animateMotion dur="80s" repeatCount="indefinite">
+            <mpath href="#orbit-190"/>
+          </animateMotion>
+        </circle>
+        <circle r="3.5" fill="#c9a227" opacity="0.9">
+          <animateMotion dur="35s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
+            <mpath href="#orbit-110"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Pontos prata orbitantes -->
+        <circle r="3" fill="#b7bcc4">
+          <animateMotion dur="55s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
+            <mpath href="#orbit-150"/>
+          </animateMotion>
+        </circle>
+        <circle r="2.5" fill="#b7bcc4" opacity="0.8">
+          <animateMotion dur="22s" repeatCount="indefinite">
+            <mpath href="#orbit-70"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Caminhos das órbitas -->
+        <path id="orbit-190" d="M240,50 A190,190 0 1,1 239.99,50" fill="none" stroke="none"/>
+        <path id="orbit-150" d="M240,90 A150,150 0 1,1 239.99,90" fill="none" stroke="none"/>
+        <path id="orbit-110" d="M240,130 A110,110 0 1,1 239.99,130" fill="none" stroke="none"/>
+        <path id="orbit-70"  d="M240,170 A70,70 0 1,1 239.99,170" fill="none" stroke="none"/>
+
+        <!-- Ponto central pulsante -->
+        <circle cx="240" cy="240" r="5" fill="#fff">
+          <animate attributeName="opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="r" values="4;6;4" dur="3s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Etiquetas minimalistas de áreas tecnológicas -->
+        <text x="240" y="42" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="0.08em" text-transform="uppercase" fill="#c9a227" opacity="0.7">SOFTWARE</text>
+        <text x="390" y="244" text-anchor="start" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="0.08em" fill="#b7bcc4" opacity="0.6">IA</text>
+        <text x="52" y="244" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="0.08em" fill="#b7bcc4" opacity="0.6">DADOS</text>
+        <text x="240" y="444" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="0.08em" fill="#c9a227" opacity="0.5">INVESTIGAÇÃO</text>
       </svg>
     </div>
-  </div>
+
+
   <div class="container">
     <p class="philosophy-strip">
       {% for word in SITE_PHILOSOPHY %}<span class="word">{{ word }}</span>{% if not forloop.last %}<span class="sep">·</span>{% endif %}{% endfor %}
     </p>
   </div>
 </section>
+
+
+
+
 
 <section class="section">
   <div class="container">
@@ -154,11 +296,66 @@
 </section>
 
 {% if site_settings.metrics %}
-<section class="section section-dark">
-  <div class="container">
+<section class="section section-dark" style="position:relative;overflow:hidden;">
+
+  <!-- Fundo animado da secção Resultados -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- Código a deslizar -->
+    <g opacity="0.06" font-family="'JetBrains Mono', monospace" font-size="10" fill="#b7bcc4">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -200" dur="25s" repeatCount="indefinite"/>
+      <text x="5%" y="30">model.fit(X, y)</text>
+      <text x="5%" y="54">accuracy: 0.97</text>
+      <text x="5%" y="78">deploy --prod</text>
+      <text x="5%" y="102">SELECT COUNT(*)</text>
+      <text x="5%" y="126">pipeline.run()</text>
+      <text x="5%" y="150">git merge main</text>
+      <text x="5%" y="230">model.fit(X, y)</text>
+      <text x="5%" y="254">accuracy: 0.97</text>
+      <text x="5%" y="278">deploy --prod</text>
+      <text x="5%" y="302">SELECT COUNT(*)</text>
+      <text x="5%" y="326">pipeline.run()</text>
+      <text x="5%" y="350">git merge main</text>
+    </g>
+    <g opacity="0.05" font-family="'JetBrains Mono', monospace" font-size="9" fill="#c9a227">
+      <animateTransform attributeName="transform" type="translate" from="0 -200" to="0 0" dur="30s" repeatCount="indefinite"/>
+      <text x="80%" y="40">return results</text>
+      <text x="80%" y="64">loss = 0.003</text>
+      <text x="80%" y="88">epochs: 100</text>
+      <text x="80%" y="112">batch_size=32</text>
+      <text x="80%" y="136">torch.save()</text>
+      <text x="80%" y="160">api.response()</text>
+      <text x="80%" y="240">return results</text>
+      <text x="80%" y="264">loss = 0.003</text>
+      <text x="80%" y="288">epochs: 100</text>
+      <text x="80%" y="312">batch_size=32</text>
+      <text x="80%" y="336">torch.save()</text>
+      <text x="80%" y="360">api.response()</text>
+    </g>
+    <!-- Engrenagem com dentes reais (canto direito) -->
+    <g opacity="0.05">
+      <animateTransform attributeName="transform" type="rotate" from="0 900 200" to="360 900 200" dur="35s" repeatCount="indefinite"/>
+      <path d="M900,158 L896,158 L894,151 L891,151 L889,158 A42,42 0 0,0 876,164 L872,159 L869,161 L873,167 A42,42 0 0,0 868,178 L861,177 L860,180 L867,182 A42,42 0 0,0 867,192 L860,195 L861,198 L868,196 A42,42 0 0,0 873,207 L868,212 L871,214 L876,209 A42,42 0 0,0 889,215 L889,222 L894,222 L896,215 A0,0 0 0,0 900,215 L904,215 L906,222 L911,222 L911,215 A42,42 0 0,0 924,209 L929,214 L932,212 L927,207 A42,42 0 0,0 932,196 L939,198 L940,195 L933,192 A42,42 0 0,0 933,182 L940,180 L939,177 L932,178 A42,42 0 0,0 927,167 L932,161 L929,159 L924,164 A42,42 0 0,0 911,158 L911,151 L906,151 L904,158 Z" fill="none" stroke="#c9a227" stroke-width="0.8"/>
+      <circle cx="900" cy="200" r="18" fill="none" stroke="#c9a227" stroke-width="0.8"/>
+      <circle cx="900" cy="200" r="6" fill="none" stroke="#c9a227" stroke-width="0.5"/>
+    </g>
+
+    <!-- Engrenagem menor encaixada (ao lado) -->
+    <g opacity="0.04">
+      <animateTransform attributeName="transform" type="rotate" from="360 855 170" to="0 855 170" dur="22s" repeatCount="indefinite"/>
+      <path d="M855,145 L852,145 L851,140 L849,140 L847,145 A25,25 0 0,0 839,150 L835,146 L833,148 L837,152 A25,25 0 0,0 832,161 L827,160 L826,163 L831,165 A25,25 0 0,0 831,175 L826,177 L827,180 L832,179 A25,25 0 0,0 837,188 L833,192 L835,194 L839,190 A25,25 0 0,0 847,195 L849,200 L851,200 L852,195 A0,0 0 0,0 855,195 L858,195 L860,200 L862,200 L863,195 A25,25 0 0,0 871,190 L875,194 L877,192 L873,188 A25,25 0 0,0 878,179 L883,180 L884,177 L879,175 A25,25 0 0,0 879,165 L884,163 L883,160 L878,161 A25,25 0 0,0 873,152 L877,148 L875,146 L871,150 A25,25 0 0,0 863,145 L862,140 L860,140 L858,145 Z" fill="none" stroke="#b7bcc4" stroke-width="0.6"/>
+      <circle cx="855" cy="170" r="10" fill="none" stroke="#b7bcc4" stroke-width="0.6"/>
+    </g>
+
+    <!-- Bolinha dourada a orbitar à volta da engrenagem grande -->
+    <circle r="3" fill="#c9a227" opacity="0.15">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M900,152 A48,48 0 1,1 899.99,152"/>
+    </circle>
+  </svg>
+
+  <div class="container" style="position:relative;z-index:1;">
     <div class="section-head"><div><span class="eyebrow">Resultados</span><h2 style="margin-top:14px; color:#fff;">De ideias a resultados.</h2></div></div>
   </div>
-  <div class="container">
+  <div class="container" style="position:relative;z-index:1;">
     <div class="stats reveal">
       {% for label, value in site_settings.metrics %}
       <div class="stat"><div class="num">{{ value }}</div><div class="label">{{ label }}</div></div>
