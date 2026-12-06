@@ -1,0 +1,15 @@
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--r-md);
+  background: var(--navy-900);
+  color: #fff;
+  font: 600 15px var(--display);
+  text-decoration: none;
+}
+.skip:focus {
+  top: 12px;
+}

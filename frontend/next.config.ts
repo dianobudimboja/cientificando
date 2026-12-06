@@ -1,0 +1,84 @@
+import type { NextConfig } from "next";
+
+const emDesenvolvimento = process.env.NODE_ENV !== "production";
+const apiUrl = new URL(process.env.API_URL ?? "http://localhost:8000");
+
+/** Imagens: Cloudinary (produção) e o próprio backend (media em desenvolvimento). */
+const origensDeImagem = ["https://res.cloudinary.com", apiUrl.origin];
+
+const csp = [
+  "default-src 'self'",
+  // Next.js injecta scripts inline de hidratação; nonces obrigariam a renderização dinâmica (sem SSG).
+  `script-src 'self' 'unsafe-inline'${emDesenvolvimento ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${origensDeImagem.join(" ")}`,
+  "font-src 'self'",
+  `connect-src 'self' https://challenges.cloudflare.com${emDesenvolvimento ? " ws:" : ""}`,
+  "frame-src https://challenges.cloudflare.com",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  ...(emDesenvolvimento ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const cabecalhosDeSeguranca = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
+const config: NextConfig = {
+  trailingSlash: true,
+  poweredByHeader: false,
+  reactStrictMode: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      {
+        protocol: apiUrl.protocol.replace(":", "") as "http" | "https",
+        hostname: apiUrl.hostname,
+        port: apiUrl.port,
+        pathname: "/media/**",
+      },
+    ],
+    // Em desenvolvimento o backend corre em localhost (IP privado).
+    dangerouslyAllowLocalIP: emDesenvolvimento,
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: cabecalhosDeSeguranca }];
+  },
+  async redirects() {
+    // 02 §5: URLs do site anterior.
+    const permanente = (source: string, destination: string) => ({
+      source,
+      destination,
+      permanent: true,
+    });
+    return [
+      permanente("/sobre/", "/organizacao/"),
+      permanente("/servicos/", "/solucoes/"),
+      permanente("/ia/", "/solucoes/inteligencia-artificial/"),
+      permanente("/investigacao/", "/conhecimento/#investigacao"),
+      permanente("/divulgacao/", "/conhecimento/"),
+      permanente("/insights/", "/conhecimento/"),
+      permanente("/insights/:slug/", "/conhecimento/artigos/:slug/"),
+      permanente("/projectos/", "/portfolio/"),
+      permanente("/projectos/:slug/", "/portfolio/:slug/"),
+      permanente("/equipa/", "/organizacao/equipa/"),
+      permanente("/equipa/:slug/", "/organizacao/equipa/"),
+      permanente("/carreiras/", "/organizacao/colaborar/"),
+      permanente("/contacto/obrigado/", "/contacto/enviado/"),
+    ];
+  },
+};
+
+export default config;

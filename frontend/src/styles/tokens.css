@@ -1,0 +1,44 @@
+/* Design tokens v3 — valores copiados de docs/site/referencia-visual/site.css (normativo, 07 §2). */
+:root {
+  /* cor */
+  --navy-950: #0a1428;
+  --navy-900: #0e1b33;
+  --navy-800: #13254a;
+  --navy-700: #1c3157;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-300: #8fb4ff;
+  --blue-50: #eef4ff;
+  --ink: #1f2a3d;
+  --ink-2: #3a4458;
+  --slate: #5b6577;
+  --slate-300: #8a94a6;
+  --paper: #ffffff;
+  --mist: #f4f6fa;
+  --mist-2: #edf1f6;
+  --line: #dce2ea;
+  --line-2: #e8ecf2;
+  --on-dark: #c9d3e3;
+  --line-dark: rgb(255 255 255 / 0.12);
+  --grid-dark: rgb(255 255 255 / 0.05);
+  --grid-light: rgb(14 27 51 / 0.045);
+  --ok: #15803d;
+  --erro: #b42318;
+
+  /* tipo (as famílias vêm do next/font/local) */
+  --display: var(--font-display), "Space Grotesk", Arial, sans-serif;
+  --body: var(--font-body), "Inter", Arial, sans-serif;
+
+  /* espaço e forma */
+  --container: 1240px;
+  --gutter: clamp(20px, 4.5vw, 56px);
+  --section: clamp(80px, 4rem + 6vw, 152px);
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* alturas fixas do topo (sticky) */
+  --hdr: 76px;
+}

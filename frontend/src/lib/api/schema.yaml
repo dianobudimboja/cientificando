@@ -9,8 +9,6 @@ paths:
   /api/v1/areas/:
     get:
       operationId: areas_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - areas
       security:
@@ -27,8 +25,6 @@ paths:
   /api/v1/areas/{slug}/:
     get:
       operationId: areas_retrieve
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       parameters:
       - in: path
         name: slug
@@ -49,8 +45,6 @@ paths:
   /api/v1/artigos/:
     get:
       operationId: artigos_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       parameters:
       - in: query
         name: categoria
@@ -77,8 +71,6 @@ paths:
   /api/v1/artigos/{slug}/:
     get:
       operationId: artigos_retrieve
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       parameters:
       - in: path
         name: slug
@@ -99,8 +91,6 @@ paths:
   /api/v1/categorias/:
     get:
       operationId: categorias_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - categorias
       security:
@@ -151,8 +141,6 @@ paths:
   /api/v1/contactos/tipos/:
     get:
       operationId: contactos_tipos_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - contactos
       security:
@@ -169,8 +157,6 @@ paths:
   /api/v1/institucional/:
     get:
       operationId: institucional_retrieve
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - institucional
       security:
@@ -185,8 +171,6 @@ paths:
   /api/v1/investigacao/:
     get:
       operationId: investigacao_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - investigacao
       security:
@@ -203,8 +187,6 @@ paths:
   /api/v1/mapa-do-site/:
     get:
       operationId: mapa_do_site_retrieve
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - mapa-do-site
       security:
@@ -219,8 +201,6 @@ paths:
   /api/v1/membros/:
     get:
       operationId: membros_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - membros
       security:
@@ -237,8 +217,6 @@ paths:
   /api/v1/organizacao/:
     get:
       operationId: organizacao_retrieve
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - organizacao
       security:
@@ -253,8 +231,6 @@ paths:
   /api/v1/paginas-legais/{slug}/:
     get:
       operationId: paginas_legais_retrieve
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       parameters:
       - in: path
         name: slug
@@ -275,8 +251,6 @@ paths:
   /api/v1/participacoes/:
     get:
       operationId: participacoes_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       parameters:
       - in: query
         name: projecto
@@ -299,8 +273,6 @@ paths:
   /api/v1/projectos/:
     get:
       operationId: projectos_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       parameters:
       - in: query
         name: area
@@ -311,6 +283,7 @@ paths:
         name: destaque
         schema:
           type: boolean
+        description: Só projectos em destaque
       tags:
       - projectos
       security:
@@ -320,9 +293,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ListaProjectos'
+                $ref: '#/components/schemas/ListaProjectos'
           description: ''
   /api/v1/projectos/{slug}/:
     get:
@@ -350,8 +321,6 @@ paths:
   /api/v1/videos/:
     get:
       operationId: videos_list
-      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
-        vem do middleware).
       tags:
       - videos
       security:
@@ -402,10 +371,13 @@ components:
           maximum: 32767
           minimum: 0
       required:
-      - entregaveis
-      - icone
+      - slug
       - nome
+      - icone
       - resumo
+      - entregaveis
+      - pagina_propria
+      - ordem
     AreaColaboracao:
       type: object
       properties:
@@ -418,6 +390,7 @@ components:
           maxLength: 220
       required:
       - nome
+      - descricao
     AreaDetalhe:
       type: object
       properties:
@@ -465,11 +438,16 @@ components:
           items:
             $ref: '#/components/schemas/ProjectoResumo'
       required:
-      - entregaveis
-      - icone
+      - slug
       - nome
-      - projectos
+      - icone
       - resumo
+      - entregaveis
+      - pagina_propria
+      - ordem
+      - descricao
+      - seo_descricao
+      - projectos
     AreaFuncionalEnum:
       enum:
       - direccao
@@ -494,9 +472,9 @@ components:
           - $ref: '#/components/schemas/IconeEnum'
           title: Ícone
       required:
+      - nome
       - descricao
       - icone
-      - nome
     AreaResumo:
       type: object
       properties:
@@ -515,8 +493,9 @@ components:
           - $ref: '#/components/schemas/IconeEnum'
           title: Ícone
       required:
-      - icone
+      - slug
       - nome
+      - icone
     ArtigoDetalhe:
       type: object
       properties:
@@ -568,14 +547,17 @@ components:
             $ref: '#/components/schemas/ArtigoResumo'
           readOnly: true
       required:
-      - autor
-      - capa
-      - categoria
-      - corpo
-      - relacionados
-      - resumo
-      - tempo_leitura
+      - slug
       - titulo
+      - resumo
+      - categoria
+      - autor
+      - publicado_em
+      - tempo_leitura
+      - capa
+      - corpo
+      - seo_descricao
+      - relacionados
     ArtigoResumo:
       type: object
       properties:
@@ -615,12 +597,14 @@ components:
           - type: 'null'
           readOnly: true
       required:
-      - autor
-      - capa
-      - categoria
-      - resumo
-      - tempo_leitura
+      - slug
       - titulo
+      - resumo
+      - categoria
+      - autor
+      - publicado_em
+      - tempo_leitura
+      - capa
     Assinaturas:
       type: object
       properties:
@@ -640,8 +624,8 @@ components:
         nome:
           type: string
       required:
-      - nome
       - slug
+      - nome
     BlankEnum:
       enum:
       - ''
@@ -663,6 +647,8 @@ components:
           maxLength: 60
       required:
       - tipo
+      - url
+      - identificador
     Categoria:
       type: object
       properties:
@@ -677,6 +663,7 @@ components:
           type: string
           maxLength: 60
       required:
+      - slug
       - nome
     EntradaMapa:
       type: object
@@ -687,8 +674,8 @@ components:
           type: string
           format: date-time
       required:
-      - actualizado_em
       - slug
+      - actualizado_em
     EscalaFase:
       type: object
       properties:
@@ -697,8 +684,8 @@ components:
         rotulo:
           type: string
       required:
-      - rotulo
       - valor
+      - rotulo
     EstadoMarcoEnum:
       enum:
       - concluido
@@ -798,10 +785,10 @@ components:
         alt:
           type: string
       required:
-      - alt
-      - altura
-      - largura
       - url
+      - largura
+      - altura
+      - alt
     Institucional:
       type: object
       properties:
@@ -822,10 +809,10 @@ components:
           items:
             $ref: '#/components/schemas/AreaColaboracao'
       required:
-      - areas_colaboracao
+      - principios
       - metodo
       - padroes
-      - principios
+      - areas_colaboracao
     Link:
       type: object
       properties:
@@ -843,9 +830,9 @@ components:
           type: string
       required:
       - rotulo
+      - url
       - tipo
       - tipo_rotulo
-      - url
     ListaProjectos:
       type: object
       properties:
@@ -884,9 +871,9 @@ components:
             $ref: '#/components/schemas/EntradaMapa'
       required:
       - areas
+      - projectos
       - artigos
       - paginas_legais
-      - projectos
     Marco:
       type: object
       properties:
@@ -912,8 +899,11 @@ components:
           - type: string
             maxLength: 0
       required:
-      - estado_rotulo
       - titulo
+      - estado
+      - estado_rotulo
+      - data
+      - evidencia_url
     Membro:
       type: object
       description: 'Não existe o campo «cargo»: só áreas funcionais e contributo (§7).'
@@ -963,11 +953,15 @@ components:
           - type: string
             maxLength: 0
       required:
+      - slug
+      - nome
+      - iniciais
+      - fundador
       - areas
       - contributo
       - foto
-      - iniciais
-      - nome
+      - linkedin_url
+      - github_url
     Organizacao:
       type: object
       properties:
@@ -1035,18 +1029,21 @@ components:
           title: Verificação Google
           maxLength: 80
       required:
-      - assinaturas
-      - canais
+      - nome
       - declaracao_identidade
-      - email
-      - localizacao
+      - proposito
+      - visao
       - missao
       - missao_na_pratica
-      - proposito
       - proposta_valor
-      - visao
-      - whatsapp_numero
+      - assinaturas
+      - localizacao
+      - email
       - whatsapp_url
+      - whatsapp_numero
+      - tempo_resposta
+      - canais
+      - google_verificacao
     Padrao:
       type: object
       properties:
@@ -1062,9 +1059,9 @@ components:
           - $ref: '#/components/schemas/IconeEnum'
           title: Ícone
       required:
+      - nome
       - descricao
       - icone
-      - nome
     PaginaLegal:
       type: object
       properties:
@@ -1084,14 +1081,16 @@ components:
           type: string
           format: date
       required:
-      - actualizada_em
-      - conteudo
       - slug
       - titulo
+      - conteudo
+      - actualizada_em
     PaginatedArtigoResumoList:
       type: object
       required:
       - count
+      - next
+      - previous
       - results
       properties:
         count:
@@ -1183,13 +1182,19 @@ components:
           maxLength: 200
       required:
       - chave
+      - programa
       - organizador
+      - programa_url
+      - edicao
+      - data
       - papel
       - papel_rotulo
-      - programa
-      - programa_url
-      - projecto
+      - quem
       - quem_rotulo
+      - projecto
+      - categoria
+      - evidencia_url
+      - nota
     ParticipacaoDestaque:
       type: object
       properties:
@@ -1224,11 +1229,11 @@ components:
           title: Descrição
           maxLength: 220
       required:
-      - descricao
+      - numero
       - fase
       - fase_rotulo
       - nome
-      - numero
+      - descricao
     PedidoContactoRequest:
       type: object
       properties:
@@ -1283,9 +1288,9 @@ components:
           - $ref: '#/components/schemas/IconeEnum'
           title: Ícone
       required:
+      - titulo
       - descricao
       - icone
-      - titulo
     Principio:
       type: object
       properties:
@@ -1301,9 +1306,9 @@ components:
           - $ref: '#/components/schemas/IconeEnum'
           title: Ícone
       required:
+      - nome
       - descricao
       - icone
-      - nome
     ProjectoDetalhe:
       type: object
       properties:
@@ -1429,25 +1434,38 @@ components:
             $ref: '#/components/schemas/ProjectoResumo'
           readOnly: true
       required:
-      - area
-      - capa
-      - fase_posicao
-      - fase_rotulo
-      - links
-      - logotipo
-      - marcos
+      - slug
       - nome
-      - parceiros
-      - participacao_destaque
-      - participacoes
-      - pilares_visao
-      - relacionados
-      - responsavel_area_rotulo
-      - resumo
-      - tecnologias
       - tipo
       - tipo_rotulo
+      - etiqueta
+      - resumo
+      - area
+      - fase
+      - fase_rotulo
+      - fase_posicao
+      - fase_actualizada_em
+      - participacao_destaque
+      - logotipo
+      - capa
+      - destaque
+      - sensivel
+      - problema
+      - publico
+      - visao
+      - pilares_visao
+      - aviso_dominio_sensivel
+      - responsavel_area
+      - responsavel_area_rotulo
+      - titularidade
       - titularidade_rotulo
+      - marcos
+      - parceiros
+      - tecnologias
+      - links
+      - participacoes
+      - seo_descricao
+      - relacionados
     ProjectoRef:
       type: object
       properties:
@@ -1457,8 +1475,8 @@ components:
         nome:
           type: string
       required:
-      - nome
       - slug
+      - nome
     ProjectoResumo:
       type: object
       properties:
@@ -1520,16 +1538,22 @@ components:
           title: Domínio sensível
           description: Saúde, finanças… exige aviso (§10).
       required:
-      - area
-      - capa
-      - fase_posicao
-      - fase_rotulo
-      - logotipo
+      - slug
       - nome
-      - participacao_destaque
-      - resumo
       - tipo
       - tipo_rotulo
+      - etiqueta
+      - resumo
+      - area
+      - fase
+      - fase_rotulo
+      - fase_posicao
+      - fase_actualizada_em
+      - participacao_destaque
+      - logotipo
+      - capa
+      - destaque
+      - sensivel
     QuemParticipaEnum:
       enum:
       - organizacao
@@ -1572,9 +1596,9 @@ components:
         icone:
           type: string
       required:
-      - icone
-      - rotulo
       - valor
+      - rotulo
+      - icone
     TipoPedidoEnum:
       enum:
       - software
@@ -1605,8 +1629,8 @@ components:
         rotulo:
           type: string
       required:
-      - rotulo
       - valor
+      - rotulo
     Video:
       type: object
       properties:
@@ -1625,6 +1649,7 @@ components:
         destaque:
           type: boolean
       required:
-      - publicado_em
       - titulo
       - url_youtube
+      - publicado_em
+      - destaque

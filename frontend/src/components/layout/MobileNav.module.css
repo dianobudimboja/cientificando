@@ -1,0 +1,63 @@
+.burger {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font: 600 14px var(--display);
+  color: var(--navy-900);
+  cursor: pointer;
+}
+.burger:hover {
+  border-color: var(--navy-900);
+}
+@media (min-width: 1040px) {
+  .burger {
+    display: none;
+  }
+}
+.painel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow-y: auto;
+}
+.painel[hidden] {
+  display: none;
+}
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--hdr);
+  border-bottom: 1px solid var(--line);
+}
+.links {
+  display: grid;
+  padding-block: 16px 32px;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line-2);
+  font: 600 22px var(--display);
+  color: var(--navy-900);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.links a[aria-current="page"] {
+  color: var(--blue-700);
+}
+.rodape {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 32px;
+}

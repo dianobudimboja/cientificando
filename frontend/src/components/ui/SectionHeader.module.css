@@ -1,0 +1,19 @@
+.top {
+  display: grid;
+  gap: 28px;
+  margin-bottom: clamp(44px, 5vw, 72px);
+}
+.top :global(.h-l) {
+  max-width: 16ch;
+}
+.titulo {
+  display: grid;
+  gap: 22px;
+}
+@media (min-width: 1000px) {
+  .split {
+    grid-template-columns: 5fr 6fr;
+    align-items: end;
+    gap: 64px;
+  }
+}

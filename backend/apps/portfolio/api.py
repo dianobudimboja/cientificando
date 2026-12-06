@@ -6,7 +6,7 @@ import django_filters
 from django.contrib.postgres.aggregates import ArrayAgg
 from django.db.models import Case, Prefetch, Q, QuerySet, Subquery, Value, When
 from django.http import Http404
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -47,7 +47,7 @@ class FiltroProjectos(django_filters.FilterSet):
         fields = ["area", "destaque"]
 
 
-class ProjectosView(CachePublicoMixin, generics.ListAPIView[Projecto]):
+class ProjectosView(CachePublicoMixin, generics.GenericAPIView[Projecto]):
     serializer_class = ProjectoResumoSerializer
     filterset_class = FiltroProjectos
     pagination_class = None
@@ -55,7 +55,14 @@ class ProjectosView(CachePublicoMixin, generics.ListAPIView[Projecto]):
     def get_queryset(self) -> QuerySet[Projecto]:
         return base_projectos()
 
-    @extend_schema(operation_id="projectos_list", responses=ListaProjectosSerializer)
+    @extend_schema(
+        operation_id="projectos_list",
+        responses=ListaProjectosSerializer,
+        parameters=[
+            OpenApiParameter("area", str, description="Slug da área"),
+            OpenApiParameter("destaque", bool, description="Só projectos em destaque"),
+        ],
+    )
     def get(self, request: Request, *args: Any, **kwargs: Any) -> Response:
         projectos = list(self.filter_queryset(self.get_queryset()))
         return Response(

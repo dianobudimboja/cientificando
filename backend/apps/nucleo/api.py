@@ -31,8 +31,9 @@ CACHE_PUBLICO = {
 }
 
 
+# Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag vem do middleware).
+# Sem docstring de propósito: o drf-spectacular usá-la-ia como descrição de todas as vistas.
 class CachePublicoMixin:
-    """Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag vem do middleware)."""
 
     def finalize_response(
         self, request: Request, response: Response, *args: Any, **kwargs: Any

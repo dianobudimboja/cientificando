@@ -1,0 +1,23 @@
+.estado {
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(72px, 10vw, 140px);
+}
+.estado :global(.wrap) {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.estado h1 {
+  max-width: 16ch;
+}
+.codigo {
+  font: 600 12px var(--display);
+  letter-spacing: 0.16em;
+  color: var(--slate);
+}
+.accoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}

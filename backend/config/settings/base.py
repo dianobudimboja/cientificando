@@ -251,7 +251,10 @@ SPECTACULAR_SETTINGS = {
         "TitularidadeEnum": "apps.nucleo.enums.Titularidade",
         "QuemParticipaEnum": "apps.nucleo.enums.QuemParticipa",
     },
-    "POSTPROCESSING_HOOKS": ["drf_spectacular.hooks.postprocess_schema_enums"],
+    "POSTPROCESSING_HOOKS": [
+        "drf_spectacular.hooks.postprocess_schema_enums",
+        "apps.nucleo.schema.respostas_completas",
+    ],
 }
 API_DOCS_PUBLICOS = False
 

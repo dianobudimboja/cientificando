@@ -1,0 +1,26 @@
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--slate);
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.crumbs a {
+  text-decoration: none;
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+}
+.crumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:global(.dark) .crumbs ol {
+  color: var(--on-dark);
+}

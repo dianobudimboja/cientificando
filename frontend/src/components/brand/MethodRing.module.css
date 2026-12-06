@@ -1,0 +1,46 @@
+.svg {
+  width: 100%;
+  height: auto;
+}
+.num {
+  font: 600 2.7px var(--display);
+  fill: #fff;
+}
+.lbl {
+  font: 500 2.9px var(--display);
+  letter-spacing: 0.15px;
+  fill: var(--on-dark);
+}
+.claro .num {
+  fill: var(--navy-900);
+}
+.claro .lbl {
+  fill: var(--ink-2);
+}
+.arco {
+  fill: none;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+}
+/* Desenho progressivo dos arcos no primeiro carregamento (07 §6: 900 ms). */
+@media (prefers-reduced-motion: no-preference) {
+  .desenhar {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    animation: desenhar 900ms var(--ease) forwards;
+  }
+  .no {
+    opacity: 0;
+    animation: aparecer 400ms var(--ease) forwards;
+  }
+}
+@keyframes desenhar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes aparecer {
+  to {
+    opacity: 1;
+  }
+}

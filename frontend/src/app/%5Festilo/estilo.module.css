@@ -1,0 +1,59 @@
+.guia {
+  display: grid;
+  gap: 64px;
+  padding-block: 64px 120px;
+}
+.guia section {
+  display: grid;
+  gap: 20px;
+}
+.cores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.cores li {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.cores span {
+  height: 56px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+}
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.painel {
+  padding: 24px;
+  border-radius: var(--r-lg);
+}
+.painelClaro {
+  padding: 24px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+}
+.grelha {
+  display: grid;
+  gap: 28px;
+  max-width: 560px;
+}
+.aneis {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.icones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.icones li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-2);
+}
