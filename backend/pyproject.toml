@@ -1,0 +1,101 @@
+[project]
+name = "cientificando-backend"
+version = "3.0.0"
+description = "API pública e admin editorial da plataforma web oficial da Cientificando"
+requires-python = ">=3.12"
+dependencies = [
+    "cloudinary>=1.47.0",
+    "django>=6.0,<6.1",
+    "django-axes>=9.1.0",
+    "django-cloudinary-storage>=0.3.0",
+    "django-cors-headers>=4.9.0",
+    "django-environ>=0.14.0",
+    "django-filter>=26.2",
+    "django-otp>=1.8.0",
+    "django-simple-history>=3.9",
+    "django-unfold>=0.110.1",
+    "djangorestframework>=3.17,<3.18",
+    "drf-spectacular>=0.30.0",
+    "drf-spectacular-sidecar>=2026.10.1",
+    "gunicorn>=27.0.1",
+    "markdown>=3.11.4",
+    "nh3>=0.3.8",
+    "psycopg[binary]>=3.3.9",
+    "sentry-sdk>=3.0.2",
+    "whitenoise>=6.12.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.3",
+    "djangorestframework-stubs>=3.18.2",
+    "factory-boy>=3.3.3",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.6",
+    "types-markdown>=3.11.4.20261206",
+    "types-requests>=2.33.0.20261030",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*/migrations/*", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "DJ", "S", "SIM", "RUF", "PL", "C4"]
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # caracteres tipográficos PT-PT (—, «», •) são intencionais
+  "RUF012",                      # atributos de classe mutáveis do Django/DRF
+  "PLR0913", "PLR2004", "PLR0912", "PLR0915",
+  "S101",                        # assert nos testes
+  "S105", "S106",                # segredos fixos só em settings de teste/dev
+  "DJ001",
+  "PLC0415",                     # imports locais (evitam ciclos no registo de apps do Django)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"config/settings/*" = ["F405", "F403", "E501"]
+"apps/nucleo/admin_site.py" = ["E501"]
+"*/tests/*" = ["S", "PLR"]
+"conftest.py" = ["S"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+check_untyped_defs = true
+warn_unused_ignores = false
+warn_redundant_casts = true
+no_implicit_optional = true
+ignore_missing_imports = true
+exclude = ['/migrations/', '\.venv/']
+
+[[tool.mypy.overrides]]
+module = ["*.tests.*", "conftest"]
+disallow_untyped_defs = false
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-q --reuse-db --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning:cloudinary.*", "ignore:No directory at:UserWarning"]
+
+[tool.coverage.run]
+source = ["apps"]
+omit = ["*/migrations/*", "*/tests/*"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true

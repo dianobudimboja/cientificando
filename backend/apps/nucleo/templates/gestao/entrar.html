@@ -1,0 +1,33 @@
+{% extends 'unfold/layouts/unauthenticated.html' %}
+{% load i18n static unfold %}
+
+{% block extrastyle %}{{ block.super }}{{ form.media }}{% endblock %}
+
+{% block title %}Entrar | {{ site_title }}{% endblock %}
+
+{% block content %}
+    {% include "unfold/helpers/unauthenticated_title.html" with title=site_title subtitle="Gestão editorial" %}
+    {% include "unfold/helpers/messages.html" %}
+
+    {% if form.errors or form.non_field_errors %}
+        <div class="flex flex-col gap-4 mb-8 *:mb-0">
+            {% include "unfold/helpers/messages/error.html" with errors=form.non_field_errors %}
+            {% if user.is_authenticated %}
+                {% include "unfold/helpers/messages/error.html" with error="Tem sessão iniciada, mas sem acesso a esta área. Confirme o código de verificação ou entre com outra conta." %}
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <form action="{{ app_path }}" method="post" id="login-form" novalidate>
+        {% csrf_token %}
+        {% include "unfold/helpers/field.html" with field=form.username %}
+        {% include "unfold/helpers/field.html" with field=form.password %}
+        {% include "unfold/helpers/field.html" with field=form.otp_token %}
+        <p class="text-xs text-base-500 mb-4">A verificação em dois passos é obrigatória. Use o código de 6 dígitos da aplicação de autenticação.</p>
+        <div class="flex flex-col gap-3 mt-6">
+            {% component "unfold/components/button.html" with submit=1 variant="primary" class="submit-row w-full" %}
+                Entrar <span class="material-symbols-outlined relative right-0 transition-all group-hover:-right-1 text-sm">arrow_forward</span>
+            {% endcomponent %}
+        </div>
+    </form>
+{% endblock %}

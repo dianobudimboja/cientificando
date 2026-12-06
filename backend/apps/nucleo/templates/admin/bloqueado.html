@@ -1,0 +1,7 @@
+{% extends 'unfold/layouts/unauthenticated.html' %}
+{% block title %}Acesso temporariamente bloqueado{% endblock %}
+{% block content %}
+    {% include "unfold/helpers/unauthenticated_title.html" with title="Acesso temporariamente bloqueado" subtitle="Cientificando — Gestão" %}
+    <p class="mb-4">Foram registadas demasiadas tentativas de entrada falhadas. Por segurança, o acesso fica bloqueado durante uma hora.</p>
+    <p>Se precisar de acesso urgente, contacte a Direcção.</p>
+{% endblock %}

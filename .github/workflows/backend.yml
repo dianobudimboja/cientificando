@@ -1,0 +1,67 @@
+name: backend
+
+on:
+  push:
+    branches: [main, plataforma-v3]
+    paths: ["backend/**", "docs/site/dados-iniciais/**", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["backend/**", "docs/site/dados-iniciais/**", ".github/workflows/backend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: cientificando
+          POSTGRES_USER: cientificando
+          POSTGRES_PASSWORD: cientificando
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cientificando"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgres://cientificando:cientificando@localhost:5432/cientificando
+      DJANGO_SETTINGS_MODULE: config.settings.test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Ruff
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: mypy
+        run: uv run mypy .
+      - name: Migrações em falta
+        run: uv run python manage.py makemigrations --check --dry-run
+      - name: Testes (cobertura ≥ 85%)
+        run: uv run pytest --create-db --cov --cov-report=term-missing
+      - name: Schema OpenAPI válido
+        run: uv run python manage.py spectacular --validate --fail-on-warn --file /tmp/schema.yaml
+      - name: check --deploy (settings de produção)
+        run: uv run python manage.py check --deploy --fail-level WARNING
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          DJANGO_SECRET_KEY: ci-${{ github.run_id }}-chave-longa-apenas-para-verificacao-do-check-deploy-0123456789
+          DJANGO_ALLOWED_HOSTS: api.exemplo.ao
+          DJANGO_CSRF_TRUSTED_ORIGINS: https://api.exemplo.ao
+          FRONTEND_URL: https://cientificando.vercel.app
+          FRONTEND_API_KEY: ci
+          REVALIDATE_SECRET: ci
+          CONTACTO_IP_SAL: ci
+          TURNSTILE_SECRET_KEY: ci
+          CLOUDINARY_URL: cloudinary://chave:segredo@nuvem
+          EMAIL_URL: consolemail://

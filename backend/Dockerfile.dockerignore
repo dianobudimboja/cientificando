@@ -1,0 +1,14 @@
+# Contexto de build = raiz do repositório
+**/.env
+**/.env.*
+**/__pycache__
+backend/.venv
+backend/media
+backend/static_collected
+backend/.pytest_cache
+backend/.mypy_cache
+backend/.ruff_cache
+frontend
+legacy
+venv
+.git
