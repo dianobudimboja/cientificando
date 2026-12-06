@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Icon } from "./Icon";
+import { NamedIcon } from "./NamedIcon";
 import styles from "./Tag.module.css";
 
 /** Lista de etiquetas (entregáveis, tecnologias…). */
@@ -30,7 +31,11 @@ export function Tags({
 export function Pill({ icon, children }: { icon?: LucideIcon | string; children: ReactNode }) {
   return (
     <span className={styles.pill}>
-      {icon ? <Icon as={icon} size={16} /> : null}
+      {typeof icon === "string" ? (
+        <NamedIcon nome={icon} size={16} />
+      ) : icon ? (
+        <Icon as={icon} size={16} />
+      ) : null}
       {children}
     </span>
   );

@@ -1,0 +1,151 @@
+.pipe {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  overflow: hidden;
+}
+.head,
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 22px 24px;
+}
+@media (min-width: 1000px) {
+  .head,
+  .row {
+    grid-template-columns: 2.3fr 1.3fr 3.4fr 40px;
+    gap: 24px;
+    align-items: center;
+  }
+}
+.head {
+  display: none;
+  background: var(--mist);
+  border-bottom: 1px solid var(--line);
+  padding-block: 14px;
+  font: 600 11px var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+@media (min-width: 1000px) {
+  .head {
+    display: grid;
+  }
+}
+.fases {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.lista {
+  display: grid;
+}
+.row {
+  position: relative;
+  border-top: 1px solid var(--line-2);
+  transition: background-color 0.16s var(--ease);
+}
+.lista > li:first-child .row {
+  border-top: 0;
+}
+.row:hover {
+  background: #fafbfd;
+}
+.nome {
+  display: grid;
+  gap: 2px;
+}
+.nome a {
+  font: 700 20px var(--display);
+  color: var(--navy-900);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.nome a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.nome a:focus-visible {
+  outline: none;
+}
+.row:has(a:focus-visible) {
+  outline: 2px solid var(--blue-600);
+  outline-offset: -2px;
+}
+.nome span {
+  font-size: 14px;
+  color: var(--slate);
+}
+.nota {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.nota svg {
+  color: var(--blue-600);
+}
+.area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.area svg {
+  color: var(--blue-600);
+}
+.data {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--slate);
+}
+.go {
+  justify-self: end;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: none;
+  place-items: center;
+  color: var(--navy-900);
+  transition: border-color 0.16s var(--ease);
+}
+@media (min-width: 1000px) {
+  .go {
+    display: grid;
+  }
+}
+.row:hover .go {
+  border-color: var(--navy-900);
+}
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--slate);
+}
+.legenda > span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.legenda > :last-child {
+  margin-left: auto;
+}
+.vazio {
+  padding: 32px 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  color: var(--ink-2);
+}

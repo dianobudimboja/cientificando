@@ -1,0 +1,48 @@
+.card {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  transition: border-color 0.16s var(--ease);
+}
+.card:hover {
+  border-color: var(--navy-900);
+}
+.card:has(a:focus-visible) {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 3px;
+}
+.cat {
+  font: 600 12px var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+}
+.titulo {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.titulo a {
+  text-decoration: none;
+}
+.titulo a:focus-visible {
+  outline: none;
+}
+.titulo a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card p {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.meta {
+  font-size: 13.5px;
+  color: var(--slate);
+}

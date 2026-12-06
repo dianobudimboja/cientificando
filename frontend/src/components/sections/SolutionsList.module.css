@@ -1,0 +1,66 @@
+.caps {
+  display: grid;
+  gap: 48px;
+}
+@media (min-width: 1000px) {
+  .caps {
+    grid-template-columns: 4fr 8fr;
+    gap: 80px;
+  }
+  .stick {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+}
+.stick {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
+.stick :global(.h-l) {
+  max-width: 16ch;
+}
+.cap {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 4px 22px;
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.cap:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.tile {
+  grid-row: span 3;
+}
+.cap h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+.cap h3 a {
+  text-decoration: none;
+}
+.cap h3 a:hover {
+  color: var(--blue-700);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cap h3 small {
+  font: 600 12px var(--display);
+  color: var(--slate);
+  letter-spacing: 0.08em;
+}
+.cap p {
+  color: var(--ink-2);
+  font-size: 16px;
+  max-width: 62ch;
+}
+.tags {
+  margin-top: 10px;
+}

@@ -83,3 +83,26 @@ jobs:
       - name: Build (falha se a API falhar)
         working-directory: frontend
         run: npm ci && npm run build
+      - name: JS de primeira carga da home (gzip)
+        working-directory: frontend
+        run: |
+          npm run start > /tmp/next.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ > /dev/null && break; sleep 1; done
+          node scripts/medir-js.mjs
+          kill %1 || true
+      - name: E2E e acessibilidade (Playwright + axe)
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: Lighthouse CI
+        working-directory: frontend
+        run: npx lhci autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorios-frontend
+          path: |
+            frontend/playwright-report
+            frontend/.lighthouseci
+          retention-days: 14
