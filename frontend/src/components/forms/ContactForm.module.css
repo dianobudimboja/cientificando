@@ -94,7 +94,7 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.chip {
+.chips .chip {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -110,21 +110,21 @@
     border-color 0.16s var(--ease),
     background-color 0.16s var(--ease);
 }
-.chip:hover {
+.chips .chip:hover {
   border-color: var(--slate-300);
 }
-.chip input {
+.chips .chip input {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
 }
-.chip:has(input:checked) {
+.chips .chip:has(input:checked) {
   border-color: var(--blue-600);
   background: var(--blue-50);
   color: var(--blue-700);
 }
-.chip:has(input:focus-visible) {
+.chips .chip:has(input:focus-visible) {
   outline: 2px solid var(--blue-600);
   outline-offset: 3px;
 }

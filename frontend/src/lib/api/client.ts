@@ -23,3 +23,21 @@ export function comTags(tags: string[]) {
       fetch(pedido, { cache: "force-cache", next: { tags, revalidate: REVALIDAR_SEGUNDOS } }),
   };
 }
+
+/**
+ * Para pedidos com corpo (POST). O openapi-fetch entrega ao `fetch` um `Request` cujo corpo é um
+ * stream, e o Node envia-o com `Transfer-Encoding: chunked`; o Django (WSGI, também atrás do
+ * Gunicorn) não lê corpos chunked e recebe-o vazio. Aqui o corpo é materializado antes de enviar,
+ * para seguir com `Content-Length`.
+ */
+export async function fetchComCorpo(pedido: Request): Promise<Response> {
+  const corpo =
+    pedido.method === "GET" || pedido.method === "HEAD" ? undefined : await pedido.text();
+  return fetch(pedido.url, {
+    method: pedido.method,
+    headers: pedido.headers,
+    body: corpo,
+    cache: "no-store",
+    signal: pedido.signal,
+  });
+}

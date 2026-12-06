@@ -1,7 +1,7 @@
 import { Calendar, Languages, Mail, MapPin, MessageCircle } from "lucide-react";
 
 import { Icon } from "@/components/ui/Icon";
-import { SITE } from "@/content/textos";
+import { ACESSIBILIDADE, SITE } from "@/content/textos";
 import type { Organizacao } from "@/lib/api/tipos";
 import { telefone } from "@/lib/format";
 
@@ -11,12 +11,15 @@ import styles from "./ContactInline.module.css";
 export function ContactChannels({
   organizacao,
   completo = false,
+  claro = false,
 }: {
   organizacao: Organizacao;
   completo?: boolean;
+  /** Sobre fundo claro (página de contacto). */
+  claro?: boolean;
 }) {
   return (
-    <ul className={styles.canais}>
+    <ul className={[styles.canais, claro ? styles.claro : ""].join(" ")}>
       <li>
         <Icon as={Mail} />
         <div>
@@ -31,7 +34,7 @@ export function ContactChannels({
             <b>WhatsApp</b>
             <a href={organizacao.whatsapp_url} target="_blank" rel="noopener noreferrer">
               {telefone(organizacao.whatsapp_numero)}
-              <span className="sr-only"> (abre noutro separador)</span>
+              <span className="sr-only"> {ACESSIBILIDADE.externo}</span>
             </a>
           </div>
         </li>

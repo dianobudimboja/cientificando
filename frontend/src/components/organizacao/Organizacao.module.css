@@ -1,0 +1,117 @@
+.pvm {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .pvm {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.pvm article {
+  background: #fff;
+  padding: 30px 28px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.pvm article > svg {
+  color: var(--blue-600);
+}
+.pvm h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.pvm p {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.pratica {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+}
+.pratica h4 {
+  font: 600 12px var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.pratica ul {
+  display: grid;
+  gap: 6px;
+}
+.pratica li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.pratica svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--ok);
+}
+.princ {
+  display: grid;
+}
+@media (min-width: 760px) {
+  .princ {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 40px;
+  }
+}
+.princ li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 4px 14px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.princ svg {
+  grid-row: span 2;
+  color: var(--navy-900);
+  margin-top: 2px;
+}
+.princ h3 {
+  font: 600 17px var(--display);
+  color: var(--navy-900);
+}
+.princ p {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.gov {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .gov {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.gov article {
+  padding: 28px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-lg);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.gov svg {
+  color: var(--blue-300);
+}
+.gov h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+.gov p {
+  font-size: 14.5px;
+  color: var(--on-dark);
+}

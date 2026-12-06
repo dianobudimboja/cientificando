@@ -1,0 +1,31 @@
+.grelha {
+  display: grid;
+  gap: 48px;
+}
+@media (min-width: 1024px) {
+  .grelha {
+    grid-template-columns: 7fr 4fr;
+    gap: 72px;
+    align-items: start;
+  }
+}
+.canais {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--mist);
+}
+@media (min-width: 1024px) {
+  .canais {
+    position: sticky;
+    top: calc(var(--hdr) + 24px);
+  }
+}
+.canais h2 {
+  font: 600 12px var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}

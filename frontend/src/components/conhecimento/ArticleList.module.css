@@ -1,0 +1,76 @@
+.lista {
+  display: grid;
+  gap: 28px;
+}
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cats a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font: 600 14px var(--display);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.cats a:hover {
+  border-color: var(--navy-900);
+  color: var(--navy-900);
+}
+.cats a[aria-current="page"] {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}
+.grelha {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 760px) {
+  .grelha {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1100px) {
+  .grelha {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.paginacao {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font: 600 14px var(--display);
+}
+.paginacao a {
+  color: var(--blue-700);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.paginacao a[rel="next"] {
+  justify-self: end;
+}
+.paginacao > span[aria-current] {
+  color: var(--slate);
+  font-weight: 500;
+}
+.vazio {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 32px 28px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  color: var(--ink-2);
+}

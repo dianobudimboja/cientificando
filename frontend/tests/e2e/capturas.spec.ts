@@ -41,6 +41,8 @@ test.describe("capturas de QA", () => {
       await page.screenshot({
         path: `${DESTINO}/captura-${pagina.nome}-${sufixo}.png`,
         fullPage: true,
+        // Em escala CSS: com o DPR do telemóvel, as páginas longas excedem o limite do Chromium.
+        scale: "css",
       });
     });
   }

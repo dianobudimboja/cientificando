@@ -1,0 +1,70 @@
+.identidade {
+  max-width: 46ch;
+}
+.metodo {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+@media (min-width: 1024px) {
+  .metodo {
+    grid-template-columns: 7fr 5fr;
+    gap: 88px;
+  }
+}
+.metodoTexto > div {
+  margin-bottom: 0;
+}
+.anel {
+  max-width: 420px;
+  width: 100%;
+  justify-self: center;
+}
+.team {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 640px) {
+  .team {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1100px) {
+  .team {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.rodapeEquipa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-2);
+}
+.legal {
+  max-width: 70ch;
+  font-size: 13.5px;
+  color: var(--slate);
+}
+.participacoes {
+  max-width: 860px;
+}
+.notaEquipa {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-2);
+  max-width: 80ch;
+  font-size: 14px;
+  color: var(--slate);
+}
+.notaEquipa svg {
+  flex: none;
+  margin-top: 3px;
+}

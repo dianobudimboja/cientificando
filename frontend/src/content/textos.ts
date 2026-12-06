@@ -254,3 +254,177 @@ export const PROJECTO = {
   relacionados: "Projectos relacionados",
   cta: { titulo: "Tem um problema parecido?", botao: "Iniciar conversa" },
 } as const;
+
+export const ORGANIZACAO = {
+  kicker: "Organização",
+  titulo: "Tecnologia e inteligência aplicada, com responsabilidade.",
+  direccao: {
+    indice: "01 / Direcção",
+    titulo: "Propósito, visão e missão.",
+    proposito: "Propósito",
+    visao: "Visão",
+    missao: "Missão",
+    naPratica: "Na prática",
+  },
+  principios: {
+    indice: "02 / Princípios",
+    titulo: (n: string) => `${n} princípios que orientam cada decisão.`,
+    lead: "Distinguimos factos, hipóteses, planos e resultados. Não anunciamos como concluído o que ainda está em desenvolvimento.",
+  },
+  metodo: {
+    indice: "03 / Método",
+    titulo: "Um ciclo de execução com oito passos.",
+    lead: "Oito passos, em três momentos: analisar, compreender e transformar.",
+  },
+  padroes: { indice: "04 / Padrões de engenharia" },
+  equipa: {
+    indice: "05 / Equipa",
+    titulo: "As pessoas por trás do trabalho.",
+    lead: "Uma estrutura funcional e progressiva: cada actividade tem um responsável principal e um resultado verificável.",
+    link: "Ver equipa",
+  },
+  governacao: {
+    indice: "06 / Governação",
+    titulo: "Decisões explícitas, fundamentadas e registadas.",
+    lead: "Critérios de decisão: problema, utilidade, evidência, viabilidade, risco, escalabilidade e alinhamento com a missão.",
+    blocos: [
+      {
+        icone: "file-clock",
+        titulo: "Registo de decisões",
+        texto:
+          "Decisões com impacto em orçamento, arquitectura, segurança, marca ou parcerias ficam registadas com data, responsável, contexto e fundamento.",
+      },
+      {
+        icone: "lock-keyhole",
+        titulo: "Segurança e dados",
+        texto:
+          "Menor privilégio, segredos protegidos, cópias de segurança testadas e apenas os dados necessários.",
+      },
+      {
+        icone: "award",
+        titulo: "Critérios de reconhecimento",
+        texto: "Só comunicamos participações, selecções e prémios com evidência verificável.",
+      },
+    ],
+  },
+  participacoes: {
+    indice: "07 / Participações",
+    titulo: "Programas em que participámos.",
+    lead: "Cada participação indica o papel confirmado e, quando existe, a evidência pública.",
+  },
+  cta: {
+    titulo: "Colaborar com a Cientificando",
+    texto: "Procuramos pessoas que queiram construir tecnologia com método e responsabilidade.",
+    botao: "Colaborar",
+  },
+  descricao:
+    "Identidade, propósito, princípios, método, padrões de engenharia, equipa e governação da Cientificando, organização tecnológica angolana.",
+} as const;
+
+export const EQUIPA = {
+  titulo: "Equipa",
+  lead: "Uma estrutura funcional e progressiva: cada actividade tem um responsável principal e um resultado verificável.",
+  descricao:
+    "A equipa da Cientificando, apresentada por área funcional e contributo: uma estrutura progressiva em que cada actividade tem um responsável principal.",
+  fundador: "Fundador",
+  areas: "Áreas funcionais",
+  nota: "As áreas indicam responsabilidade funcional, não cargos. A atribuição de funções segue a Documentação Oficial da Cientificando (§7).",
+  notaCurta:
+    "As áreas indicadas descrevem contributos funcionais e não correspondem a cargos societários ou poderes de representação.",
+} as const;
+
+export const COLABORAR = {
+  titulo: "Colaborar",
+  lead: "Procuramos pessoas que queiram construir tecnologia com método e responsabilidade.",
+  descricao:
+    "Como colaborar com a Cientificando: candidaturas espontâneas por e-mail, com a área de interesse e o portefólio, analisadas pela Direcção.",
+  comoFunciona: {
+    indice: "Como funciona",
+    titulo: "Uma candidatura espontânea, por e-mail.",
+    passos: [
+      {
+        titulo: "Envie um e-mail",
+        texto: "Indique a área de interesse e inclua o seu portefólio ou trabalhos anteriores.",
+      },
+      {
+        titulo: "Análise pela Direcção",
+        texto: "Cada candidatura é lida e analisada pela Direcção.",
+      },
+      {
+        titulo: "Resposta por e-mail",
+        texto: "Respondemos por e-mail ao endereço de onde escreveu.",
+      },
+    ],
+    botao: "Enviar candidatura",
+    assunto: "Candidatura espontânea",
+  },
+  areas: {
+    indice: "Áreas onde precisamos de apoio",
+    vazio: "Neste momento não temos vagas abertas; recebemos candidaturas espontâneas.",
+  },
+} as const;
+
+export const CONHECIMENTO = {
+  titulo: "Conhecimento",
+  lead: "Divulgação científica, artigos técnicos e investigação aplicada. Explicamos com rigor e sem exagero.",
+  descricao:
+    "Divulgação científica, artigos técnicos e investigação aplicada da Cientificando: ciência e tecnologia explicadas com rigor e sem exagero.",
+  videos: {
+    indice: "Vídeos",
+    titulo: "Divulgação científica em vídeo.",
+    canal: "Canal no YouTube",
+    texto: "Conceitos de ciência, engenharia e inteligência artificial explicados com clareza.",
+    verCanal: "Ver canal",
+    lista: "Vídeos em destaque",
+  },
+  artigos: {
+    indice: "Artigos",
+    titulo: "Artigos técnicos e de divulgação.",
+    vazio: "Os primeiros artigos estão em preparação.",
+    vazioYoutube: "Entretanto, veja os vídeos no YouTube",
+    todos: "Todos os artigos",
+    categorias: "Categorias",
+    todas: "Todas",
+    paginacao: "Paginação dos artigos",
+    anterior: "Anteriores",
+    seguinte: "Seguintes",
+    pagina: (n: number, total: number) => `Página ${n} de ${total}`,
+    descricao:
+      "Artigos técnicos e de divulgação científica da Cientificando, organizados por categoria.",
+  },
+  investigacao: {
+    indice: "Investigação",
+    titulo: "Investigação aplicada.",
+    regra: "Cada investigação tem pergunta, método, fontes, resultado e limitações documentadas.",
+    vazio: "Ainda sem áreas de investigação publicadas.",
+  },
+} as const;
+
+export const ARTIGO = {
+  por: "Por",
+  leitura: (min: number) => `${min} min de leitura`,
+  correccao: "Corrigimos erros publicamente. Encontrou algum?",
+  escreva: "Escreva-nos.",
+  relacionados: "Artigos relacionados",
+  partilhar: "Partilhar",
+  redes: { linkedin: "LinkedIn", x: "X", whatsapp: "WhatsApp", email: "E-mail" },
+} as const;
+
+export const CONTACTO = {
+  titulo: "Iniciar conversa",
+  lead: "Descreva o problema, o contexto e o que já tentou. Respondemos por e-mail.",
+  descricao:
+    "Fale com a Cientificando: descreva o problema, o contexto e o que já tentou. Respondemos por e-mail, a partir de Luanda, Angola.",
+  canais: "Outros canais",
+  enviado: {
+    titulo: "Recebemos a sua mensagem.",
+    texto: "Vamos analisar e responder por e-mail.",
+    descricao: "Confirmação do envio do pedido de contacto.",
+    portfolio: "Ver o portfólio",
+    conhecimento: "Explorar conhecimento",
+  },
+} as const;
+
+export const LEGAL = {
+  actualizada: "Última actualização:",
+} as const;

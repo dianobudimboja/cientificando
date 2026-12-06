@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const emDesenvolvimento = process.env.NODE_ENV !== "production";
 const apiUrl = new URL(process.env.API_URL ?? "http://localhost:8000");
+const apiLocal = ["localhost", "127.0.0.1"].includes(apiUrl.hostname);
 
 /** Imagens: Cloudinary (produção) e o próprio backend (media em desenvolvimento). */
 const origensDeImagem = ["https://res.cloudinary.com", apiUrl.origin];
@@ -50,8 +51,8 @@ const config: NextConfig = {
         pathname: "/media/**",
       },
     ],
-    // Em desenvolvimento o backend corre em localhost (IP privado).
-    dangerouslyAllowLocalIP: emDesenvolvimento,
+    // Só quando a própria API é local (dev, CI e builds locais); em produção a media é Cloudinary.
+    dangerouslyAllowLocalIP: emDesenvolvimento || apiLocal,
   },
   async headers() {
     return [{ source: "/:path*", headers: cabecalhosDeSeguranca }];
@@ -61,7 +62,8 @@ const config: NextConfig = {
     const permanente = (source: string, destination: string) => ({
       source,
       destination,
-      permanent: true,
+      // 301 explícito (02 §5): o "permanent" do Next devolve 308.
+      statusCode: 301 as const,
     });
     return [
       permanente("/sobre/", "/organizacao/"),

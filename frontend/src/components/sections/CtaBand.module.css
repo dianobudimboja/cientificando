@@ -15,6 +15,9 @@
   gap: 10px;
 }
 .texto p {
+  color: var(--ink-2);
+}
+:global(.dark) .texto p {
   color: var(--on-dark);
   max-width: 56ch;
 }

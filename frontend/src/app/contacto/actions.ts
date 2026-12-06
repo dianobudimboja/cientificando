@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { api } from "@/lib/api/client";
+import { api, fetchComCorpo } from "@/lib/api/client";
 import { type EstadoContacto, errosPorCampo, esquemaContacto, lerFormulario } from "@/lib/contacto";
 
 const ERRO_GERAL = "Não foi possível enviar o pedido. Tente novamente ou escreva-nos por e-mail.";
@@ -49,7 +49,7 @@ export async function enviarContacto(
         },
       },
       headers: { "X-Visitor-UA": (cabecalhos.get("user-agent") ?? "").slice(0, 255) },
-      cache: "no-store",
+      fetch: fetchComCorpo,
     });
     estado = response.status;
     corpo = error;

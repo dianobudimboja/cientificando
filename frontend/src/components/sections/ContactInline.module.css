@@ -45,3 +45,24 @@
 .canais a {
   text-underline-offset: 3px;
 }
+/* Variante clara (página de contacto, sobre mist). */
+.claro {
+  margin-top: 0;
+  border-top-color: var(--line);
+}
+.claro li {
+  border-bottom-color: var(--line);
+}
+.claro li > svg {
+  color: var(--blue-600);
+}
+.claro b {
+  color: var(--slate);
+}
+.claro span,
+.claro a {
+  color: var(--navy-900);
+}
+.claro a {
+  color: var(--blue-700);
+}
