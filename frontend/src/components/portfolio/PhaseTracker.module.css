@@ -89,3 +89,12 @@
   font: 600 13px var(--display);
   color: var(--ink-2);
 }
+.g7 span {
+  white-space: nowrap;
+}
+.g7 span:first-child {
+  justify-self: start;
+}
+.g7 span:last-child {
+  justify-self: end;
+}

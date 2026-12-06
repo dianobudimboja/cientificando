@@ -8,7 +8,7 @@ type Props = {
   /** Índice na escala (0–6) ou null para suspenso/encerrado. */
   posicao: number | null;
   faseRotulo: string;
-  /** "linha": "Fase actual · <fase>"; "escala": os 7 nomes por baixo (PhaseStage). */
+  /** "linha": "Fase actual · <fase>"; "escala": nomes alternados da escala por baixo (PhaseStage). */
   rotulos?: "linha" | "escala" | "nenhum";
   grande?: boolean;
 };
@@ -66,8 +66,9 @@ export function PhaseTracker({
       {rotulos === "escala" ? (
         <div className={styles.g7} aria-hidden="true">
           {escala.map((fase, i) => (
+            // Rótulos alternados (como na referência): a fase actual já está no cabeçalho.
             <span key={fase.valor} className={i === posicao ? styles.agora : undefined}>
-              {fase.rotulo}
+              {i % 2 === 0 ? fase.rotulo : ""}
             </span>
           ))}
         </div>

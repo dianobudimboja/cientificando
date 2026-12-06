@@ -8,6 +8,12 @@ const PAGINAS = [
   { nome: "index", caminho: "/" },
   { nome: "projecto", caminho: "/portfolio/nexa/" },
   { nome: "organizacao", caminho: "/organizacao/" },
+  { nome: "solucoes", caminho: "/solucoes/" },
+  { nome: "area", caminho: "/solucoes/inteligencia-artificial/" },
+  { nome: "portfolio", caminho: "/portfolio/" },
+  { nome: "equipa", caminho: "/organizacao/equipa/" },
+  { nome: "conhecimento", caminho: "/conhecimento/" },
+  { nome: "contacto", caminho: "/contacto/" },
 ];
 const DESTINO = resolve(process.cwd(), "../docs/site/qa");
 

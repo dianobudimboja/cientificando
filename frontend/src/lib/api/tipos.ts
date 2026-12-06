@@ -27,5 +27,7 @@ export type MapaDoSite = S["MapaDoSite"];
 export type TipoPedido = S["TipoPedido"];
 export type TipoPedidoValor = S["TipoPedidoEnum"];
 export type Imagem = S["Imagem"];
+export type Marco = S["Marco"];
+export type Pilar = S["Pilar"];
 export type Canal = S["Canal"];
 export type PedidoContacto = S["PedidoContactoRequest"];

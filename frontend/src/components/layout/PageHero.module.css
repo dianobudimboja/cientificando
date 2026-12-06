@@ -1,0 +1,30 @@
+.phero {
+  border-bottom: 1px solid var(--line);
+}
+.in {
+  padding-block: clamp(40px, 5vw, 72px) clamp(40px, 5vw, 64px);
+  display: grid;
+  gap: 22px;
+}
+.head {
+  display: grid;
+  gap: 28px;
+}
+@media (min-width: 1000px) {
+  .comAside {
+    grid-template-columns: 7fr 5fr;
+    gap: 64px;
+    align-items: end;
+  }
+}
+.texto {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.texto h1 {
+  max-width: 18ch;
+}
+.texto :global(.lead) {
+  max-width: 60ch;
+}

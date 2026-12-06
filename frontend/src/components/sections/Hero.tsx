@@ -5,23 +5,11 @@ import { Button } from "@/components/ui/Button";
 import { Kicker } from "@/components/ui/Kicker";
 import { CTA_PRINCIPAL, INICIO } from "@/content/textos";
 import type { PassoMetodo } from "@/lib/api/tipos";
+import { doisDigitos, gruposDoMetodo } from "@/lib/metodo";
 
 import styles from "./Hero.module.css";
 
 export type Facto = { rotulo: string; valor: string };
-
-const doisDigitos = (n: number) => String(n).padStart(2, "0");
-
-/** Grupos do método com o intervalo de passos ("Passos 01–02"), calculados a partir da API. */
-function gruposDoMetodo(passos: PassoMetodo[]) {
-  const grupos: { fase: string; rotulo: string; numeros: number[] }[] = [];
-  for (const p of [...passos].sort((a, b) => a.numero - b.numero)) {
-    const ultimo = grupos[grupos.length - 1];
-    if (ultimo && ultimo.fase === p.fase) ultimo.numeros.push(p.numero);
-    else grupos.push({ fase: p.fase, rotulo: p.fase_rotulo, numeros: [p.numero] });
-  }
-  return grupos;
-}
 
 /** Hero da página inicial com o painel do método (08 §1.1) e a linha de factos (§1.2). */
 export function Hero({

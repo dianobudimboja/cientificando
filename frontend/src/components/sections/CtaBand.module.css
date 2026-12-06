@@ -1,0 +1,20 @@
+.in {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  padding-block: clamp(56px, 3rem + 3vw, 96px);
+}
+@media (min-width: 760px) {
+  .in {
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+  }
+}
+.texto {
+  display: grid;
+  gap: 10px;
+}
+.texto p {
+  color: var(--on-dark);
+  max-width: 56ch;
+}

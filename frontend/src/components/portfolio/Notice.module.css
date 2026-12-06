@@ -1,0 +1,17 @@
+.note {
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--blue-50);
+  color: var(--navy-900);
+  font-size: 15px;
+}
+.note svg {
+  flex: none;
+  color: var(--blue-700);
+  margin-top: 2px;
+}
+.note p {
+  max-width: 80ch;
+}

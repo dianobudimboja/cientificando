@@ -161,3 +161,96 @@ export const ERROS = {
   erro: "Ocorreu um erro. Tente novamente.",
   recarregar: "Recarregar",
 } as const;
+
+export const SOLUCOES = {
+  kicker: "Soluções",
+  titulo: "Tecnologia escolhida pelo problema, não pela tendência.",
+  lead: "Seis áreas complementares de actuação, aplicadas com o mesmo ciclo de execução.",
+  descricao:
+    "Engenharia de software, inteligência artificial, dados, produtos digitais, transformação digital e investigação aplicada, com o mesmo método de execução.",
+  entregaveis: "O que entregamos",
+  projectos: "Projectos nesta área",
+  semProjectos: "Ainda sem projectos publicados nesta área.",
+  verArea: "Ver área",
+  metodo: {
+    indice: "Como trabalhamos",
+    titulo: "O mesmo ciclo de execução em todas as áreas.",
+    lead: "Oito passos, em três momentos: analisar, compreender e transformar.",
+  },
+  comecar: {
+    indice: "Como começamos",
+    titulo: "Começamos pelo problema.",
+    frase: "O primeiro contacto serve para compreender o problema — não para vender uma solução.",
+  },
+  cta: {
+    titulo: "Tem um problema nesta área?",
+    texto: "Descreva-nos o contexto e o que já tentou. Respondemos por e-mail.",
+  },
+} as const;
+
+/** Tipo de pedido pré-seleccionado no contacto a partir da área (08 §3). */
+export const TIPO_POR_AREA: Record<string, string> = {
+  "engenharia-de-software": "software",
+  "inteligencia-artificial": "ia",
+  dados: "dados",
+  "produtos-digitais": "produto",
+  "transformacao-digital": "software",
+  investigacao: "parceria",
+};
+
+export const PORTFOLIO = {
+  titulo: "Portfólio",
+  lead: "Produtos próprios e iniciativas da Cientificando. Cada projecto mostra a fase confirmada e a data da última actualização.",
+  descricao:
+    "Produtos próprios e iniciativas da Cientificando, com a fase confirmada de cada projecto: descoberta, protótipo, MVP, piloto ou produção.",
+  filtros: "Filtrar por área",
+  todas: "Todas",
+  resultado: { um: "1 projecto", varios: "projectos" },
+  vazioFiltro: "Ainda sem projectos publicados nesta área.",
+  metodo: {
+    indice: "Nota de método",
+    titulo: "Como lemos as fases.",
+    historico: "Projectos suspensos ou encerrados mantêm o registo histórico.",
+  },
+  /** Uma linha por fase da escala oficial (Documentação Oficial §6). */
+  definicoes: {
+    ideia: "Proposta identificada, ainda sem trabalho de investigação.",
+    descoberta: "Estudo do problema, do contexto e de quem o vive; ainda sem solução construída.",
+    prototipo: "Versão experimental para testar hipóteses. Não é um produto lançado.",
+    mvp: "Primeira versão funcional, com o mínimo necessário para validar a solução.",
+    piloto: "Utilização real e controlada, com utilizadores definidos.",
+    producao: "Em uso, com condições de operação definidas.",
+    manutencao: "Em uso, com evolução centrada em correcções e melhorias.",
+  } as Record<string, string>,
+} as const;
+
+export const PROJECTO = {
+  separadores: {
+    rotulo: "Secções do projecto",
+    geral: "Visão geral",
+    problema: "Problema",
+    visao: "Visão",
+    marcos: "Marcos",
+    participacoes: "Participações",
+  },
+  fase: "Fase do projecto",
+  publico: "Público",
+  ficha: {
+    titulo: "Ficha do projecto",
+    fase: "Fase",
+    area: "Área",
+    tipo: "Tipo",
+    responsavel: "Área responsável",
+    titularidade: "Titularidade",
+    tecnologias: "Tecnologias",
+    parceiros: "Parceiros",
+    links: "Links",
+    actualizado: "Actualizado",
+    falar: "Falar sobre este projecto",
+  },
+  marcos: { concluido: "Concluído", previsto: "Previsto", evidencia: "Evidência" },
+  participacoes: { evidencia: "Ver evidência", edicao: "Edição" },
+  aviso: "Aviso",
+  relacionados: "Projectos relacionados",
+  cta: { titulo: "Tem um problema parecido?", botao: "Iniciar conversa" },
+} as const;
