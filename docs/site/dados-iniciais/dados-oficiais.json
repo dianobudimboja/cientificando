@@ -1,0 +1,720 @@
+{
+  "_meta": {
+    "fonte": "Documentação Oficial v2.1 da Cientificando",
+    "gerado_em": "2026-12-06",
+    "nota": "Respostas da Direcção de 06/12/2026 aplicadas. O comando respeita estado_editorial, mas corre full_clean(): um registo marcado «publicado» que falhe as regras de publicação é carregado em RASCUNHO, com aviso. Campos *_confirmado indicam valores confirmados."
+  },
+  "organizacao": {
+    "nome": "Cientificando",
+    "declaracao_identidade": "Somos uma organização de tecnologia e inteligência aplicada, construída para analisar profundamente problemas, compreender sistemas e transformar conhecimento em soluções com impacto real.",
+    "proposito": "Reduzir a distância entre conhecimento e aplicação: investigar, compreender, construir e colocar em funcionamento sistemas úteis para pessoas, empresas, instituições e sociedade.",
+    "visao": "Ser uma referência angolana em tecnologia, inteligência aplicada e construção de sistemas, reconhecida pela qualidade do pensamento, da engenharia e do impacto.",
+    "missao": "Conceber e desenvolver software, sistemas inteligentes e iniciativas de conhecimento que resolvam problemas reais com rigor técnico, clareza estratégica e responsabilidade.",
+    "missao_na_pratica": [
+      "Investigar antes de propor",
+      "Construir sistemas seguros, manuteníveis e documentados",
+      "Usar inteligência artificial quando acrescenta valor",
+      "Tornar o conhecimento acessível",
+      "Validar com utilizadores",
+      "Melhorar continuamente"
+    ],
+    "proposta_valor": "Pensar profundamente o problema, construir correctamente a solução e criar tecnologia que seja realmente útil.",
+    "assinatura_institucional": "Tecnologia • Inteligência • Impacto",
+    "assinatura_proposito": "Analisar • Compreender • Transformar",
+    "localizacao": "Luanda, Angola",
+    "email_publico": "cientificando17@gmail.com",
+    "whatsapp_numero": "+244936069611",
+    "whatsapp_confirmado": true,
+    "google_verificacao": "gSAajwAjVubEhIEQJK6pklvLvGY2pnjoJkdVvfxAgA0",
+    "tempo_resposta": "até 3 dias úteis"
+  },
+  "canais": [
+    {
+      "tipo": "youtube",
+      "url": "https://www.youtube.com/@cientificando17",
+      "identificador": "@cientificando17",
+      "confirmado": true,
+      "ordem": 1
+    },
+    {
+      "tipo": "instagram",
+      "url": "",
+      "identificador": "",
+      "confirmado": false,
+      "ordem": 2
+    },
+    {
+      "tipo": "linkedin",
+      "url": "",
+      "identificador": "",
+      "confirmado": false,
+      "ordem": 3
+    },
+    {
+      "tipo": "github",
+      "url": "https://github.com/dianobudimboja/cientificando",
+      "identificador": "",
+      "confirmado": false,
+      "ordem": 4
+    }
+  ],
+  "areas": [
+    {
+      "slug": "engenharia-de-software",
+      "nome": "Engenharia de software",
+      "icone": "code-xml",
+      "resumo": "Aplicações web e móveis, backend, APIs, integrações, sistemas internos e arquitectura de software.",
+      "descricao": "Aplicações web e móveis, backend, APIs, integrações, sistemas internos e arquitectura de software.",
+      "entregaveis": [
+        "Aplicações web e móveis",
+        "APIs e integrações",
+        "Sistemas internos",
+        "Arquitectura"
+      ],
+      "ordem": 1,
+      "pagina_propria": true,
+      "seo_descricao": "Aplicações web e móveis, backend, APIs, integrações, sistemas internos e arquitectura de software.",
+      "estado_editorial": "publicado"
+    },
+    {
+      "slug": "inteligencia-artificial",
+      "nome": "Inteligência artificial",
+      "icone": "brain-circuit",
+      "resumo": "Agentes, automação inteligente, sistemas de conhecimento e processamento de informação — aplicada quando acrescenta valor.",
+      "descricao": "Agentes, automação inteligente, sistemas de conhecimento e processamento de informação — aplicada quando acrescenta valor.",
+      "entregaveis": [
+        "Agentes de IA",
+        "Sistemas de conhecimento (RAG)",
+        "Automação inteligente",
+        "Processamento de documentos"
+      ],
+      "ordem": 2,
+      "pagina_propria": true,
+      "seo_descricao": "Agentes, automação inteligente, sistemas de conhecimento e processamento de informação — aplicada quando acrescenta valor.",
+      "estado_editorial": "publicado"
+    },
+    {
+      "slug": "dados",
+      "nome": "Dados e sistemas inteligentes",
+      "icone": "database",
+      "resumo": "Estruturação, análise, pipelines, modelos e apoio à decisão.",
+      "descricao": "Estruturação, análise, pipelines, modelos e apoio à decisão.",
+      "entregaveis": [
+        "Modelação de dados",
+        "Pipelines",
+        "Análise",
+        "Apoio à decisão"
+      ],
+      "ordem": 3,
+      "pagina_propria": true,
+      "seo_descricao": "Estruturação, análise, pipelines, modelos e apoio à decisão.",
+      "estado_editorial": "publicado"
+    },
+    {
+      "slug": "produtos-digitais",
+      "nome": "Produtos digitais",
+      "icone": "layers",
+      "resumo": "Descoberta, concepção, prototipagem, validação, lançamento e evolução de produtos próprios ou em parceria.",
+      "descricao": "Descoberta, concepção, prototipagem, validação, lançamento e evolução de produtos próprios ou em parceria.",
+      "entregaveis": [
+        "Descoberta",
+        "Prototipagem e MVP",
+        "Validação com utilizadores",
+        "Evolução"
+      ],
+      "ordem": 4,
+      "pagina_propria": true,
+      "seo_descricao": "Descoberta, concepção, prototipagem, validação, lançamento e evolução de produtos próprios ou em parceria.",
+      "estado_editorial": "publicado"
+    },
+    {
+      "slug": "transformacao-digital",
+      "nome": "Transformação digital",
+      "icone": "workflow",
+      "resumo": "Análise de processos e implementação de soluções digitais adequadas ao contexto de cada organização.",
+      "descricao": "Análise de processos e implementação de soluções digitais adequadas ao contexto de cada organização.",
+      "entregaveis": [
+        "Diagnóstico de processos",
+        "Desenho da solução",
+        "Implementação",
+        "Acompanhamento"
+      ],
+      "ordem": 5,
+      "pagina_propria": true,
+      "seo_descricao": "Análise de processos e implementação de soluções digitais adequadas ao contexto de cada organização.",
+      "estado_editorial": "publicado"
+    },
+    {
+      "slug": "investigacao",
+      "nome": "Investigação e inovação",
+      "icone": "flask-conical",
+      "resumo": "Exploração de tecnologias emergentes, experimentação e transformação de hipóteses em protótipos.",
+      "descricao": "Exploração de tecnologias emergentes, experimentação e transformação de hipóteses em protótipos.",
+      "entregaveis": [
+        "Tecnologias emergentes",
+        "Experimentação",
+        "Prova de conceito"
+      ],
+      "ordem": 6,
+      "pagina_propria": true,
+      "seo_descricao": "Exploração de tecnologias emergentes, experimentação e transformação de hipóteses em protótipos.",
+      "estado_editorial": "publicado"
+    },
+    {
+      "slug": "divulgacao",
+      "nome": "Divulgação e educação científica",
+      "icone": "megaphone",
+      "resumo": "Conteúdos de ciência e tecnologia que promovem literacia científica, pensamento crítico e compreensão tecnológica.",
+      "descricao": "Conteúdos de ciência e tecnologia que promovem literacia científica, pensamento crítico e compreensão tecnológica.",
+      "entregaveis": [
+        "Vídeos",
+        "Artigos",
+        "Formação"
+      ],
+      "ordem": 7,
+      "pagina_propria": false,
+      "seo_descricao": "Conteúdos de ciência e tecnologia que promovem literacia científica, pensamento crítico e compreensão tecnológica.",
+      "estado_editorial": "publicado"
+    }
+  ],
+  "principios": [
+    {
+      "nome": "Inteligência",
+      "descricao": "Pensar antes de construir e compreender causas, contexto e dependências.",
+      "icone": "brain",
+      "ordem": 1
+    },
+    {
+      "nome": "Rigor",
+      "descricao": "Trabalhar com evidência, critérios explícitos, validação e disciplina.",
+      "icone": "ruler",
+      "ordem": 2
+    },
+    {
+      "nome": "Integridade",
+      "descricao": "Não sacrificar verdade, ética ou qualidade para criar uma aparência de sucesso.",
+      "icone": "scale",
+      "ordem": 3
+    },
+    {
+      "nome": "Excelência técnica",
+      "descricao": "Arquitectura, código, dados, segurança, testes e documentação como partes do produto.",
+      "icone": "cpu",
+      "ordem": 4
+    },
+    {
+      "nome": "Inovação",
+      "descricao": "Experimentar novas abordagens quando existe potencial concreto de melhoria.",
+      "icone": "lightbulb",
+      "ordem": 5
+    },
+    {
+      "nome": "Confiança",
+      "descricao": "Assumir responsabilidades, comunicar limitações e proteger quem confia em nós.",
+      "icone": "handshake",
+      "ordem": 6
+    },
+    {
+      "nome": "Impacto",
+      "descricao": "Avaliar a tecnologia pelos efeitos úteis que produz, não apenas pela novidade.",
+      "icone": "target",
+      "ordem": 7
+    },
+    {
+      "nome": "Aprendizagem contínua",
+      "descricao": "Aprender com testes, erros, resultados e evolução tecnológica.",
+      "icone": "refresh-cw",
+      "ordem": 8
+    },
+    {
+      "nome": "Propósito",
+      "descricao": "Fazer o crescimento servir a missão institucional.",
+      "icone": "compass",
+      "ordem": 9
+    }
+  ],
+  "metodo": [
+    {
+      "numero": 1,
+      "fase": "analisar",
+      "nome": "Identificar",
+      "descricao": "O problema, o contexto e quem beneficia da solução."
+    },
+    {
+      "numero": 2,
+      "fase": "analisar",
+      "nome": "Investigar",
+      "descricao": "Requisitos, restrições, riscos e alternativas existentes."
+    },
+    {
+      "numero": 3,
+      "fase": "compreender",
+      "nome": "Definir",
+      "descricao": "O âmbito, os critérios de sucesso e os critérios de aceitação."
+    },
+    {
+      "numero": 4,
+      "fase": "compreender",
+      "nome": "Planear",
+      "descricao": "A arquitectura, as etapas, os recursos e os responsáveis."
+    },
+    {
+      "numero": 5,
+      "fase": "transformar",
+      "nome": "Desenvolver",
+      "descricao": "A solução, com controlo de versões e revisão."
+    },
+    {
+      "numero": 6,
+      "fase": "transformar",
+      "nome": "Validar",
+      "descricao": "Com testes e com quem vai usar a solução."
+    },
+    {
+      "numero": 7,
+      "fase": "transformar",
+      "nome": "Documentar",
+      "descricao": "Decisões, arquitectura, dados e condições de operação."
+    },
+    {
+      "numero": 8,
+      "fase": "transformar",
+      "nome": "Monitorizar",
+      "descricao": "O funcionamento em uso real, para melhorar continuamente."
+    }
+  ],
+  "padroes": [
+    {
+      "nome": "Compreensível",
+      "descricao": "Arquitectura, APIs, modelos de dados e decisões técnicas documentados.",
+      "icone": "book-open-check",
+      "ordem": 1
+    },
+    {
+      "nome": "Testável",
+      "descricao": "Testes automatizados proporcionais à maturidade de cada projecto.",
+      "icone": "test-tube-diagonal",
+      "ordem": 2
+    },
+    {
+      "nome": "Seguro",
+      "descricao": "Menor privilégio, segredos protegidos e apenas os dados necessários.",
+      "icone": "shield-check",
+      "ordem": 3
+    },
+    {
+      "nome": "Observável",
+      "descricao": "Ambientes separados, registos e monitorização em produção.",
+      "icone": "activity",
+      "ordem": 4
+    },
+    {
+      "nome": "Manutenível",
+      "descricao": "Controlo de versões, revisão de código e integração contínua.",
+      "icone": "git-branch",
+      "ordem": 5
+    }
+  ],
+  "areas_investigacao": [],
+  "projectos": [
+    {
+      "slug": "agrointel",
+      "nome": "AgroIntel",
+      "tipo": "iniciativa",
+      "institucional": true,
+      "area": "dados",
+      "etiqueta": "Agricultura",
+      "resumo": "Apoio à decisão para desafios do sector agrícola, com dados e inteligência artificial.",
+      "fase": "prototipo",
+      "fase_confirmada": true,
+      "fase_actualizada_em": "2026-12-06",
+      "problema": "Os actores do sector agrícola em Angola tomam decisões com pouca informação estruturada sobre culturas, clima, preços de mercado e ligação entre compradores e fornecedores.",
+      "publico": "Agricultores, empresas compradoras e fornecedores de insumos em Angola.",
+      "visao": "O AgroIntel é uma iniciativa tecnológica orientada para desafios do sector agrícola, incluindo apoio à decisão\ne utilização de inteligência artificial.\n\nFoi desenvolvido material de pitch e identificado trabalho de validação do problema, protótipo e consolidação\nde MVP. O estado de piloto será comunicado apenas com evidência de execução.",
+      "pilares_visao": [],
+      "sensivel": false,
+      "aviso_dominio_sensivel": "",
+      "responsavel_area": "direccao",
+      "titularidade": "cientificando",
+      "tecnologias": [
+        "Dados",
+        "Apoio à decisão",
+        "IA aplicada"
+      ],
+      "parceiros": [],
+      "marcos": [],
+      "links": [],
+      "destaque": true,
+      "ordem": 3,
+      "seo_descricao": "Apoio à decisão para desafios do sector agrícola, com dados e inteligência artificial.",
+      "estado_editorial": "publicado",
+      "logotipo_origem": ""
+    },
+    {
+      "slug": "conta-certa",
+      "nome": "Conta Certa",
+      "tipo": "iniciativa",
+      "institucional": true,
+      "area": "produtos-digitais",
+      "etiqueta": "Gestão financeira",
+      "resumo": "Gestão financeira e empresarial para pequenos comerciantes e empreendedores.",
+      "fase": "descoberta",
+      "fase_confirmada": true,
+      "fase_actualizada_em": "2026-12-06",
+      "problema": "Pequenos comerciantes e empreendedores têm dificuldade em organizar e acompanhar as finanças do negócio.",
+      "publico": "Pequenos comerciantes e empreendedores.",
+      "visao": "O Conta Certa é uma solução de gestão financeira e empresarial para pequenos negócios.\n\nParticipou no programa Acelera Angola–Orange, onde foi um dos quatro projectos finalistas.",
+      "pilares_visao": [],
+      "sensivel": true,
+      "aviso_dominio_sensivel": "Ferramenta de organização financeira. Não substitui aconselhamento contabilístico ou fiscal profissional.",
+      "responsavel_area": "direccao",
+      "titularidade": "cientificando",
+      "tecnologias": [
+        "Software",
+        "Finanças"
+      ],
+      "parceiros": [],
+      "marcos": [],
+      "links": [],
+      "destaque": false,
+      "ordem": 5,
+      "seo_descricao": "Gestão financeira e empresarial para pequenos comerciantes e empreendedores.",
+      "estado_editorial": "rascunho",
+      "logotipo_origem": ""
+    },
+    {
+      "slug": "kiva",
+      "nome": "KIVA",
+      "tipo": "iniciativa",
+      "institucional": true,
+      "area": "produtos-digitais",
+      "etiqueta": "Empreendedorismo",
+      "resumo": "Inteligência aplicada a negócios: apoio a pequenos empreendedores na gestão, nas vendas e na organização do negócio.",
+      "fase": "descoberta",
+      "fase_confirmada": true,
+      "fase_actualizada_em": "2026-12-06",
+      "problema": "Muitos empreendedores informais têm actividade económica real, mas não dispõem de ferramentas digitais adequadas para organizar, compreender e fazer crescer os seus negócios.",
+      "publico": "Pequenos empreendedores e negócios informais.",
+      "visao": "O KIVA é uma iniciativa associada ao ecossistema Imbono, orientada para o empreendedorismo e para a\ninteligência aplicada a negócios.\n\nA proposta é funcionar como um parceiro digital do empreendedor, reunindo ferramentas de gestão, vendas e\nassistência baseada em inteligência artificial, e transformando a actividade comercial em informação útil\npara decidir melhor.\n\nA relação entre as marcas e a estrutura de propriedade estão em formalização.",
+      "pilares_visao": [],
+      "sensivel": true,
+      "aviso_dominio_sensivel": "Ferramenta de apoio à organização do negócio. Não substitui aconselhamento financeiro, contabilístico ou fiscal profissional.",
+      "responsavel_area": "direccao",
+      "titularidade": "em_formalizacao",
+      "tecnologias": [
+        "Gestão",
+        "Vendas",
+        "Assistente inteligente"
+      ],
+      "parceiros": [],
+      "marcos": [],
+      "links": [],
+      "destaque": true,
+      "ordem": 2,
+      "seo_descricao": "Inteligência aplicada a negócios: apoio a pequenos empreendedores na gestão, nas vendas e na organização do negócio.",
+      "estado_editorial": "rascunho",
+      "logotipo_origem": ""
+    },
+    {
+      "slug": "medintel",
+      "nome": "MedIntel",
+      "tipo": "iniciativa",
+      "institucional": true,
+      "area": "investigacao",
+      "etiqueta": "Saúde",
+      "resumo": "Investigação em dados e apoio à decisão na área da saúde, com foco no contexto angolano.",
+      "fase": "descoberta",
+      "fase_confirmada": true,
+      "fase_actualizada_em": "2026-12-06",
+      "problema": "[A CONFIRMAR — o âmbito clínico e os limites de utilização devem ser documentados antes de comunicação pública (Documentação Oficial §6).]",
+      "publico": "[A CONFIRMAR]",
+      "visao": "O MedIntel é uma iniciativa de investigação na área da saúde, dados e apoio à decisão.",
+      "pilares_visao": [],
+      "sensivel": true,
+      "aviso_dominio_sensivel": "O MedIntel não diagnostica doenças, não presta aconselhamento médico e não substitui profissionais de saúde habilitados.",
+      "responsavel_area": "dados",
+      "titularidade": "cientificando",
+      "tecnologias": [
+        "Dados",
+        "Apoio à decisão"
+      ],
+      "parceiros": [],
+      "marcos": [],
+      "links": [],
+      "destaque": false,
+      "ordem": 4,
+      "seo_descricao": "Investigação em dados e apoio à decisão na área da saúde, com foco no contexto angolano.",
+      "estado_editorial": "rascunho",
+      "logotipo_origem": ""
+    },
+    {
+      "slug": "nexa",
+      "nome": "Nexa",
+      "tipo": "produto_proprio",
+      "institucional": true,
+      "area": "inteligencia-artificial",
+      "etiqueta": "Plataforma de IA",
+      "resumo": "Infra-estrutura de inteligência artificial e agentes para organizações: conhecimento organizacional, integrações e automação.",
+      "fase": "mvp",
+      "fase_confirmada": true,
+      "fase_actualizada_em": "2026-12-06",
+      "problema": "Nas organizações, o conhecimento está disperso por documentos, ferramentas e pessoas, e os processos dependem de trabalho manual repetitivo. Quando usam inteligência artificial, fazem-no de forma isolada: sem acesso ao contexto da organização, sem integração com os sistemas existentes e sem controlo sobre o que é executado.",
+      "publico": "Organizações que precisam de coordenar conhecimento, agentes e processos.",
+      "visao": "A Nexa é uma plataforma de inteligência artificial e agentes para organizações. Não é um chatbot:\né uma camada de inteligência concebida para coordenar agentes, modelos, ferramentas, fontes de conhecimento\ne processos de execução.\n\nA visão inclui:\n\n- ambientes de trabalho;\n- conhecimento organizacional;\n- agentes;\n- integrações e automação.\n\nA Nexa encontra-se em desenvolvimento do MVP. A arquitectura apresentada é a de referência e será actualizada com os marcos concluídos.",
+      "pilares_visao": [
+        {
+          "titulo": "Ambientes de trabalho",
+          "descricao": "Espaços onde equipas e agentes colaboram.",
+          "icone": "layout-dashboard"
+        },
+        {
+          "titulo": "Conhecimento organizacional",
+          "descricao": "Fontes de conhecimento da organização, organizadas e consultáveis.",
+          "icone": "library"
+        },
+        {
+          "titulo": "Agentes",
+          "descricao": "Agentes coordenados para executar tarefas.",
+          "icone": "bot"
+        },
+        {
+          "titulo": "Integrações e automação",
+          "descricao": "Ligação a ferramentas e processos existentes.",
+          "icone": "plug"
+        }
+      ],
+      "sensivel": false,
+      "aviso_dominio_sensivel": "",
+      "responsavel_area": "direccao",
+      "titularidade": "cientificando",
+      "tecnologias": [
+        "Agentes de IA",
+        "LLM",
+        "Sistemas de conhecimento",
+        "Integrações",
+        "Automação"
+      ],
+      "parceiros": [],
+      "marcos": [],
+      "links": [],
+      "destaque": true,
+      "ordem": 1,
+      "seo_descricao": "Infra-estrutura de inteligência artificial e agentes para organizações: conhecimento organizacional, integrações e automação.",
+      "estado_editorial": "publicado",
+      "logotipo_origem": "brand-assets/images/logo-nexa.png",
+      "nota_interna": "Texto do problema redigido a partir da descrição oficial (§6); validar pela Direcção."
+    }
+  ],
+  "membros": [
+    {
+      "slug": "diano-c-budimbo-ja",
+      "nome_publico": "Diano C. Budimbo Já",
+      "fundador": true,
+      "areas": [
+        "direccao",
+        "engenharia"
+      ],
+      "contributo": "Direcção institucional, orientação estratégica, produto e liderança tecnológica.",
+      "funcao_validada": true,
+      "autoriza_foto": true,
+      "foto_origem_legado": "legacy/media/team/diano-budimbo-ja.jpg",
+      "linkedin_url": "",
+      "github_url": "",
+      "ordem": 1,
+      "estado_editorial": "publicado",
+      "autorizacao_registada_em": "2026-12-06"
+    },
+    {
+      "slug": "rafael-m-muhilica",
+      "nome_publico": "Rafael M. Muhilica",
+      "fundador": false,
+      "areas": [
+        "engenharia",
+        "dados"
+      ],
+      "contributo": "Engenharia de software e dados, com contributo em backend, bases de dados e desenvolvimento.",
+      "funcao_validada": true,
+      "autoriza_foto": true,
+      "foto_origem_legado": "legacy/media/team/rafael-muhilica.jpeg",
+      "linkedin_url": "",
+      "github_url": "",
+      "ordem": 2,
+      "estado_editorial": "publicado",
+      "autorizacao_registada_em": "2026-12-06"
+    },
+    {
+      "slug": "dias-f-cavanga",
+      "nome_publico": "Dias F. Cavanga",
+      "fundador": false,
+      "areas": [
+        "financas"
+      ],
+      "contributo": "Contabilidade, finanças e inovação, incluindo apoio à organização financeira e acompanhamento administrativo.",
+      "funcao_validada": true,
+      "autoriza_foto": true,
+      "foto_origem_legado": "legacy/media/team/ifanda-dias-cavanga.jpeg",
+      "linkedin_url": "",
+      "github_url": "",
+      "ordem": 3,
+      "estado_editorial": "publicado",
+      "autorizacao_registada_em": "2026-12-06",
+      "nota_interna": "Nome civil: Ifanda Dias F. Cavanga. Nome público «Dias F. Cavanga» confirmado pela Direcção em 06/12/2026."
+    },
+    {
+      "slug": "botelho-lupapa",
+      "nome_publico": "Botelho Lupapa",
+      "fundador": false,
+      "areas": [
+        "negocios"
+      ],
+      "contributo": "Economia, finanças empresariais, negócios e desenvolvimento de oportunidades.",
+      "funcao_validada": true,
+      "autoriza_foto": true,
+      "foto_origem_legado": "legacy/media/team/botelho-castro-lupapa.jpeg",
+      "linkedin_url": "",
+      "github_url": "",
+      "ordem": 4,
+      "estado_editorial": "publicado",
+      "autorizacao_registada_em": "2026-12-06"
+    },
+    {
+      "slug": "ruben-muapessa",
+      "nome_publico": "Rúben Muapessa",
+      "fundador": false,
+      "areas": [
+        "comunicacao"
+      ],
+      "contributo": "Relações, parcerias, comunicação, divulgação e apoio à produção de conteúdos.",
+      "funcao_validada": true,
+      "autoriza_foto": false,
+      "foto_origem_legado": "",
+      "linkedin_url": "",
+      "github_url": "",
+      "ordem": 5,
+      "estado_editorial": "publicado",
+      "autorizacao_registada_em": null
+    }
+  ],
+  "participacoes": [
+    {
+      "chave": "acelera-angola-orange",
+      "programa": "Acelera Angola–Orange",
+      "organizador": "Orange",
+      "edicao": "",
+      "data": null,
+      "papel": "finalista",
+      "papel_confirmado": false,
+      "quem": "organizacao",
+      "projecto": "conta-certa",
+      "categoria": "",
+      "evidencia_url": "",
+      "nota": "Um de quatro projectos finalistas. Não foi vencedor.",
+      "estado_editorial": "rascunho"
+    },
+    {
+      "chave": "angotic-2026",
+      "programa": "ANGOTIC",
+      "organizador": "",
+      "edicao": "2026",
+      "data": null,
+      "papel": "participacao",
+      "papel_confirmado": true,
+      "quem": "organizacao",
+      "projecto": null,
+      "categoria": "",
+      "evidencia_url": "",
+      "nota": "Participação confirmada pela Direcção em 06/12/2026.",
+      "estado_editorial": "publicado"
+    },
+    {
+      "chave": "devpost-nebius-nvidia",
+      "programa": "Desafios Devpost (Nebius, NVIDIA)",
+      "organizador": "Devpost",
+      "edicao": "2026",
+      "data": null,
+      "papel": "participacao",
+      "papel_confirmado": false,
+      "quem": "membros",
+      "projecto": null,
+      "categoria": "",
+      "evidencia_url": "",
+      "nota": "Confirmar quais desafios e o papel.",
+      "estado_editorial": "rascunho"
+    },
+    {
+      "chave": "lispa-hack-boost",
+      "programa": "LISPA Hack/Boost",
+      "organizador": "LISPA",
+      "edicao": "",
+      "data": null,
+      "papel": "participacao",
+      "papel_confirmado": false,
+      "quem": "membros",
+      "projecto": null,
+      "categoria": "",
+      "evidencia_url": "",
+      "nota": "Confirmar o papel exacto. Não publicar como vitória.",
+      "estado_editorial": "rascunho"
+    },
+    {
+      "chave": "lispa-jumpstart-4",
+      "programa": "LISPA JumpStart",
+      "organizador": "LISPA",
+      "edicao": "4.ª edição",
+      "data": null,
+      "papel": "participacao",
+      "papel_confirmado": true,
+      "quem": "membros",
+      "projecto": "agrointel",
+      "categoria": "",
+      "evidencia_url": "",
+      "nota": "AgroIntel seleccionado entre 30 startups (confirmado pela Direcção, 06/12/2026). Publicado como «Participação» até ser anexada a evidência da selecção; depois, mudar o papel para «Seleccionado» no admin.",
+      "estado_editorial": "publicado"
+    },
+    {
+      "chave": "nasa-space-apps-2026",
+      "programa": "NASA Space Apps Challenge",
+      "organizador": "NASA",
+      "edicao": "2026",
+      "data": null,
+      "papel": "registo",
+      "papel_confirmado": false,
+      "quem": "membros",
+      "projecto": null,
+      "categoria": "",
+      "evidencia_url": "",
+      "nota": "Registo — não é prémio nem selecção (Documentação Oficial §6).",
+      "estado_editorial": "rascunho"
+    },
+    {
+      "chave": "pmi-hackathon-2026",
+      "programa": "PMI Hackathon",
+      "organizador": "",
+      "edicao": "2026",
+      "data": null,
+      "papel": "vencedor",
+      "papel_confirmado": false,
+      "quem": "membros",
+      "projecto": null,
+      "categoria": "",
+      "evidencia_url": "",
+      "nota": "Confirmar nome da equipa, categoria e entidade organizadora.",
+      "estado_editorial": "rascunho"
+    },
+    {
+      "chave": "startup-world-cup-angola-2026",
+      "programa": "Startup World Cup Angola",
+      "organizador": "",
+      "edicao": "2026",
+      "data": null,
+      "papel": "candidatura",
+      "papel_confirmado": false,
+      "quem": "organizacao",
+      "projecto": null,
+      "categoria": "",
+      "evidencia_url": "",
+      "nota": "Confirmar o papel (candidatura, selecção...).",
+      "estado_editorial": "rascunho"
+    }
+  ]
+}
