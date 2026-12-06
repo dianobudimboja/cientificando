@@ -51,6 +51,24 @@ class FormularioEditorial(forms.ModelForm):
         return dados
 
 
+class RevalidarMixin:
+    """Acção «Revalidar no site»: força a actualização imediata das páginas afectadas."""
+
+    @admin.action(description="Revalidar no site")
+    def accao_revalidar(self, request: HttpRequest, queryset: QuerySet[Any]) -> None:
+        from apps.publicacao.revalidacao import enviar, tags_de
+
+        tags = {tag for obj in queryset for tag in tags_de(obj)}
+        if enviar(tags):
+            self.message_user(request, "Pedido de revalidação enviado ao site.", messages.SUCCESS)  # type: ignore[attr-defined]
+        else:
+            self.message_user(  # type: ignore[attr-defined]
+                request,
+                "Não foi possível contactar o site. As páginas actualizam-se no ciclo diário.",
+                messages.WARNING,
+            )
+
+
 class ContadorMedia:
     """Contadores de caracteres nos campos com limite (04 §6)."""
 
@@ -58,9 +76,9 @@ class ContadorMedia:
         js = ("gestao/contador.js",)
 
 
-class PublicavelAdmin(ContadorMedia, SimpleHistoryAdmin, ModelAdmin):  # type: ignore[type-arg]
+class PublicavelAdmin(RevalidarMixin, ContadorMedia, SimpleHistoryAdmin, ModelAdmin):  # type: ignore[type-arg]
     form = FormularioEditorial
-    actions = ["accao_submeter", "accao_publicar", "accao_arquivar"]
+    actions = ["accao_submeter", "accao_publicar", "accao_arquivar", "accao_revalidar"]
     list_filter_submit = True
     warn_unsaved_form = True
     caminho_no_site: str | None = None  # ex.: "/portfolio/{slug}/"
@@ -120,10 +138,11 @@ class PublicavelAdmin(ContadorMedia, SimpleHistoryAdmin, ModelAdmin):  # type: i
         self._aplicar(request, queryset, arquivar, "arquivado(s)")
 
 
-class InstitucionalAdmin(ContadorMedia, SimpleHistoryAdmin, ModelAdmin):  # type: ignore[type-arg]
+class InstitucionalAdmin(RevalidarMixin, ContadorMedia, SimpleHistoryAdmin, ModelAdmin):  # type: ignore[type-arg]
     """Conteúdo institucional sem fluxo editorial (sempre público; validado no clean)."""
 
     warn_unsaved_form = True
+    actions = ["accao_revalidar"]
 
     def save_model(self, request: HttpRequest, obj: Any, form: Any, change: bool) -> None:
         obj._history_user = request.user

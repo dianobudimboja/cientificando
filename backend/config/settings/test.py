@@ -35,3 +35,4 @@ LOGGING = {
     "handlers": {"nulo": {"class": "logging.NullHandler"}},
     "root": {"handlers": ["nulo"], "level": "WARNING"},
 }
+REVALIDACAO_ACTIVA = False  # os testes de revalidação activam-na explicitamente

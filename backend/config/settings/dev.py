@@ -13,8 +13,7 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 FRONTEND_API_KEY = env("FRONTEND_API_KEY", default="dev-frontend-key")
 REVALIDATE_SECRET = env("REVALIDATE_SECRET", default="dev-revalidate-secret")
 CONTACTO_IP_SAL = env("CONTACTO_IP_SAL", default="dev-sal")
-# Chave secreta de teste oficial do Turnstile: aceita sempre (https://developers.cloudflare.com/turnstile/)
-TURNSTILE_SECRET_KEY = env("TURNSTILE_SECRET_KEY", default="1x0000000000000000000000000000000AA")
+TURNSTILE_SECRET_KEY = env("TURNSTILE_SECRET_KEY", default="")  # vazio: verificação ignorada em dev
 
 API_DOCS_PUBLICOS = True
 REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = [

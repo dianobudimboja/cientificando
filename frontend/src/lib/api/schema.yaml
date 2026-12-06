@@ -1,0 +1,1630 @@
+openapi: 3.1.0
+info:
+  title: API Cientificando
+  version: 1.0.0
+  description: API pública (só leitura) da plataforma web oficial da Cientificando.
+    Só devolve conteúdo publicado. A única escrita é o pedido de contacto, reservado
+    ao frontend (cabeçalho X-Frontend-Key).
+paths:
+  /api/v1/areas/:
+    get:
+      operationId: areas_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - areas
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Area'
+          description: ''
+  /api/v1/areas/{slug}/:
+    get:
+      operationId: areas_retrieve
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - areas
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AreaDetalhe'
+          description: ''
+  /api/v1/artigos/:
+    get:
+      operationId: artigos_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      parameters:
+      - in: query
+        name: categoria
+        schema:
+          type: string
+        description: Slug da categoria
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - artigos
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedArtigoResumoList'
+          description: ''
+  /api/v1/artigos/{slug}/:
+    get:
+      operationId: artigos_retrieve
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - artigos
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtigoDetalhe'
+          description: ''
+  /api/v1/categorias/:
+    get:
+      operationId: categorias_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - categorias
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Categoria'
+          description: ''
+  /api/v1/contactos/:
+    post:
+      operationId: contactos_create
+      parameters:
+      - in: header
+        name: X-Frontend-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-Visitor-IP
+        schema:
+          type: string
+      tags:
+      - contactos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PedidoContactoRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RespostaOk'
+          description: ''
+        '400':
+          description: 'Erros de validação: {"erros": {...}}'
+        '403':
+          description: Sem chave do frontend
+        '429':
+          description: Demasiados pedidos
+  /api/v1/contactos/tipos/:
+    get:
+      operationId: contactos_tipos_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - contactos
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TipoPedido'
+          description: ''
+  /api/v1/institucional/:
+    get:
+      operationId: institucional_retrieve
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - institucional
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Institucional'
+          description: ''
+  /api/v1/investigacao/:
+    get:
+      operationId: investigacao_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - investigacao
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AreaInvestigacao'
+          description: ''
+  /api/v1/mapa-do-site/:
+    get:
+      operationId: mapa_do_site_retrieve
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - mapa-do-site
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MapaDoSite'
+          description: ''
+  /api/v1/membros/:
+    get:
+      operationId: membros_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - membros
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Membro'
+          description: ''
+  /api/v1/organizacao/:
+    get:
+      operationId: organizacao_retrieve
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - organizacao
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organizacao'
+          description: ''
+  /api/v1/paginas-legais/{slug}/:
+    get:
+      operationId: paginas_legais_retrieve
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - paginas-legais
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaLegal'
+          description: ''
+  /api/v1/participacoes/:
+    get:
+      operationId: participacoes_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      parameters:
+      - in: query
+        name: projecto
+        schema:
+          type: string
+        description: Slug do projecto
+      tags:
+      - participacoes
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Participacao'
+          description: ''
+  /api/v1/projectos/:
+    get:
+      operationId: projectos_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      parameters:
+      - in: query
+        name: area
+        schema:
+          type: string
+        description: Slug da área
+      - in: query
+        name: destaque
+        schema:
+          type: boolean
+      tags:
+      - projectos
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ListaProjectos'
+          description: ''
+  /api/v1/projectos/{slug}/:
+    get:
+      operationId: projectos_retrieve
+      description: |-
+        Detalhe com 2 relacionados (primeiro da mesma área). O projecto e os relacionados vêm
+        numa só query, e as tecnologias são agregadas no Postgres: 6 queries no total.
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - projectos
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectoDetalhe'
+          description: ''
+  /api/v1/videos/:
+    get:
+      operationId: videos_list
+      description: Acrescenta Cache-Control às respostas GET bem-sucedidas (o ETag
+        vem do middleware).
+      tags:
+      - videos
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Video'
+          description: ''
+components:
+  schemas:
+    Area:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        nome:
+          type: string
+          maxLength: 80
+        icone:
+          allOf:
+          - $ref: '#/components/schemas/IconeEnum'
+          title: Ícone
+        resumo:
+          type: string
+          maxLength: 220
+        entregaveis:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        pagina_propria:
+          type: boolean
+          title: Página própria
+          description: 'Sem página própria, liga para outra secção (ex.: Divulgação
+            → Conhecimento).'
+        ordem:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - entregaveis
+      - icone
+      - nome
+      - resumo
+    AreaColaboracao:
+      type: object
+      properties:
+        nome:
+          type: string
+          maxLength: 80
+        descricao:
+          type: string
+          title: Descrição
+          maxLength: 220
+      required:
+      - nome
+    AreaDetalhe:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        nome:
+          type: string
+          maxLength: 80
+        icone:
+          allOf:
+          - $ref: '#/components/schemas/IconeEnum'
+          title: Ícone
+        resumo:
+          type: string
+          maxLength: 220
+        entregaveis:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        pagina_propria:
+          type: boolean
+          title: Página própria
+          description: 'Sem página própria, liga para outra secção (ex.: Divulgação
+            → Conhecimento).'
+        ordem:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        descricao:
+          type: string
+          title: Descrição
+          description: Markdown.
+        seo_descricao:
+          type: string
+          title: Descrição SEO
+          maxLength: 200
+        projectos:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectoResumo'
+      required:
+      - entregaveis
+      - icone
+      - nome
+      - projectos
+      - resumo
+    AreaFuncionalEnum:
+      enum:
+      - direccao
+      - engenharia
+      - dados
+      - financas
+      - negocios
+      - comunicacao
+      type: string
+    AreaInvestigacao:
+      type: object
+      properties:
+        nome:
+          type: string
+          maxLength: 80
+        descricao:
+          type: string
+          title: Descrição
+          maxLength: 260
+        icone:
+          allOf:
+          - $ref: '#/components/schemas/IconeEnum'
+          title: Ícone
+      required:
+      - descricao
+      - icone
+      - nome
+    AreaResumo:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        nome:
+          type: string
+          maxLength: 80
+        icone:
+          allOf:
+          - $ref: '#/components/schemas/IconeEnum'
+          title: Ícone
+      required:
+      - icone
+      - nome
+    ArtigoDetalhe:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        titulo:
+          type: string
+          title: Título
+          maxLength: 140
+        resumo:
+          type: string
+          maxLength: 220
+        categoria:
+          $ref: '#/components/schemas/Categoria'
+        autor:
+          oneOf:
+          - $ref: '#/components/schemas/Autor'
+          - type: 'null'
+          readOnly: true
+        publicado_em:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        tempo_leitura:
+          type: integer
+          readOnly: true
+          title: Tempo de leitura (min)
+        capa:
+          oneOf:
+          - $ref: '#/components/schemas/Imagem'
+          - type: 'null'
+          readOnly: true
+        corpo:
+          type: string
+          description: Markdown.
+        seo_descricao:
+          type: string
+          title: Descrição SEO
+          maxLength: 200
+        relacionados:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArtigoResumo'
+          readOnly: true
+      required:
+      - autor
+      - capa
+      - categoria
+      - corpo
+      - relacionados
+      - resumo
+      - tempo_leitura
+      - titulo
+    ArtigoResumo:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        titulo:
+          type: string
+          title: Título
+          maxLength: 140
+        resumo:
+          type: string
+          maxLength: 220
+        categoria:
+          $ref: '#/components/schemas/Categoria'
+        autor:
+          oneOf:
+          - $ref: '#/components/schemas/Autor'
+          - type: 'null'
+          readOnly: true
+        publicado_em:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        tempo_leitura:
+          type: integer
+          readOnly: true
+          title: Tempo de leitura (min)
+        capa:
+          oneOf:
+          - $ref: '#/components/schemas/Imagem'
+          - type: 'null'
+          readOnly: true
+      required:
+      - autor
+      - capa
+      - categoria
+      - resumo
+      - tempo_leitura
+      - titulo
+    Assinaturas:
+      type: object
+      properties:
+        institucional:
+          type: string
+        proposito:
+          type: string
+      required:
+      - institucional
+      - proposito
+    Autor:
+      type: object
+      properties:
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        nome:
+          type: string
+      required:
+      - nome
+      - slug
+    BlankEnum:
+      enum:
+      - ''
+    Canal:
+      type: object
+      properties:
+        tipo:
+          $ref: '#/components/schemas/TipoCanalEnum'
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        identificador:
+          type: string
+          description: 'Ex.: @cientificando17'
+          maxLength: 60
+      required:
+      - tipo
+    Categoria:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        nome:
+          type: string
+          maxLength: 60
+      required:
+      - nome
+    EntradaMapa:
+      type: object
+      properties:
+        slug:
+          type: string
+        actualizado_em:
+          type: string
+          format: date-time
+      required:
+      - actualizado_em
+      - slug
+    EscalaFase:
+      type: object
+      properties:
+        valor:
+          type: string
+        rotulo:
+          type: string
+      required:
+      - rotulo
+      - valor
+    EstadoMarcoEnum:
+      enum:
+      - concluido
+      - previsto
+      type: string
+    FaseEnum:
+      enum:
+      - ideia
+      - descoberta
+      - prototipo
+      - mvp
+      - piloto
+      - producao
+      - manutencao
+      - suspenso
+      - encerrado
+      type: string
+    FaseMetodoEnum:
+      enum:
+      - analisar
+      - compreender
+      - transformar
+      type: string
+    IconeEnum:
+      enum:
+      - code-xml
+      - brain-circuit
+      - database
+      - layers
+      - workflow
+      - flask-conical
+      - megaphone
+      - building-2
+      - landmark
+      - users
+      - graduation-cap
+      - book-open-check
+      - test-tube-diagonal
+      - shield-check
+      - activity
+      - git-branch
+      - brain
+      - ruler
+      - scale
+      - cpu
+      - lightbulb
+      - handshake
+      - target
+      - refresh-cw
+      - compass
+      - crosshair
+      - telescope
+      - route
+      - gauge
+      - tag
+      - user-round
+      - badge-check
+      - calendar
+      - milestone
+      - clipboard-list
+      - info
+      - file-clock
+      - lock-keyhole
+      - award
+      - circle-play
+      - library
+      - book-open
+      - send
+      - mail
+      - map-pin
+      - languages
+      - bot
+      - plug
+      - layout-dashboard
+      - newspaper
+      - message-square
+      - message-circle
+      - menu
+      - x
+      - arrow-right
+      - arrow-up-right
+      - chevron-right
+      - check
+      - circle-dot
+      - circle-alert
+      type: string
+    Imagem:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+        largura:
+          type: integer
+        altura:
+          type: integer
+        alt:
+          type: string
+      required:
+      - alt
+      - altura
+      - largura
+      - url
+    Institucional:
+      type: object
+      properties:
+        principios:
+          type: array
+          items:
+            $ref: '#/components/schemas/Principio'
+        metodo:
+          type: array
+          items:
+            $ref: '#/components/schemas/PassoMetodo'
+        padroes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Padrao'
+        areas_colaboracao:
+          type: array
+          items:
+            $ref: '#/components/schemas/AreaColaboracao'
+      required:
+      - areas_colaboracao
+      - metodo
+      - padroes
+      - principios
+    Link:
+      type: object
+      properties:
+        rotulo:
+          type: string
+          title: Rótulo
+          maxLength: 60
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+        tipo:
+          $ref: '#/components/schemas/TipoLinkEnum'
+        tipo_rotulo:
+          type: string
+      required:
+      - rotulo
+      - tipo
+      - tipo_rotulo
+      - url
+    ListaProjectos:
+      type: object
+      properties:
+        count:
+          type: integer
+        escala_fases:
+          type: array
+          items:
+            $ref: '#/components/schemas/EscalaFase'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectoResumo'
+      required:
+      - count
+      - escala_fases
+      - results
+    MapaDoSite:
+      type: object
+      properties:
+        areas:
+          type: array
+          items:
+            $ref: '#/components/schemas/EntradaMapa'
+        projectos:
+          type: array
+          items:
+            $ref: '#/components/schemas/EntradaMapa'
+        artigos:
+          type: array
+          items:
+            $ref: '#/components/schemas/EntradaMapa'
+        paginas_legais:
+          type: array
+          items:
+            $ref: '#/components/schemas/EntradaMapa'
+      required:
+      - areas
+      - artigos
+      - paginas_legais
+      - projectos
+    Marco:
+      type: object
+      properties:
+        titulo:
+          type: string
+          title: Título
+          maxLength: 120
+        estado:
+          $ref: '#/components/schemas/EstadoMarcoEnum'
+        estado_rotulo:
+          type: string
+        data:
+          type:
+          - string
+          - 'null'
+          format: date
+        evidencia_url:
+          title: URL da evidência
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+      required:
+      - estado_rotulo
+      - titulo
+    Membro:
+      type: object
+      description: 'Não existe o campo «cargo»: só áreas funcionais e contributo (§7).'
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        nome:
+          type: string
+        iniciais:
+          type: string
+          readOnly: true
+        fundador:
+          type: boolean
+          description: Único título usado no site. Só pode existir um fundador.
+        areas:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValorRotulo'
+          readOnly: true
+        contributo:
+          type: string
+          maxLength: 220
+        foto:
+          oneOf:
+          - $ref: '#/components/schemas/Imagem'
+          - type: 'null'
+          readOnly: true
+        linkedin_url:
+          title: LinkedIn
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        github_url:
+          title: GitHub
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+      required:
+      - areas
+      - contributo
+      - foto
+      - iniciais
+      - nome
+    Organizacao:
+      type: object
+      properties:
+        nome:
+          type: string
+          maxLength: 80
+        declaracao_identidade:
+          type: string
+          title: Declaração de identidade
+          maxLength: 400
+        proposito:
+          type: string
+          title: Propósito
+          maxLength: 400
+        visao:
+          type: string
+          title: Visão
+          maxLength: 400
+        missao:
+          type: string
+          title: Missão
+          maxLength: 400
+        missao_na_pratica:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        proposta_valor:
+          type: string
+          title: Proposta de valor
+          maxLength: 300
+        assinaturas:
+          allOf:
+          - $ref: '#/components/schemas/Assinaturas'
+          readOnly: true
+        localizacao:
+          type: string
+          title: Localização
+          maxLength: 80
+        email:
+          type: string
+          format: email
+        whatsapp_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+          readOnly: true
+        whatsapp_numero:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+        tempo_resposta:
+          type: string
+          title: Tempo de resposta
+          maxLength: 60
+        canais:
+          type: array
+          items:
+            $ref: '#/components/schemas/Canal'
+          readOnly: true
+        google_verificacao:
+          type: string
+          title: Verificação Google
+          maxLength: 80
+      required:
+      - assinaturas
+      - canais
+      - declaracao_identidade
+      - email
+      - localizacao
+      - missao
+      - missao_na_pratica
+      - proposito
+      - proposta_valor
+      - visao
+      - whatsapp_numero
+      - whatsapp_url
+    Padrao:
+      type: object
+      properties:
+        nome:
+          type: string
+          maxLength: 40
+        descricao:
+          type: string
+          title: Descrição
+          maxLength: 220
+        icone:
+          allOf:
+          - $ref: '#/components/schemas/IconeEnum'
+          title: Ícone
+      required:
+      - descricao
+      - icone
+      - nome
+    PaginaLegal:
+      type: object
+      properties:
+        slug:
+          allOf:
+          - $ref: '#/components/schemas/SlugEnum'
+          pattern: ^[-a-zA-Z0-9_]+$
+        titulo:
+          type: string
+          title: Título
+          maxLength: 120
+        conteudo:
+          type: string
+          title: Conteúdo
+          description: Markdown.
+        actualizada_em:
+          type: string
+          format: date
+      required:
+      - actualizada_em
+      - conteudo
+      - slug
+      - titulo
+    PaginatedArtigoResumoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArtigoResumo'
+    PapelEnum:
+      enum:
+      - registo
+      - candidatura
+      - participacao
+      - seleccionado
+      - finalista
+      - vencedor
+      type: string
+    Parceiro:
+      type: object
+      properties:
+        nome:
+          type: string
+        url:
+          type: string
+      required:
+      - nome
+      - url
+    Participacao:
+      type: object
+      properties:
+        chave:
+          type: string
+          description: Identificador estável (usado na carga de dados).
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        programa:
+          type: string
+        organizador:
+          type: string
+        programa_url:
+          type: string
+        edicao:
+          type: string
+          title: Edição
+          maxLength: 60
+        data:
+          type:
+          - string
+          - 'null'
+          format: date
+        papel:
+          $ref: '#/components/schemas/PapelEnum'
+        papel_rotulo:
+          type: string
+        quem:
+          $ref: '#/components/schemas/QuemParticipaEnum'
+        quem_rotulo:
+          type: string
+        projecto:
+          oneOf:
+          - $ref: '#/components/schemas/ProjectoRef'
+          - type: 'null'
+          readOnly: true
+        categoria:
+          type: string
+          maxLength: 120
+        evidencia_url:
+          title: URL da evidência
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        nota:
+          type: string
+          description: Texto público curto.
+          maxLength: 200
+      required:
+      - chave
+      - organizador
+      - papel
+      - papel_rotulo
+      - programa
+      - programa_url
+      - projecto
+      - quem_rotulo
+    ParticipacaoDestaque:
+      type: object
+      properties:
+        papel:
+          type: string
+        papel_rotulo:
+          type: string
+        programa:
+          type: string
+      required:
+      - papel
+      - papel_rotulo
+      - programa
+    PassoMetodo:
+      type: object
+      properties:
+        numero:
+          type: integer
+          maximum: 8
+          minimum: 1
+          title: Número
+        fase:
+          $ref: '#/components/schemas/FaseMetodoEnum'
+        fase_rotulo:
+          type: string
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 40
+        descricao:
+          type: string
+          title: Descrição
+          maxLength: 220
+      required:
+      - descricao
+      - fase
+      - fase_rotulo
+      - nome
+      - numero
+    PedidoContactoRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 2
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        organizacao:
+          type: string
+          default: ''
+          maxLength: 150
+        tipo:
+          $ref: '#/components/schemas/TipoPedidoEnum'
+        mensagem:
+          type: string
+          minLength: 20
+          maxLength: 5000
+        consentimento:
+          type: boolean
+        website:
+          type: string
+          default: ''
+          maxLength: 200
+        turnstile_token:
+          type: string
+          default: ''
+          maxLength: 4096
+      required:
+      - consentimento
+      - email
+      - mensagem
+      - nome
+      - tipo
+    Pilar:
+      type: object
+      properties:
+        titulo:
+          type: string
+          title: Título
+          maxLength: 60
+        descricao:
+          type: string
+          title: Descrição
+          maxLength: 160
+        icone:
+          allOf:
+          - $ref: '#/components/schemas/IconeEnum'
+          title: Ícone
+      required:
+      - descricao
+      - icone
+      - titulo
+    Principio:
+      type: object
+      properties:
+        nome:
+          type: string
+          maxLength: 60
+        descricao:
+          type: string
+          title: Descrição
+          maxLength: 220
+        icone:
+          allOf:
+          - $ref: '#/components/schemas/IconeEnum'
+          title: Ícone
+      required:
+      - descricao
+      - icone
+      - nome
+    ProjectoDetalhe:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        nome:
+          type: string
+          maxLength: 80
+        tipo:
+          $ref: '#/components/schemas/TipoProjectoEnum'
+        tipo_rotulo:
+          type: string
+        etiqueta:
+          type: string
+          maxLength: 32
+        resumo:
+          type: string
+          maxLength: 180
+        area:
+          $ref: '#/components/schemas/AreaResumo'
+        fase:
+          $ref: '#/components/schemas/FaseEnum'
+        fase_rotulo:
+          type: string
+        fase_posicao:
+          type:
+          - integer
+          - 'null'
+        fase_actualizada_em:
+          type:
+          - string
+          - 'null'
+          format: date
+        participacao_destaque:
+          oneOf:
+          - $ref: '#/components/schemas/ParticipacaoDestaque'
+          - type: 'null'
+          readOnly: true
+        logotipo:
+          oneOf:
+          - $ref: '#/components/schemas/Imagem'
+          - type: 'null'
+          readOnly: true
+        capa:
+          oneOf:
+          - $ref: '#/components/schemas/Imagem'
+          - type: 'null'
+          readOnly: true
+        destaque:
+          type: boolean
+          description: Aparece no pipeline da página inicial.
+        sensivel:
+          type: boolean
+          title: Domínio sensível
+          description: Saúde, finanças… exige aviso (§10).
+        problema:
+          type: string
+          maxLength: 800
+        publico:
+          type: string
+          title: Público
+          maxLength: 200
+        visao:
+          type: string
+          title: Visão
+          description: Markdown.
+        pilares_visao:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pilar'
+        aviso_dominio_sensivel:
+          type: string
+          title: Aviso de domínio sensível
+          maxLength: 400
+        responsavel_area:
+          title: Área responsável
+          oneOf:
+          - $ref: '#/components/schemas/AreaFuncionalEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        responsavel_area_rotulo:
+          type: string
+        titularidade:
+          oneOf:
+          - $ref: '#/components/schemas/TitularidadeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        titularidade_rotulo:
+          type: string
+        marcos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Marco'
+        parceiros:
+          type: array
+          items:
+            $ref: '#/components/schemas/Parceiro'
+          readOnly: true
+        tecnologias:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        participacoes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Participacao'
+          readOnly: true
+        seo_descricao:
+          type: string
+          title: Descrição SEO
+          maxLength: 200
+        relacionados:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectoResumo'
+          readOnly: true
+      required:
+      - area
+      - capa
+      - fase_posicao
+      - fase_rotulo
+      - links
+      - logotipo
+      - marcos
+      - nome
+      - parceiros
+      - participacao_destaque
+      - participacoes
+      - pilares_visao
+      - relacionados
+      - responsavel_area_rotulo
+      - resumo
+      - tecnologias
+      - tipo
+      - tipo_rotulo
+      - titularidade_rotulo
+    ProjectoRef:
+      type: object
+      properties:
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        nome:
+          type: string
+      required:
+      - nome
+      - slug
+    ProjectoResumo:
+      type: object
+      properties:
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        nome:
+          type: string
+          maxLength: 80
+        tipo:
+          $ref: '#/components/schemas/TipoProjectoEnum'
+        tipo_rotulo:
+          type: string
+        etiqueta:
+          type: string
+          maxLength: 32
+        resumo:
+          type: string
+          maxLength: 180
+        area:
+          $ref: '#/components/schemas/AreaResumo'
+        fase:
+          $ref: '#/components/schemas/FaseEnum'
+        fase_rotulo:
+          type: string
+        fase_posicao:
+          type:
+          - integer
+          - 'null'
+        fase_actualizada_em:
+          type:
+          - string
+          - 'null'
+          format: date
+        participacao_destaque:
+          oneOf:
+          - $ref: '#/components/schemas/ParticipacaoDestaque'
+          - type: 'null'
+          readOnly: true
+        logotipo:
+          oneOf:
+          - $ref: '#/components/schemas/Imagem'
+          - type: 'null'
+          readOnly: true
+        capa:
+          oneOf:
+          - $ref: '#/components/schemas/Imagem'
+          - type: 'null'
+          readOnly: true
+        destaque:
+          type: boolean
+          description: Aparece no pipeline da página inicial.
+        sensivel:
+          type: boolean
+          title: Domínio sensível
+          description: Saúde, finanças… exige aviso (§10).
+      required:
+      - area
+      - capa
+      - fase_posicao
+      - fase_rotulo
+      - logotipo
+      - nome
+      - participacao_destaque
+      - resumo
+      - tipo
+      - tipo_rotulo
+    QuemParticipaEnum:
+      enum:
+      - organizacao
+      - membros
+      type: string
+    RespostaOk:
+      type: object
+      properties:
+        ok:
+          type: boolean
+      required:
+      - ok
+    SlugEnum:
+      enum:
+      - privacidade
+      - termos
+      type: string
+    TipoCanalEnum:
+      enum:
+      - youtube
+      - instagram
+      - linkedin
+      - github
+      - outro
+      type: string
+    TipoLinkEnum:
+      enum:
+      - site
+      - demo
+      - repositorio
+      - documento
+      type: string
+    TipoPedido:
+      type: object
+      properties:
+        valor:
+          type: string
+        rotulo:
+          type: string
+        icone:
+          type: string
+      required:
+      - icone
+      - rotulo
+      - valor
+    TipoPedidoEnum:
+      enum:
+      - software
+      - ia
+      - dados
+      - produto
+      - parceria
+      - imprensa_programa
+      - outro
+      type: string
+    TipoProjectoEnum:
+      enum:
+      - produto_proprio
+      - iniciativa
+      - em_parceria
+      type: string
+    TitularidadeEnum:
+      enum:
+      - cientificando
+      - em_formalizacao
+      - parceria
+      type: string
+    ValorRotulo:
+      type: object
+      properties:
+        valor:
+          type: string
+        rotulo:
+          type: string
+      required:
+      - rotulo
+      - valor
+    Video:
+      type: object
+      properties:
+        titulo:
+          type: string
+          title: Título
+          maxLength: 140
+        url_youtube:
+          type: string
+          format: uri
+          title: URL do YouTube
+          maxLength: 200
+        publicado_em:
+          type: string
+          format: date
+        destaque:
+          type: boolean
+      required:
+      - publicado_em
+      - titulo
+      - url_youtube

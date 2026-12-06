@@ -3,9 +3,17 @@ name: backend
 on:
   push:
     branches: [main, plataforma-v3]
-    paths: ["backend/**", "docs/site/dados-iniciais/**", ".github/workflows/backend.yml"]
+    paths:
+      - "backend/**"
+      - "docs/site/dados-iniciais/**"
+      - "frontend/src/lib/api/schema.yaml"
+      - ".github/workflows/backend.yml"
   pull_request:
-    paths: ["backend/**", "docs/site/dados-iniciais/**", ".github/workflows/backend.yml"]
+    paths:
+      - "backend/**"
+      - "docs/site/dados-iniciais/**"
+      - "frontend/src/lib/api/schema.yaml"
+      - ".github/workflows/backend.yml"
 
 permissions:
   contents: read
@@ -49,8 +57,18 @@ jobs:
         run: uv run python manage.py makemigrations --check --dry-run
       - name: Testes (cobertura ≥ 85%)
         run: uv run pytest --create-db --cov --cov-report=term-missing
-      - name: Schema OpenAPI válido
-        run: uv run python manage.py spectacular --validate --fail-on-warn --file /tmp/schema.yaml
+      - name: Schema OpenAPI válido e sincronizado com o frontend
+        run: |
+          uv run python manage.py spectacular --validate --fail-on-warn --file /tmp/schema.yaml
+          diff -u ../frontend/src/lib/api/schema.yaml /tmp/schema.yaml
+      - name: Conteúdo publicado cumpre as regras (verificar_conteudo)
+        run: |
+          uv run python manage.py migrate --noinput
+          uv run python manage.py carregar_dados_oficiais
+          uv run python manage.py verificar_conteudo
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.dev
+          REVALIDACAO_ACTIVA: "false"
       - name: check --deploy (settings de produção)
         run: uv run python manage.py check --deploy --fail-level WARNING
         env:

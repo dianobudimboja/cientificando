@@ -11,7 +11,7 @@ from apps.nucleo.views import saude
 urlpatterns = [
     path("gestao/", admin.site.urls),
     path("saude/", saude, name="saude"),
-    path("api/v1/", include("config.api_urls")),
+    path("api/v1/", include(("config.api_urls", "api"))),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
 ]
 

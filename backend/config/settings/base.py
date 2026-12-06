@@ -196,6 +196,7 @@ FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000").rstrip("/")
 FRONTEND_API_KEY = env("FRONTEND_API_KEY", default="")
 REVALIDATE_SECRET = env("REVALIDATE_SECRET", default="")
 REVALIDACAO_TIMEOUT = 3  # segundos
+REVALIDACAO_ACTIVA = env.bool("REVALIDACAO_ACTIVA", default=True)
 CONTACTO_EMAIL_DESTINO = env("CONTACTO_EMAIL_DESTINO", default="cientificando17@gmail.com")
 CONTACTO_IP_SAL = env("CONTACTO_IP_SAL", default="")
 CONTACTO_LIMITE_POR_HORA = 5
@@ -237,7 +238,19 @@ SPECTACULAR_SETTINGS = {
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
     "REDOC_DIST": "SIDECAR",
     "ENUM_GENERATE_CHOICE_DESCRIPTION": False,
-    "ENUM_NAME_OVERRIDES": {},
+    "ENUM_NAME_OVERRIDES": {
+        "FaseEnum": "apps.nucleo.enums.Fase",
+        "FaseMetodoEnum": "apps.nucleo.enums.FaseMetodo",
+        "TipoProjectoEnum": "apps.nucleo.enums.TipoProjecto",
+        "TipoLinkEnum": "apps.nucleo.enums.TipoLink",
+        "TipoCanalEnum": "apps.nucleo.enums.TipoCanal",
+        "TipoPedidoEnum": "apps.nucleo.enums.TipoPedido",
+        "PapelEnum": "apps.nucleo.enums.Papel",
+        "EstadoMarcoEnum": "apps.nucleo.enums.EstadoMarco",
+        "AreaFuncionalEnum": "apps.nucleo.enums.AreaFuncional",
+        "TitularidadeEnum": "apps.nucleo.enums.Titularidade",
+        "QuemParticipaEnum": "apps.nucleo.enums.QuemParticipa",
+    },
     "POSTPROCESSING_HOOKS": ["drf_spectacular.hooks.postprocess_schema_enums"],
 }
 API_DOCS_PUBLICOS = False

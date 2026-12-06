@@ -253,6 +253,7 @@ dependencies = [
     { name = "nh3" },
     { name = "pillow" },
     { name = "psycopg", extra = ["binary"] },
+    { name = "requests" },
     { name = "sentry-sdk" },
     { name = "whitenoise" },
 ]
@@ -291,6 +292,7 @@ requires-dist = [
     { name = "nh3", specifier = ">=0.3.8" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.9" },
+    { name = "requests", specifier = ">=2.32" },
     { name = "sentry-sdk", specifier = ">=3.0.2" },
     { name = "whitenoise", specifier = ">=6.12.0" },
 ]
