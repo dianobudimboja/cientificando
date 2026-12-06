@@ -7,7 +7,7 @@ from typing import Any
 from django import forms
 from django.conf import settings
 from django.http import HttpRequest
-from django.urls import reverse_lazy
+from django.urls import NoReverseMatch, reverse, reverse_lazy
 from django_otp.admin import OTPAdminAuthenticationForm
 from unfold.sites import UnfoldAdminSite
 from unfold.widgets import UnfoldAdminPasswordWidget, UnfoldAdminTextInputWidget
@@ -103,6 +103,10 @@ def _so_superutilizador(request: HttpRequest) -> bool:
 
 
 def _item(titulo: str, icone: str, url: str, permissao: str | None = None) -> dict[str, Any]:
+    try:
+        reverse(url)
+    except NoReverseMatch:
+        return {}
     item: dict[str, Any] = {"title": titulo, "icon": icone, "link": reverse_lazy(url)}
     if permissao:
         item["permission"] = _pode(permissao)
@@ -284,7 +288,9 @@ def navegacao(request: HttpRequest) -> list[dict[str, Any]]:
             ],
         }
     )
-    return grupos
+    for grupo in grupos:
+        grupo["items"] = [i for i in grupo["items"] if i]
+    return [g for g in grupos if g["items"]]
 
 
 def painel_inicial(request: HttpRequest, context: dict[str, Any]) -> dict[str, Any]:

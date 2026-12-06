@@ -52,6 +52,13 @@ INSTALLED_APPS = [
     "axes",
     # Domínio
     "apps.nucleo",
+    "apps.institucional",
+    "apps.portfolio",
+    "apps.pessoas",
+    "apps.participacoes",
+    "apps.conhecimento",
+    "apps.contactos",
+    "apps.publicacao",
 ]
 
 MIDDLEWARE = [
