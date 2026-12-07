@@ -55,7 +55,7 @@ SENTRY_DSN=
 
 **Pré-requisitos:**
 - Fase 8 aprovada;
-- perguntas em aberto 1, 3, 4, 6, 7 e 8 respondidas;
+- decisões da tabela de `00` §3 aplicadas e validadas no admin (fases, problema da Nexa, evidência da LISPA);
 - **credenciais antigas rodadas**.
 
 1. **Exportar os contactos antigos:** com o site antigo ainda no ar, correr `python manage.py importar_legado --dsn <DATABASE_URL antigo>` contra a BD nova. Confirmar a contagem.

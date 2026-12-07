@@ -110,7 +110,7 @@ Vantagens: os pedidos ficam **guardados na BD** (mini-CRM no admin, com estados:
 ## 8. Desempenho
 
 - **Visitante:** HTML estático na CDN; JS mínimo (menu, filtros, formulário, reveal); fontes self-hosted (2 WOFF2 variáveis, cerca de 50 KB); ícones Lucide importados individualmente (tree-shaking); imagens via `next/image` a partir do Cloudinary; ilustração do hero em SVG inline.
-- **Orçamento:** JS da home < 110 KB gzip; LCP < 2,0 s em 4G lento; CLS < 0,05.
+- **Orçamento:** JS total da home ≤ 160 KB gzip; JS próprio (sem a base do Next.js/React) ≤ 30 KB gzip; LCP < 2,0 s em 4G lento; CLS < 0,05.
 - **Backend:** queries com `select_related`/`prefetch_related` (testes com `django_assert_max_num_queries`), respostas paginadas, `ETag`/`Cache-Control` nas respostas GET.
 
 ## 9. Observabilidade

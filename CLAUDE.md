@@ -86,7 +86,7 @@ Vêm da Documentação Oficial, §3, §6, §7, §12, §13 e §14. São impostas 
   - sem `any`.
 - **Ícones:** só `lucide-react`, `strokeWidth={1.6}`, tamanhos 16/20/24. Decorativos com `aria-hidden`. Botões só com ícone levam `aria-label`. Nunca emojis.
 - **Acessibilidade:** WCAG 2.2 AA.
-- **Desempenho** (Lighthouse mobile): Performance ≥ 95, A11y 100, BP 100, SEO 100. LCP < 2,0 s, CLS < 0,05, JS da home < 110 KB gzip.
+- **Desempenho** (Lighthouse mobile): Performance ≥ 95, A11y 100, BP 100, SEO 100. LCP < 2,0 s, CLS < 0,05, JS total da home ≤ 160 KB gzip; JS próprio (sem a base do Next.js/React) ≤ 30 KB gzip.
 - **Segredos:** só em variáveis de ambiente. Nunca ler, imprimir ou fazer commit de `.env`.
 - **Git:** um único ramo `plataforma-v3`; pelo menos um commit por fase, em português (`tipo(âmbito): descrição`). Nunca reescrever o histórico. No fim, `push` do ramo e **um** PR para `main`, com o `RELATORIO-FINAL.md` como descrição. Sem merge nem deploy de produção sem autorização do Diano.
 

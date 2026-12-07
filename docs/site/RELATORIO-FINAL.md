@@ -12,9 +12,9 @@
   - frontend: 23 testes unitários;
   - e2e: 27 casos em 8 specs, a 1440 e a 390 px;
   - axe sem violações sérias em 14 páginas;
-  - Lighthouse: A11y, BP e SEO a 100.
+  - Lighthouse: A11y, BP e SEO a 100;
+  - JS da home: 149,0 KB gzip no total e 18,3 KB próprios, dentro do orçamento revisto (§3.4).
 - **O que ainda não cumpre ou não foi verificado:**
-  - JS da home: 149 KB gzip, acima do orçamento de 110 KB (ver §3.4);
   - Performance do Lighthouse: só será medida de forma fiável no CI (§3.4);
   - imagem Docker: não construída localmente, porque não há acesso ao registo (§3.5).
 - **Bloqueadores da Fase 9:** ver §6. Os principais são:
@@ -36,7 +36,8 @@
 | 6. Soluções, Portfólio e Projecto | `edab8b1` | `/solucoes/`, `/solucoes/[area]/`, `/portfolio/` (filtro em `?area=` sem recarregar) e `/portfolio/[slug]/`: PhaseStage, aviso de domínio sensível, separadores com scroll-spy, ficha sticky, marcos, participações, JSON-LD e OG dinâmica. | A ficha da Nexa coincide com `captura-projecto-*`. Os separadores vazios escondem-se. O aviso no KIVA, no Conta Certa e no MedIntel está testado com os textos oficiais. |
 | 7. Restantes páginas | `723035c` | `/organizacao/`, `/organizacao/equipa/`, `/organizacao/colaborar/`, `/conhecimento/`, a lista e a página de artigos, `/contacto/`, `/contacto/enviado/`, `/privacidade/` e `/termos/`. `/api/revalidate`. Sitemap e robots. JSON-LD. Redirects 301. | Contacto real gravado e e-mail na consola. Uma edição no backend aparece no site em **2,4 s** (critério: menos de 1 min). |
 | 8. Qualidade | `2c27eb7` | E2E completos, axe, consola e reduced motion. Regressão visual. Comandos `limpar_contactos_antigos` e `importar_legado`. Testes de segurança do backend. | Tudo verde (§3). |
-| Fecho | *este commit* | Este relatório. Job de CI que constrói a imagem Docker (§3.5). | — |
+| Fecho | `1815486` | Este relatório. Job de CI que constrói a imagem Docker (§3.5). | — |
+| Orçamento | *este commit* | Orçamento de JS revisto pela Direcção (`CLAUDE.md` §5, `03` §8, `06`). `npm run orcamento:js` mede o total e o JS próprio no build e falha o CI se algum limite for excedido; o Lighthouse CI verifica também o total na home. Referência corrigida em `10` §4. | Total 149,0 KB ≤ 160 KB; próprio 18,3 KB ≤ 30 KB. |
 
 ## 3. Resultados dos testes e da qualidade
 
@@ -78,17 +79,23 @@
 | `/portfolio/nexa/` | ver §3.4 | 100 | 100 | 100 |
 | `/organizacao/` | ver §3.4 | 100 | 100 | 100 |
 
-- O Lighthouse CI (`frontend/lighthouserc.js`) está configurado com os orçamentos do `CLAUDE.md` §5 e falha o CI se não forem cumpridos.
+- O Lighthouse CI (`frontend/lighthouserc.cjs`) está configurado com os orçamentos do `CLAUDE.md` §5 e falha o CI se não forem cumpridos.
 
 ### 3.4 Desvios de desempenho
 - **Performance local não fiável.** Nesta máquina, sob forte pressão de memória, o Lighthouse dá erros `NO_NAVSTART` ou um Speed Index absurdo (27 s).
   - Melhor medição na Nexa: Performance 0,82, LCP 1,35 s, CLS 0, TBT 342 ms.
   - O LCP e o CLS estão dentro dos orçamentos (menos de 2,0 s e menos de 0,05).
   - A confirmação dos 95 pontos fica para o Lighthouse CI.
-- **JS da home: 149,0 KB gzip, para um orçamento de 110 KB.**
-  - A maior parte é a base do framework: React 19, o runtime do Next 16 e o router.
+- **JS da home: cumpre o orçamento revisto.** O orçamento inicial de 110 KB não era atingível sem abdicar do App Router, porque só a base do framework pesa 130,6 KB. A Direcção reviu-o para: **JS total da home ≤ 160 KB gzip; JS próprio (sem a base do Next.js/React) ≤ 30 KB gzip**.
+
+  | Medição (gzip, `npm run orcamento:js`) | Valor | Limite |
+  |---|---|---|
+  | Base do framework (`rootMainFiles`: React 19, React DOM, runtime e router do Next 16) | 130,6 KB | — |
+  | JS próprio (componentes cliente da página e o código que partilham) | 18,3 KB | ≤ 30 KB |
+  | **Total** | **149,0 KB** | ≤ 160 KB |
+
   - O código da aplicação já foi reduzido: o mapa de ícones e o Zod saíram do bundle do cliente, e o Turnstile carrega só perto do ecrã.
-  - Para chegar aos 110 KB seria preciso abdicar do App Router ou de interacções. **Decisão da Direcção:** aceitar o desvio ou rever o orçamento.
+  - O CI falha se algum dos dois limites for excedido. O Lighthouse CI verifica também o total transferido na home (`resource-summary:script:size`).
 
 ### 3.5 Imagem Docker
 - O build local (`docker build -f backend/Dockerfile .`, a partir da raiz) falhou duas vezes por timeout ao contactar `registry-1.docker.io`. É uma falha de rede da máquina, não do Dockerfile.
@@ -195,8 +202,8 @@
 5. **Referências visuais em Linux:**
    - com `updateSnapshots: "missing"`, o primeiro run do CI cria-as mas não as guarda no repositório, por isso no CI a regressão visual só compara depois de serem guardadas;
    - descarregar o artefacto `test-results` e fazer commit das imagens `*-linux.png`.
-6. **Orçamento de JS:** a Direcção decide se aceita os 149 KB ou revê o orçamento (§3.4).
-7. **`10` §4 refere «perguntas em aberto 1, 3, 4, 6, 7 e 8».** Essa numeração não corresponde à tabela actual de `00` §3, cujas 6 respostas estão todas dadas. Confirmar que não há mais perguntas em aberto.
+6. ~~**Orçamento de JS.**~~ **Resolvido:** a Direcção reviu o orçamento (total ≤ 160 KB e próprio ≤ 30 KB, gzip). A home cumpre-o e o CI verifica-o (§3.4).
+7. ~~**Referência a «perguntas em aberto» em `10` §4.**~~ **Resolvido:** o pré-requisito passa a ser «decisões da tabela de `00` §3 aplicadas e validadas no admin (fases, problema da Nexa, evidência da LISPA)».
 
 **A fazer no admin pela Direcção (não bloqueia o código):**
 - validar o texto do Problema da Nexa (`00` §3, n.º 2);
@@ -215,7 +222,7 @@
 
 ```bash
 cd backend && uv run pytest && uv run ruff check . && uv run mypy . && uv run python manage.py makemigrations --check
-cd frontend && npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e
+cd frontend && npm run lint && npm run typecheck && npm run test && npm run build && npm run orcamento:js && npm run test:e2e
 ```
 
 Contexto do build Docker: a raiz do repositório (`docker build -f backend/Dockerfile -t cientificando-api .`).

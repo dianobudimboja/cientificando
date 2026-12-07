@@ -138,3 +138,4 @@ export async function POST(req: Request) {
   - axe em todas as páginas;
   - screenshots de regressão de Início, Projecto e Organização, a 1440 e a 390.
 - **Lighthouse CI** na home, numa ficha e num artigo: Performance ≥ 95, Accessibility = 100, Best Practices ≥ 95, SEO = 100.
+- **Orçamento de JS:** JS total da home ≤ 160 KB gzip; JS próprio (sem a base do Next.js/React) ≤ 30 KB gzip. Medido no build por `npm run orcamento:js` (a base são os `rootMainFiles` do `build-manifest.json`); o CI falha se algum dos dois for excedido, e o Lighthouse CI verifica também o total na home.
