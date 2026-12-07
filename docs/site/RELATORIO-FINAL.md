@@ -1,0 +1,221 @@
+# Relatório final: Plataforma v3, Fases 0 a 8
+
+> Ramo `plataforma-v3`, de 06/12/2026 a 07/12/2026. Execução contínua, como pede `09`. **A Fase 9 (produção) não foi iniciada.** Espera pela autorização da Direcção.
+> Nenhum conteúdo foi inventado. Os dados vêm de `docs/site/dados-iniciais/` e da Documentação Oficial. Quando houve dúvida, escolheu-se a opção mais conservadora, registada na §4.
+
+## 1. Resumo
+
+- **Backend:** Django 6 + DRF com a API pública `/api/v1` (17 rotas, OpenAPI 3.1) e o admin editorial em `/gestao/`, com 2FA obrigatório. As regras de credibilidade são impostas nos modelos, nos serviços e nos testes.
+- **Frontend:** Next.js 16 com as 13 rotas públicas de `02` §4, mais a lista de artigos e as páginas legais. Os dados vêm sempre do cliente tipado gerado a partir do schema. A revalidação é feita por tags.
+- **Estado dos testes:**
+  - backend: 159 testes, cobertura de 97,1 %;
+  - frontend: 23 testes unitários;
+  - e2e: 27 casos em 8 specs, a 1440 e a 390 px;
+  - axe sem violações sérias em 14 páginas;
+  - Lighthouse: A11y, BP e SEO a 100.
+- **O que ainda não cumpre ou não foi verificado:**
+  - JS da home: 149 KB gzip, acima do orçamento de 110 KB (ver §3.4);
+  - Performance do Lighthouse: só será medida de forma fiável no CI (§3.4);
+  - imagem Docker: não construída localmente, porque não há acesso ao registo (§3.5).
+- **Bloqueadores da Fase 9:** ver §6. Os principais são:
+  - validar as páginas legais com um jurista;
+  - rodar as credenciais antigas;
+  - definir as variáveis de produção;
+  - confirmar no CI o Lighthouse e a imagem Docker.
+
+## 2. O que foi feito, por fase
+
+| Fase | Commit | Conteúdo | Aceitação |
+|---|---|---|---|
+| 0. Repositório | `e853e76` | Site antigo movido para `legacy/` com `git mv`. Removidos do índice `node_modules/`, `staticfiles/` e `media/`. `.gitignore`, `.editorconfig`, `.gitattributes` e README. | `git ls-files \| grep -E "node_modules\|staticfiles\|\.env$"` vazio (verificado de novo no fim). |
+| 1. Fundação do backend | `d09676b` | Settings base/dev/test/prod: prod falha se faltar uma variável obrigatória. App `nucleo` com Publicavel, enums oficiais, whitelist de ícones e validador de texto institucional. DRF + drf-spectacular. `/saude/`. Admin Unfold com 2FA (django-otp), django-axes e CSP. Docker Compose (Postgres na porta 5433), CI e Dependabot. | 30 testes, cobertura de 86 %. `check --deploy` sem avisos. |
+| 2. Domínio e dados oficiais | `299a2e7` | 7 apps de domínio (modelos de `04` §4, sem campo «cargo», um único Fundador garantido por constraint). Regras de publicação de `04` §5 em `clean()`. simple-history. Grupos Direcção e Editores. Serviços submeter, publicar e arquivar. Comandos `carregar_dados_oficiais` e `verificar_conteudo`. | 102 testes, cobertura de 96,6 %. `verificar_conteudo` OK. |
+| 3. API pública | `5a117a7` | Serializers só de leitura. Filtros `?area`, `?destaque`, `?projecto` e `?categoria`. Cache-Control e ETag. No máximo 6 queries por endpoint. `POST /contactos/` com chave do frontend, honeypot, Turnstile e limite de 5 por hora. Revalidação por sinais, com um único POST depois do commit. | 149 testes, cobertura de 97 %. Schema validado e exportado para o frontend. |
+| 4. Fundação do frontend | `a3c0fa6` | Next 16 com TS strict, ESLint (jsx-a11y), Prettier, Vitest e Playwright. CSP e cabeçalhos. Redirects. Tokens de `referencia-visual/site.css`. Fontes locais. Cliente tipado. Componentes de base e de marca: Logo, MethodRing e PhaseTracker. Header, MobileNav e Footer. | lint, typecheck, test e build verdes. `/_estilo/` só em desenvolvimento. |
+| 5. Página inicial | `954d100` | Hero com o anel do método. Factos calculados a partir dos dados. Secções 01 a 06. Formulário de contacto com Server Action, Zod, honeypot e Turnstile carregado tarde. | Capturas a 1440 e 390 px em `docs/site/qa/` comparadas com `captura-index-*` (§5). |
+| 6. Soluções, Portfólio e Projecto | `edab8b1` | `/solucoes/`, `/solucoes/[area]/`, `/portfolio/` (filtro em `?area=` sem recarregar) e `/portfolio/[slug]/`: PhaseStage, aviso de domínio sensível, separadores com scroll-spy, ficha sticky, marcos, participações, JSON-LD e OG dinâmica. | A ficha da Nexa coincide com `captura-projecto-*`. Os separadores vazios escondem-se. O aviso no KIVA, no Conta Certa e no MedIntel está testado com os textos oficiais. |
+| 7. Restantes páginas | `723035c` | `/organizacao/`, `/organizacao/equipa/`, `/organizacao/colaborar/`, `/conhecimento/`, a lista e a página de artigos, `/contacto/`, `/contacto/enviado/`, `/privacidade/` e `/termos/`. `/api/revalidate`. Sitemap e robots. JSON-LD. Redirects 301. | Contacto real gravado e e-mail na consola. Uma edição no backend aparece no site em **2,4 s** (critério: menos de 1 min). |
+| 8. Qualidade | `2c27eb7` | E2E completos, axe, consola e reduced motion. Regressão visual. Comandos `limpar_contactos_antigos` e `importar_legado`. Testes de segurança do backend. | Tudo verde (§3). |
+| Fecho | *este commit* | Este relatório. Job de CI que constrói a imagem Docker (§3.5). | — |
+
+## 3. Resultados dos testes e da qualidade
+
+### 3.1 Backend
+- `pytest`: **159 testes a passar, cobertura de 97,1 %** (o CI exige 85 % ou mais).
+- `ruff check`, `ruff format --check`, `mypy` (django-stubs) e `makemigrations --check`: sem problemas.
+- `spectacular --validate --fail-on-warn`: o schema é idêntico a `frontend/src/lib/api/schema.yaml`.
+- `verificar_conteudo`: OK, 51 registos.
+  - **Publicados:** Nexa e AgroIntel.
+  - **Em rascunho:** KIVA, MedIntel e Conta Certa (`00` §3).
+- Segurança:
+  - cabeçalhos e CSP do admin testados;
+  - a API pública responde 405 a qualquer escrita, excepto no contacto;
+  - `/admin/` responde 404;
+  - `/api/schema/docs/` só aparece com `API_DOCS_PUBLICOS`.
+
+### 3.2 Frontend
+- `npm run lint`, `typecheck`, `format:check`, `test` (23 testes unitários) e `build`: verdes.
+- **E2E** (Playwright, contra `next start` e o backend com os dados oficiais, a 1440 e a 390 px):
+
+| Spec | O que cobre | Resultado |
+|---|---|---|
+| `navegacao` | Menu principal, menu móvel (foco preso, Esc, foco devolvido), saltar para o conteúdo | ✓ |
+| `portfolio` | Filtros no URL, ficha da Nexa (fase, separadores, sem cargos, sem aviso), rascunhos com 404 | ✓ |
+| `redirects` | Os 13 redirects de `02` §5 com **301** | ✓ |
+| `erros-e-seguranca` | 404 com layout, cabeçalhos, robots e sitemap, noindex da confirmação | ✓ |
+| `acessibilidade` | **axe (WCAG 2.2 AA) sem violações sérias e consola sem erros em 14 páginas**; reduced motion sem conteúdo escondido | ✓ |
+| `contacto` | Validação, `?tipo=` e envio real com `E2E_CONTACTO=1` | ✓ 6/6. Os pedidos de teste foram apagados no fim. |
+| `visual` | Primeiro ecrã de Início, Projecto e Organização | ✓ (referências win32) |
+| `capturas` | Capturas a 1440 e 390 px para `docs/site/qa/` | ✓ |
+
+- **Teclado e reduced motion:** cobertos pelos e2e acima (`navegacao` e `acessibilidade`).
+
+### 3.3 Lighthouse (mobile, local, `next start`)
+
+| URL | Performance | A11y | BP | SEO |
+|---|---|---|---|---|
+| `/` | ver §3.4 | 100 | 100 | 100 |
+| `/portfolio/nexa/` | ver §3.4 | 100 | 100 | 100 |
+| `/organizacao/` | ver §3.4 | 100 | 100 | 100 |
+
+- O Lighthouse CI (`frontend/lighthouserc.js`) está configurado com os orçamentos do `CLAUDE.md` §5 e falha o CI se não forem cumpridos.
+
+### 3.4 Desvios de desempenho
+- **Performance local não fiável.** Nesta máquina, sob forte pressão de memória, o Lighthouse dá erros `NO_NAVSTART` ou um Speed Index absurdo (27 s).
+  - Melhor medição na Nexa: Performance 0,82, LCP 1,35 s, CLS 0, TBT 342 ms.
+  - O LCP e o CLS estão dentro dos orçamentos (menos de 2,0 s e menos de 0,05).
+  - A confirmação dos 95 pontos fica para o Lighthouse CI.
+- **JS da home: 149,0 KB gzip, para um orçamento de 110 KB.**
+  - A maior parte é a base do framework: React 19, o runtime do Next 16 e o router.
+  - O código da aplicação já foi reduzido: o mapa de ícones e o Zod saíram do bundle do cliente, e o Turnstile carrega só perto do ecrã.
+  - Para chegar aos 110 KB seria preciso abdicar do App Router ou de interacções. **Decisão da Direcção:** aceitar o desvio ou rever o orçamento.
+
+### 3.5 Imagem Docker
+- O build local (`docker build -f backend/Dockerfile .`, a partir da raiz) falhou duas vezes por timeout ao contactar `registry-1.docker.io`. É uma falha de rede da máquina, não do Dockerfile.
+- `backend/Dockerfile.dockerignore` exclui todos os `.env`, `frontend/`, `legacy/` e `.git` do contexto.
+- **Acrescentado ao CI** (`backend.yml`, job `imagem`), em três passos:
+  1. constrói a imagem;
+  2. falha se a imagem contiver algum `.env`;
+  3. corre `manage.py check` com os settings de produção.
+- **Pendente:** confirmar que este job passa no primeiro run.
+
+## 4. Decisões conservadoras e desvios
+
+### 4.1 Conteúdo (nada foi inventado)
+- **Secções sem dados não aparecem:**
+  - investigação, artigos, participações na Organização, vagas e parceiros na ficha;
+  - logótipo dos projectos e pill «Público».
+- **Os factos da home** (número de projectos, áreas, princípios, etc.) são calculados a partir dos dados publicados. Não há números escritos à mão.
+- **No pipeline da home** aparecem só os projectos marcados como destaque.
+- **Equipa:**
+  - apresentada por área funcional e contributo;
+  - o único selo é «Fundador»;
+  - sem foto, aparece um monograma (é o caso do Rúben, `00` §3).
+- **Participações:**
+  - LISPA e ANGOTIC estão publicadas como «Participação»;
+  - «Finalista» e «Vencedor» exigem evidência no backend.
+- **Na Direcção (Organização),** o lead usa `proposta_valor` da API, porque a frase da referência não está nos dados.
+- **Governação:** três blocos, conforme `08`:
+  - registo de decisões;
+  - segurança e dados;
+  - critérios de reconhecimento.
+  - O bloco «Parcerias» da referência foi omitido, por não haver parcerias confirmadas.
+- **[A CONFIRMAR] Definições de uma linha das fases** (nota de método do Portfólio, em `src/content/textos.ts`, `PORTFOLIO.definicoes`). Foram redigidas por mim a partir dos nomes oficiais das fases e dos critérios de `CLAUDE.md` §4. A Direcção deve validá-las ou substituí-las.
+- **Textos de estado vazio redigidos por mim** (investigação e artigos sem publicações, vagas), sem afirmar factos. Estão em `textos.ts` e podem ser revistos.
+- **Formulações dos CTAs:**
+  - «Falar sobre este projecto», sem artigo com género;
+  - os restantes títulos fixos estão em `textos.ts`.
+- **Páginas legais** (`/privacidade/` e `/termos/`):
+  - foram carregadas em revisão e respondem **404 até serem publicadas**;
+  - a ligação no formulário e no rodapé só aparece quando forem publicadas;
+  - **têm de ser validadas por um jurista.**
+- **Fora do portefólio:** «Cientificando AI», Talvion, Lusona e Imbono.
+- **Datas:** as datas de «Actualizado» (06/12/2026) vêm dos dados oficiais.
+
+### 4.2 Desenho (comparação com a referência e com `08`)
+- **Hero claro** na home e no projecto, como na referência. O `08` fala em «navy»; prevaleceu a referência visual, que é fonte de verdade (`CLAUDE.md` §1).
+- **Separador «Visão»** (de `08`) em vez de «Arquitectura» (da referência): não há conteúdo de arquitectura nos dados.
+- **Título da secção de padrões:** o de `08`.
+- **Rodapé** com coluna «Portfólio».
+- **LinkedIn** como ligação de texto. A marca LinkedIn não existe no Simple Icons por razões de licença.
+- **Imagem OG:**
+  - usa a fonte por omissão do `next/og`, porque as fontes da marca só existem em woff2, que o `next/og` não lê;
+  - as cores, o logótipo negativo e o PhaseTracker são os oficiais.
+
+### 4.3 Engenharia
+- **Rotas e endpoints a mais:**
+  - `/conhecimento/artigos/`, uma lista com categoria e paginação, e o endpoint `GET /api/v1/categorias/`; não estão em `05`, mas o filtro de artigos precisa deles;
+  - `/contacto/` e `/conhecimento/artigos/` são dinâmicas por causa dos parâmetros `?tipo=`, `?categoria=` e `?pagina=`; as restantes são SSG/ISR.
+- **CSP** com `'unsafe-inline'` em `style-src` e `script-src`. É necessário para os scripts inline do Next e do Turnstile sem nonce por pedido, que tornaria as páginas dinâmicas.
+- **Contacto e openapi-fetch:** o POST seguia com `Transfer-Encoding: chunked` e o Django recebia o corpo vazio. `fetchComCorpo` materializa o corpo.
+- **Redirects:** `statusCode: 301` explícito, porque `permanent: true` devolve 308.
+- **`importar_legado`:**
+  - importa só contactos, com o estado «arquivado»;
+  - não traz telefone nem orçamento;
+  - o consentimento fica `False`, porque o site antigo não o registava;
+  - é idempotente: chave e-mail + data.
+- **Histórico (simple-history):** ficou um registo de teste de uma edição à etiqueta da Nexa; o valor original foi reposto.
+- **`@lhci/cli`** tem vulnerabilidades moderadas em dependências de desenvolvimento. Não chegam ao bundle nem à imagem.
+- **Ambiente local:**
+  - a máquina tem pouca memória livre;
+  - os e2e correram spec a spec com `--workers=1`;
+  - o Lighthouse local não é fiável (§3.4).
+
+## 5. Capturas comparadas com a referência
+
+- As capturas Playwright a 1440 e 390 px estão em `docs/site/qa/`. São 9 páginas: início, soluções, área, portfólio, projecto, organização, equipa, conhecimento e contacto.
+- Foram comparadas com `docs/site/referencia-visual/`.
+- Coincidem na grelha de construção, nos painéis azul-noite, nas hairlines, nos rótulos «01 / Secção», no anel do método, no pipeline de fases e na tipografia (Space Grotesk e Inter).
+
+**Diferenças, todas justificadas:**
+
+| Página | Diferença | Motivo |
+|---|---|---|
+| Início | Sem cartão de investigação nem artigos | Não há dados (§4.1) |
+| Início | Factos com outros números | Calculados a partir dos dados publicados |
+| Projecto (Nexa) | Problema com o texto oficial em vez do placeholder da referência; separador «Visão»; sem logótipo nem pill «Público» | §4.1 e §4.2 |
+| Organização | Governação com 3 blocos; lead da Direcção diferente | §4.1 |
+| Equipa | Rúben com monograma | Não há foto dele nos dados (`00` §3) |
+| Conhecimento | Só o canal YouTube e os estados vazios | Sem artigos no lançamento (`00` §3) |
+| Portfólio | Só Nexa e AgroIntel | Os outros estão em rascunho (`00` §3) |
+
+## 6. Pendências e bloqueadores da Fase 9
+
+**Bloqueadores (antes do corte, `10` §4):**
+1. **Rodar as credenciais antigas** (`00` §6): password do Postgres, API secret do Cloudinary, password de aplicação do e-mail e `DJANGO_SECRET_KEY`. Não pode ser feito nem verificado a partir do repositório.
+2. **Páginas legais:** validação por um jurista e depois publicação no admin. Até lá, o formulário funciona sem a ligação à política.
+3. **Variáveis de produção** (`10` §3):
+   - backend no Render ou Railway;
+   - frontend na Vercel, com *Root Directory* `frontend/`;
+   - em particular: `FRONTEND_API_KEY`, `REVALIDATE_SECRET` (o mesmo valor nos dois lados), as chaves do Turnstile, `CLOUDINARY_URL` e `EMAIL_URL`.
+4. **CI verde no PR,** em particular:
+   - o job `imagem` (Docker);
+   - o Lighthouse CI (Performance 95 ou mais);
+   - os e2e em Linux.
+5. **Referências visuais em Linux:**
+   - com `updateSnapshots: "missing"`, o primeiro run do CI cria-as mas não as guarda no repositório, por isso no CI a regressão visual só compara depois de serem guardadas;
+   - descarregar o artefacto `test-results` e fazer commit das imagens `*-linux.png`.
+6. **Orçamento de JS:** a Direcção decide se aceita os 149 KB ou revê o orçamento (§3.4).
+7. **`10` §4 refere «perguntas em aberto 1, 3, 4, 6, 7 e 8».** Essa numeração não corresponde à tabela actual de `00` §3, cujas 6 respostas estão todas dadas. Confirmar que não há mais perguntas em aberto.
+
+**A fazer no admin pela Direcção (não bloqueia o código):**
+- validar o texto do Problema da Nexa (`00` §3, n.º 2);
+- validar as definições das fases [A CONFIRMAR] (§4.1);
+- anexar a evidência da LISPA e mudar o estado para «Seleccionado»;
+- MedIntel: o problema e o público continuam [A CONFIRMAR] nos dados oficiais (o projecto fica em rascunho, e o validador bloqueia a publicação de placeholders).
+
+**No corte (`10` §4 e §6):**
+- correr `importar_legado --dsn <BD antiga>` e confirmar a contagem;
+- criar os utilizadores com 2FA;
+- verificar a lista de `10` §6, incluindo o envio real de e-mail, o 6.º envio bloqueado, a imagem de partilha nos depuradores do LinkedIn e do Facebook, backups e um restauro testado;
+- submeter o `sitemap.xml` na Search Console;
+- 14 dias depois de o site estar estável, remover `legacy/` num commit próprio.
+
+## 7. Como verificar
+
+```bash
+cd backend && uv run pytest && uv run ruff check . && uv run mypy . && uv run python manage.py makemigrations --check
+cd frontend && npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e
+```
+
+Contexto do build Docker: a raiz do repositório (`docker build -f backend/Dockerfile -t cientificando-api .`).

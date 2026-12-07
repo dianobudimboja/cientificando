@@ -6,12 +6,14 @@ on:
     paths:
       - "backend/**"
       - "docs/site/dados-iniciais/**"
+      - "docs/site/brand-assets/images/**"
       - "frontend/src/lib/api/schema.yaml"
       - ".github/workflows/backend.yml"
   pull_request:
     paths:
       - "backend/**"
       - "docs/site/dados-iniciais/**"
+      - "docs/site/brand-assets/images/**"
       - "frontend/src/lib/api/schema.yaml"
       - ".github/workflows/backend.yml"
 
@@ -83,3 +85,37 @@ jobs:
           TURNSTILE_SECRET_KEY: ci
           CLOUDINARY_URL: cloudinary://chave:segredo@nuvem
           EMAIL_URL: consolemail://
+
+  imagem:
+    # Verifica que a imagem de produção constrói (sem publicar).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker build (contexto = raiz do repositório)
+        run: docker build -f backend/Dockerfile -t cientificando-api:ci .
+      - name: Imagem sem ficheiros .env
+        run: |
+          if docker run --rm --entrypoint sh cientificando-api:ci -c 'find / -xdev -name ".env" 2>/dev/null | grep -q .'; then
+            echo "A imagem contém ficheiros .env" && exit 1
+          fi
+      - name: Django arranca na imagem (check de sistema)
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          DJANGO_SECRET_KEY: ci-${{ github.run_id }}-chave-longa-apenas-para-verificacao-0123456789
+          DJANGO_ALLOWED_HOSTS: api.exemplo.ao
+          DJANGO_CSRF_TRUSTED_ORIGINS: https://api.exemplo.ao
+          DATABASE_URL: postgres://u:p@localhost:5432/db
+          FRONTEND_URL: https://cientificando.vercel.app
+          FRONTEND_API_KEY: ci
+          REVALIDATE_SECRET: ci
+          CONTACTO_IP_SAL: ci
+          TURNSTILE_SECRET_KEY: ci
+          CLOUDINARY_URL: cloudinary://chave:segredo@nuvem
+          EMAIL_URL: consolemail://
+        run: >-
+          docker run --rm
+          -e DJANGO_SETTINGS_MODULE -e DJANGO_SECRET_KEY -e DJANGO_ALLOWED_HOSTS
+          -e DJANGO_CSRF_TRUSTED_ORIGINS -e DATABASE_URL -e FRONTEND_URL
+          -e FRONTEND_API_KEY -e REVALIDATE_SECRET -e CONTACTO_IP_SAL
+          -e TURNSTILE_SECRET_KEY -e CLOUDINARY_URL -e EMAIL_URL
+          cientificando-api:ci python manage.py check
