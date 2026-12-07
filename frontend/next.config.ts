@@ -23,18 +23,31 @@ const csp = [
   ...(emDesenvolvimento ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
-const cabecalhosDeSeguranca = [
-  { key: "Content-Security-Policy", value: csp },
+/** Em todas as respostas (documentos e ficheiros estáticos). */
+const cabecalhosGerais = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
+/**
+ * Só nos documentos HTML: a CSP e a Permissions-Policy aplicam-se ao documento que as recebe e não
+ * têm efeito em scripts, folhas de estilo, fontes ou imagens. Enviá-las com cada ficheiro estático
+ * só acrescentava ≈ 0,6 KB de cabeçalhos por pedido.
+ */
+const cabecalhosDeDocumento = [
+  { key: "Content-Security-Policy", value: csp },
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
+
+/** Todas as rotas excepto /_next/static/ e ficheiros com extensão estática. */
+const rotasDeDocumento =
+  "/:path((?!_next/static/)(?!.*\\.(?:js|css|woff2|png|svg|ico|webmanifest)$).*)";
 
 const config: NextConfig = {
   trailingSlash: true,
@@ -55,7 +68,10 @@ const config: NextConfig = {
     dangerouslyAllowLocalIP: emDesenvolvimento || apiLocal,
   },
   async headers() {
-    return [{ source: "/:path*", headers: cabecalhosDeSeguranca }];
+    return [
+      { source: "/:path*", headers: cabecalhosGerais },
+      { source: rotasDeDocumento, headers: cabecalhosDeDocumento },
+    ];
   },
   async redirects() {
     // 02 §5: URLs do site anterior.

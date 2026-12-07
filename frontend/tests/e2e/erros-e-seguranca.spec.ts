@@ -25,6 +25,28 @@ test.describe("erros e cabeçalhos", () => {
     expect(h["x-powered-by"]).toBeUndefined();
   });
 
+  test("CSP e Permissions-Policy só nos documentos HTML", async ({ page, request }) => {
+    const documentos = ["/portfolio/nexa/", "/nao-existe/"];
+    for (const caminho of documentos) {
+      const h = (await request.get(caminho)).headers();
+      expect(h["content-security-policy"], caminho).toContain("default-src 'self'");
+      expect(h["permissions-policy"], caminho).toContain("camera=()");
+    }
+    // Ficheiros estáticos: um chunk de /_next/static/ e ficheiros com extensão.
+    await page.goto("/");
+    const chunk = await page.locator('script[src^="/_next/static/"]').first().getAttribute("src");
+    const estaticos = [chunk!, "/icon-192.png", "/manifest.webmanifest"];
+    for (const caminho of estaticos) {
+      const resposta = await request.get(caminho);
+      expect(resposta.status(), caminho).toBe(200);
+      const h = resposta.headers();
+      expect(h["content-security-policy"], caminho).toBeUndefined();
+      expect(h["permissions-policy"], caminho).toBeUndefined();
+      expect(h["x-content-type-options"], caminho).toBe("nosniff");
+      expect(h["referrer-policy"], caminho).toBe("strict-origin-when-cross-origin");
+    }
+  });
+
   test("robots e sitemap", async ({ request }) => {
     const robots = await (await request.get("/robots.txt")).text();
     expect(robots).toContain("Disallow: /contacto/enviado/");
