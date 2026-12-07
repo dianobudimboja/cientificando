@@ -12,10 +12,10 @@
   - frontend: 24 testes unitários;
   - e2e: 27 casos em 8 specs, a 1440 e a 390 px (no CI em Linux: 73 passam e 37 saltam por desenho, por exemplo os que são só de desktop ou só de móvel);
   - axe sem violações sérias em 14 páginas;
-  - Lighthouse CI: Performance ≥ 95, A11y, BP e SEO a 100, LCP < 2,0 s e CLS < 0,05 nas três páginas medidas;
+  - Lighthouse CI: 100 em Performance, A11y, BP e SEO nas três páginas medidas, com LCP ≤ 1,21 s e CLS 0 (§3.3);
   - JS da home: 149,0 KB gzip no total e 18,3 KB próprios, dentro do orçamento revisto (§3.4).
 - **Imagem Docker:** construída e verificada no CI (§3.5).
-- **Ainda por confirmar:** o próximo run do CI, com as referências visuais em Linux do projecto (§6, ponto 5).
+- **CI do PR #2:** GitHub Actions todo verde (backend, imagem, frontend, e2e e Lighthouse). Só o preview da Vercel falha, como esperado antes da Fase 9 (§6).
 - **Bloqueadores da Fase 9:** ver §6. Os principais são:
   - validar as páginas legais com um jurista;
   - rodar as credenciais antigas;
@@ -36,7 +36,8 @@
 | 8. Qualidade | `2c27eb7` | E2E completos, axe, consola e reduced motion. Regressão visual. Comandos `limpar_contactos_antigos` e `importar_legado`. Testes de segurança do backend. | Tudo verde (§3). |
 | Fecho | `1815486` | Este relatório. Job de CI que constrói a imagem Docker (§3.5). | — |
 | Orçamento | `c340fe4` | Orçamento de JS revisto pela Direcção (`CLAUDE.md` §5, `03` §8, `06`). `npm run orcamento:js` mede o total e o JS próprio no build e falha o CI se algum limite for excedido. Referência corrigida em `10` §4. | Total 149,0 KB ≤ 160 KB; próprio 18,3 KB ≤ 30 KB. |
-| CI do PR | *este commit* | Rótulos da escala de fases alinhados com os pontos (§4.2). Referências visuais em Linux. Relatórios do Lighthouse incluídos no artefacto do CI. Total de JS do Lighthouse passa a aviso (§3.4). | 24 testes unitários; e2e do portfólio, da acessibilidade e visual verdes. |
+| CI do PR | `5ac4e56` | Rótulos da escala de fases alinhados com os pontos (§4.2). Referências visuais em Linux. Relatórios do Lighthouse incluídos no artefacto do CI. Total de JS do Lighthouse passa a aviso (§3.4). | 24 testes unitários; e2e do portfólio, da acessibilidade e visual verdes. |
+| Referências Linux | *este commit* | Referências visuais em Linux do projecto (geradas pelo CI depois da correcção da escala). Resultados finais do CI e do Lighthouse no relatório. | GitHub Actions verde; Lighthouse 100 nas três páginas. |
 
 ## 3. Resultados dos testes e da qualidade
 
@@ -65,7 +66,7 @@
 | `erros-e-seguranca` | 404 com layout, cabeçalhos, robots e sitemap, noindex da confirmação | ✓ |
 | `acessibilidade` | **axe (WCAG 2.2 AA) sem violações sérias e consola sem erros em 14 páginas**; reduced motion sem conteúdo escondido | ✓ |
 | `contacto` | Validação, `?tipo=` e envio real com `E2E_CONTACTO=1` | ✓ 6/6. Os pedidos de teste foram apagados no fim. |
-| `visual` | Primeiro ecrã de Início, Projecto e Organização | ✓ (referências win32 completas; Linux: Início e Organização, Projecto no próximo run) |
+| `visual` | Primeiro ecrã de Início, Projecto e Organização | ✓ (referências win32 e Linux guardadas) |
 | `capturas` | Capturas a 1440 e 390 px para `docs/site/qa/` | ✓ |
 
 - **Teclado e reduced motion:** cobertos pelos e2e acima (`navegacao` e `acessibilidade`).
@@ -74,15 +75,16 @@
 
 | URL | Performance | A11y | BP | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
-| `/` | ≥ 95 ✓ | 100 | 100 | 100 | < 2,0 s ✓ | < 0,05 ✓ |
-| `/portfolio/nexa/` | ≥ 95 ✓ | 100 | 100 | 100 | < 2,0 s ✓ | < 0,05 ✓ |
-| `/organizacao/` | ≥ 95 ✓ | 100 | 100 | 100 | < 2,0 s ✓ | < 0,05 ✓ |
+| `/` | 100 | 100 | 100 | 100 | 1,06 s | 0 |
+| `/portfolio/nexa/` | 100 | 100 | 100 | 100 | 1,21 s | 0 |
+| `/organizacao/` | 100 | 100 | 100 | 100 | 1,06 s | 0 |
 
-- Resultado do run `47786803557` do PR #2: todas estas asserções passaram. A única que falhou foi o total de JS transferido, que não é a mesma medida do orçamento (§3.4).
-- O artefacto desse run não trazia os relatórios, porque o `upload-artifact@v4` exclui pastas escondidas como `.lighthouseci`. Corrigido com `include-hidden-files: true`: os valores exactos ficam disponíveis a partir do próximo run.
+- Run `47800106943` do PR #2 (commit `5ac4e56`). A Performance deu 100 nos 3 runs de cada página. LCP e CLS são medianas, e o TBT ficou entre 23 e 28 ms.
+- Todas as asserções passaram. Fica só o aviso do total de JS transferido (165 687 bytes), que não é a medida do orçamento (§3.4).
+- Os relatórios completos estão no artefacto `relatorios-frontend` (pasta `.lighthouseci`). Antes não eram enviados, porque o `upload-artifact@v4` exclui pastas escondidas; foi corrigido com `include-hidden-files: true`.
 
 ### 3.4 Desvios de desempenho
-- **Performance: cumpre no CI.** Localmente o Lighthouse não é fiável nesta máquina (pressão de memória: erros `NO_NAVSTART` e Speed Index absurdo). No CI, a Performance ficou em 95 ou mais nas três páginas (§3.3).
+- **Performance: 100 no CI** nas três páginas (§3.3). Localmente o Lighthouse não é fiável nesta máquina (pressão de memória: erros `NO_NAVSTART` e Speed Index absurdo).
 - **JS da home: cumpre o orçamento revisto.** O orçamento inicial de 110 KB não era atingível sem abdicar do App Router, porque só a base do framework pesa 130,6 KB. A Direcção reviu-o para: **JS total da home ≤ 160 KB gzip; JS próprio (sem a base do Next.js/React) ≤ 30 KB gzip**.
 
   | Medição (gzip, `npm run orcamento:js`) | Valor | Limite |
@@ -206,13 +208,11 @@
    - backend no Render ou Railway;
    - frontend na Vercel, com *Root Directory* `frontend/`;
    - em particular: `FRONTEND_API_KEY`, `REVALIDATE_SECRET` (o mesmo valor nos dois lados), as chaves do Turnstile, `CLOUDINARY_URL` e `EMAIL_URL`.
-4. **CI verde no PR:**
+4. ~~**CI verde no PR.**~~ **Resolvido:**
    - backend (`qualidade` e `imagem`): verde;
-   - frontend: lint, typecheck, unitários, orçamento de JS, e2e em Linux e Lighthouse (Performance, A11y, BP, SEO, LCP, CLS) verdes; só falhava o total de JS do Lighthouse, que passou a aviso (§3.4). **Falta confirmar o próximo run.**
-   - Vercel (preview): falha, como esperado antes da Fase 9. O projecto Vercel ainda não aponta para `frontend/` e o build precisa de uma API acessível (`10` §4, passo 3). Os logs da Vercel não são visíveis a partir daqui.
-5. **Referências visuais em Linux:**
-   - Início e Organização: guardadas no repositório, a partir do artefacto do CI;
-   - Projecto: as do primeiro run ficaram desactualizadas com a correcção da escala de fases. O próximo run cria-as, e depois é preciso guardá-las da mesma forma.
+   - frontend (run `47800106943`): lint, typecheck, unitários, orçamento de JS, e2e em Linux e Lighthouse, todos verdes.
+   - **Fica para a Fase 9:** o preview da Vercel falha, como esperado. O projecto Vercel ainda não aponta para `frontend/` e o build precisa de uma API acessível (ponto 3 e `10` §4, passo 3). Os logs da Vercel não são visíveis a partir daqui.
+5. ~~**Referências visuais em Linux.**~~ **Resolvido:** as 6 imagens (Início, Projecto e Organização, a 1440 e a 390 px) foram tiradas dos artefactos do CI, revistas e guardadas no repositório. A partir de agora, o CI compara com elas.
 6. ~~**Orçamento de JS.**~~ **Resolvido:** a Direcção reviu o orçamento (total ≤ 160 KB e próprio ≤ 30 KB, gzip). A home cumpre-o e o CI verifica-o (§3.4).
 7. ~~**Referência a «perguntas em aberto» em `10` §4.**~~ **Resolvido:** o pré-requisito passa a ser «decisões da tabela de `00` §3 aplicadas e validadas no admin (fases, problema da Nexa, evidência da LISPA)».
 
