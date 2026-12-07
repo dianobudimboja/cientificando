@@ -39,6 +39,19 @@ describe("PhaseTracker", () => {
     expect(container.querySelector(".agora")).toHaveTextContent("Piloto");
   });
 
+  it("rótulos da escala alinhados com os pontos e o último abreviado", () => {
+    const { container } = render(
+      <PhaseTracker escala={ESCALA} posicao={3} faseRotulo="MVP" rotulos="escala" />,
+    );
+    const rotulos = [...container.querySelectorAll<HTMLElement>(".g7 span")];
+    expect(rotulos.map((r) => r.textContent)).toEqual(["Ideia", "Protótipo", "Piloto", "Manut."]);
+    // Os do meio ficam centrados no ponto i de 6; as pontas encostam aos extremos.
+    expect(rotulos[1]!.style.left).toContain("* 2 / 6");
+    expect(rotulos[2]!.style.left).toContain("* 4 / 6");
+    expect(rotulos[0]!.style.left).toBe("");
+    expect(rotulos[3]!.style.left).toBe("");
+  });
+
   it("suspenso ou encerrado não tem rastreador", () => {
     const { container } = render(
       <PhaseTracker escala={ESCALA} posicao={null} faseRotulo="Suspenso" />,

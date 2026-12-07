@@ -62,21 +62,32 @@
   font: 600 13px var(--display);
   color: var(--navy-900);
 }
+/* Rótulos da escala: cada um centrado no seu ponto; o primeiro e o último encostados às pontas. */
 .g7 {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  --meio: 6px;
+  position: relative;
+  height: 1.5em;
   margin-top: 10px;
   font-size: 12px;
+  line-height: 1.5;
   color: var(--slate);
 }
+.g7.grande {
+  --meio: 7px;
+}
 .g7 span {
-  text-align: center;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
-.g7 span:first-child {
-  text-align: left;
+.g7 .inicio {
+  left: 0;
+  transform: none;
 }
-.g7 span:last-child {
-  text-align: right;
+.g7 .fim {
+  right: 0;
+  transform: none;
 }
 .g7 .agora {
   color: var(--blue-700);
@@ -88,13 +99,4 @@
   gap: 8px;
   font: 600 13px var(--display);
   color: var(--ink-2);
-}
-.g7 span {
-  white-space: nowrap;
-}
-.g7 span:first-child {
-  justify-self: start;
-}
-.g7 span:last-child {
-  justify-self: end;
 }

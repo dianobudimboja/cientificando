@@ -9,19 +9,17 @@
 - **Frontend:** Next.js 16 com as 13 rotas públicas de `02` §4, mais a lista de artigos e as páginas legais. Os dados vêm sempre do cliente tipado gerado a partir do schema. A revalidação é feita por tags.
 - **Estado dos testes:**
   - backend: 159 testes, cobertura de 97,1 %;
-  - frontend: 23 testes unitários;
-  - e2e: 27 casos em 8 specs, a 1440 e a 390 px;
+  - frontend: 24 testes unitários;
+  - e2e: 27 casos em 8 specs, a 1440 e a 390 px (no CI em Linux: 73 passam e 37 saltam por desenho, por exemplo os que são só de desktop ou só de móvel);
   - axe sem violações sérias em 14 páginas;
-  - Lighthouse: A11y, BP e SEO a 100;
+  - Lighthouse CI: Performance ≥ 95, A11y, BP e SEO a 100, LCP < 2,0 s e CLS < 0,05 nas três páginas medidas;
   - JS da home: 149,0 KB gzip no total e 18,3 KB próprios, dentro do orçamento revisto (§3.4).
-- **O que ainda não cumpre ou não foi verificado:**
-  - Performance do Lighthouse: só será medida de forma fiável no CI (§3.4);
-  - imagem Docker: não construída localmente, porque não há acesso ao registo (§3.5).
+- **Imagem Docker:** construída e verificada no CI (§3.5).
+- **Ainda por confirmar:** o próximo run do CI, com as referências visuais em Linux do projecto (§6, ponto 5).
 - **Bloqueadores da Fase 9:** ver §6. Os principais são:
   - validar as páginas legais com um jurista;
   - rodar as credenciais antigas;
-  - definir as variáveis de produção;
-  - confirmar no CI o Lighthouse e a imagem Docker.
+  - definir as variáveis de produção e ligar a Vercel à pasta `frontend/`.
 
 ## 2. O que foi feito, por fase
 
@@ -37,7 +35,8 @@
 | 7. Restantes páginas | `723035c` | `/organizacao/`, `/organizacao/equipa/`, `/organizacao/colaborar/`, `/conhecimento/`, a lista e a página de artigos, `/contacto/`, `/contacto/enviado/`, `/privacidade/` e `/termos/`. `/api/revalidate`. Sitemap e robots. JSON-LD. Redirects 301. | Contacto real gravado e e-mail na consola. Uma edição no backend aparece no site em **2,4 s** (critério: menos de 1 min). |
 | 8. Qualidade | `2c27eb7` | E2E completos, axe, consola e reduced motion. Regressão visual. Comandos `limpar_contactos_antigos` e `importar_legado`. Testes de segurança do backend. | Tudo verde (§3). |
 | Fecho | `1815486` | Este relatório. Job de CI que constrói a imagem Docker (§3.5). | — |
-| Orçamento | *este commit* | Orçamento de JS revisto pela Direcção (`CLAUDE.md` §5, `03` §8, `06`). `npm run orcamento:js` mede o total e o JS próprio no build e falha o CI se algum limite for excedido; o Lighthouse CI verifica também o total na home. Referência corrigida em `10` §4. | Total 149,0 KB ≤ 160 KB; próprio 18,3 KB ≤ 30 KB. |
+| Orçamento | `c340fe4` | Orçamento de JS revisto pela Direcção (`CLAUDE.md` §5, `03` §8, `06`). `npm run orcamento:js` mede o total e o JS próprio no build e falha o CI se algum limite for excedido. Referência corrigida em `10` §4. | Total 149,0 KB ≤ 160 KB; próprio 18,3 KB ≤ 30 KB. |
+| CI do PR | *este commit* | Rótulos da escala de fases alinhados com os pontos (§4.2). Referências visuais em Linux. Relatórios do Lighthouse incluídos no artefacto do CI. Total de JS do Lighthouse passa a aviso (§3.4). | 24 testes unitários; e2e do portfólio, da acessibilidade e visual verdes. |
 
 ## 3. Resultados dos testes e da qualidade
 
@@ -55,7 +54,7 @@
   - `/api/schema/docs/` só aparece com `API_DOCS_PUBLICOS`.
 
 ### 3.2 Frontend
-- `npm run lint`, `typecheck`, `format:check`, `test` (23 testes unitários) e `build`: verdes.
+- `npm run lint`, `typecheck`, `format:check`, `test` (24 testes unitários) e `build`: verdes.
 - **E2E** (Playwright, contra `next start` e o backend com os dados oficiais, a 1440 e a 390 px):
 
 | Spec | O que cobre | Resultado |
@@ -66,26 +65,24 @@
 | `erros-e-seguranca` | 404 com layout, cabeçalhos, robots e sitemap, noindex da confirmação | ✓ |
 | `acessibilidade` | **axe (WCAG 2.2 AA) sem violações sérias e consola sem erros em 14 páginas**; reduced motion sem conteúdo escondido | ✓ |
 | `contacto` | Validação, `?tipo=` e envio real com `E2E_CONTACTO=1` | ✓ 6/6. Os pedidos de teste foram apagados no fim. |
-| `visual` | Primeiro ecrã de Início, Projecto e Organização | ✓ (referências win32) |
+| `visual` | Primeiro ecrã de Início, Projecto e Organização | ✓ (referências win32 completas; Linux: Início e Organização, Projecto no próximo run) |
 | `capturas` | Capturas a 1440 e 390 px para `docs/site/qa/` | ✓ |
 
 - **Teclado e reduced motion:** cobertos pelos e2e acima (`navegacao` e `acessibilidade`).
 
-### 3.3 Lighthouse (mobile, local, `next start`)
+### 3.3 Lighthouse CI (mobile, `next start`, 3 runs por página)
 
-| URL | Performance | A11y | BP | SEO |
-|---|---|---|---|---|
-| `/` | ver §3.4 | 100 | 100 | 100 |
-| `/portfolio/nexa/` | ver §3.4 | 100 | 100 | 100 |
-| `/organizacao/` | ver §3.4 | 100 | 100 | 100 |
+| URL | Performance | A11y | BP | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| `/` | ≥ 95 ✓ | 100 | 100 | 100 | < 2,0 s ✓ | < 0,05 ✓ |
+| `/portfolio/nexa/` | ≥ 95 ✓ | 100 | 100 | 100 | < 2,0 s ✓ | < 0,05 ✓ |
+| `/organizacao/` | ≥ 95 ✓ | 100 | 100 | 100 | < 2,0 s ✓ | < 0,05 ✓ |
 
-- O Lighthouse CI (`frontend/lighthouserc.cjs`) está configurado com os orçamentos do `CLAUDE.md` §5 e falha o CI se não forem cumpridos.
+- Resultado do run `47786803557` do PR #2: todas estas asserções passaram. A única que falhou foi o total de JS transferido, que não é a mesma medida do orçamento (§3.4).
+- O artefacto desse run não trazia os relatórios, porque o `upload-artifact@v4` exclui pastas escondidas como `.lighthouseci`. Corrigido com `include-hidden-files: true`: os valores exactos ficam disponíveis a partir do próximo run.
 
 ### 3.4 Desvios de desempenho
-- **Performance local não fiável.** Nesta máquina, sob forte pressão de memória, o Lighthouse dá erros `NO_NAVSTART` ou um Speed Index absurdo (27 s).
-  - Melhor medição na Nexa: Performance 0,82, LCP 1,35 s, CLS 0, TBT 342 ms.
-  - O LCP e o CLS estão dentro dos orçamentos (menos de 2,0 s e menos de 0,05).
-  - A confirmação dos 95 pontos fica para o Lighthouse CI.
+- **Performance: cumpre no CI.** Localmente o Lighthouse não é fiável nesta máquina (pressão de memória: erros `NO_NAVSTART` e Speed Index absurdo). No CI, a Performance ficou em 95 ou mais nas três páginas (§3.3).
 - **JS da home: cumpre o orçamento revisto.** O orçamento inicial de 110 KB não era atingível sem abdicar do App Router, porque só a base do framework pesa 130,6 KB. A Direcção reviu-o para: **JS total da home ≤ 160 KB gzip; JS próprio (sem a base do Next.js/React) ≤ 30 KB gzip**.
 
   | Medição (gzip, `npm run orcamento:js`) | Valor | Limite |
@@ -95,7 +92,16 @@
   | **Total** | **149,0 KB** | ≤ 160 KB |
 
   - O código da aplicação já foi reduzido: o mapa de ícones e o Zod saíram do bundle do cliente, e o Turnstile carrega só perto do ecrã.
-  - O CI falha se algum dos dois limites for excedido. O Lighthouse CI verifica também o total transferido na home (`resource-summary:script:size`).
+  - O CI falha se algum dos dois limites for excedido.
+  - **O total do Lighthouse é só indicativo (aviso).** No CI, o Lighthouse contou 165 686 bytes de scripts na home, acima de 163 840 (160 KB). Reproduzi o valor localmente e decompu-lo:
+
+    | Parcela | Bytes |
+    |---|---|
+    | Corpo dos scripts (gzip nível 6 do `next start`) | 154 426 |
+    | Cabeçalhos HTTP dos 10 scripts (~1,1 KB cada: CSP e restantes cabeçalhos de segurança) | 11 259 |
+    | **Total do Lighthouse** | **165 685** |
+
+    O Lighthouse soma os cabeçalhos HTTP/1.1 de cada script e o prefetch da rota `/portfolio/` (0,9 KB), que não faz parte da primeira carga. Não é a medida do orçamento («JS … gzip»), e em produção o HTTP/2 comprime os cabeçalhos repetidos. Por isso, a asserção do Lighthouse passou a aviso, e o limite é imposto por `npm run orcamento:js`.
 
 ### 3.5 Imagem Docker
 - O build local (`docker build -f backend/Dockerfile .`, a partir da raiz) falhou duas vezes por timeout ao contactar `registry-1.docker.io`. É uma falha de rede da máquina, não do Dockerfile.
@@ -104,7 +110,7 @@
   1. constrói a imagem;
   2. falha se a imagem contiver algum `.env`;
   3. corre `manage.py check` com os settings de produção.
-- **Pendente:** confirmar que este job passa no primeiro run.
+- **Verificado no CI** (run `47786803362`): a imagem constrói, não contém nenhum `.env`, e `manage.py check` com os settings de produção não encontra problemas.
 
 ## 4. Decisões conservadoras e desvios
 
@@ -145,6 +151,11 @@
 - **Título da secção de padrões:** o de `08`.
 - **Rodapé** com coluna «Portfólio».
 - **LinkedIn** como ligação de texto. A marca LinkedIn não existe no Simple Icons por razões de licença.
+- **Escala de fases da ficha de projecto:**
+  - os rótulos («Ideia», «Protótipo», «Piloto», «Manut.») ficam centrados no seu ponto, com a mesma geometria dos pontos;
+  - antes, a grelha de 7 colunas alargava a última coluna por causa de «Em manutenção», e em móvel o anel do MVP aparecia por cima do rótulo «Piloto», o que podia sugerir uma fase mais avançada;
+  - o último rótulo usa a abreviatura «Manut.», como em `referencia-visual/projecto.html`;
+  - o nome completo continua no cabeçalho do cartão e no texto alternativo.
 - **Imagem OG:**
   - usa a fonte por omissão do `next/og`, porque as fontes da marca só existem em woff2, que o `next/og` não lê;
   - as cores, o logótipo negativo e o PhaseTracker são os oficiais.
@@ -195,13 +206,13 @@
    - backend no Render ou Railway;
    - frontend na Vercel, com *Root Directory* `frontend/`;
    - em particular: `FRONTEND_API_KEY`, `REVALIDATE_SECRET` (o mesmo valor nos dois lados), as chaves do Turnstile, `CLOUDINARY_URL` e `EMAIL_URL`.
-4. **CI verde no PR,** em particular:
-   - o job `imagem` (Docker);
-   - o Lighthouse CI (Performance 95 ou mais);
-   - os e2e em Linux.
+4. **CI verde no PR:**
+   - backend (`qualidade` e `imagem`): verde;
+   - frontend: lint, typecheck, unitários, orçamento de JS, e2e em Linux e Lighthouse (Performance, A11y, BP, SEO, LCP, CLS) verdes; só falhava o total de JS do Lighthouse, que passou a aviso (§3.4). **Falta confirmar o próximo run.**
+   - Vercel (preview): falha, como esperado antes da Fase 9. O projecto Vercel ainda não aponta para `frontend/` e o build precisa de uma API acessível (`10` §4, passo 3). Os logs da Vercel não são visíveis a partir daqui.
 5. **Referências visuais em Linux:**
-   - com `updateSnapshots: "missing"`, o primeiro run do CI cria-as mas não as guarda no repositório, por isso no CI a regressão visual só compara depois de serem guardadas;
-   - descarregar o artefacto `test-results` e fazer commit das imagens `*-linux.png`.
+   - Início e Organização: guardadas no repositório, a partir do artefacto do CI;
+   - Projecto: as do primeiro run ficaram desactualizadas com a correcção da escala de fases. O próximo run cria-as, e depois é preciso guardá-las da mesma forma.
 6. ~~**Orçamento de JS.**~~ **Resolvido:** a Direcção reviu o orçamento (total ≤ 160 KB e próprio ≤ 30 KB, gzip). A home cumpre-o e o CI verifica-o (§3.4).
 7. ~~**Referência a «perguntas em aberto» em `10` §4.**~~ **Resolvido:** o pré-requisito passa a ser «decisões da tabela de `00` §3 aplicadas e validadas no admin (fases, problema da Nexa, evidência da LISPA)».
 

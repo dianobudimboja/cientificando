@@ -29,11 +29,13 @@ module.exports = {
           },
         },
         {
-          // JS total da home ≤ 160 KB gzip (bytes transferidos). O JS próprio (≤ 30 KB gzip, sem a
-          // base do Next.js/React) é verificado por `npm run orcamento:js`, que separa os dois.
+          // Indicativo (aviso): o Lighthouse conta os bytes transferidos, com os cabeçalhos HTTP de
+          // cada script (≈ 1,1 KB cada com o `next start` em HTTP/1.1) e os prefetch de rotas, por
+          // isso não é a mesma medida do orçamento. O orçamento (JS total ≤ 160 KB e próprio ≤ 30 KB,
+          // gzip) é imposto por `npm run orcamento:js`, que falha o CI.
           matchingUrlPattern: "^http://localhost:3000/$",
           assertions: {
-            "resource-summary:script:size": ["error", { maxNumericValue: 160 * 1024 }],
+            "resource-summary:script:size": ["warn", { maxNumericValue: 160 * 1024 }],
           },
         },
       ],

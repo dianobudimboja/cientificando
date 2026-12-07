@@ -122,6 +122,8 @@ export const FASES = {
   semData: "Data por confirmar",
   suspenso: "Projecto suspenso",
   encerrado: "Projecto encerrado",
+  /** Rótulos curtos só na escala visual (como na referência); o nome completo fica no texto alternativo. */
+  curtos: { manutencao: "Manut." } as Partial<Record<string, string>>,
 } as const;
 
 export const RODAPE = {

@@ -64,13 +64,27 @@ export function PhaseTracker({
         </div>
       ) : null}
       {rotulos === "escala" ? (
-        <div className={styles.g7} aria-hidden="true">
-          {escala.map((fase, i) => (
+        <div className={[styles.g7, grande ? styles.grande : ""].join(" ")} aria-hidden="true">
+          {escala.map((fase, i) =>
             // Rótulos alternados (como na referência): a fase actual já está no cabeçalho.
-            <span key={fase.valor} className={i === posicao ? styles.agora : undefined}>
-              {i % 2 === 0 ? fase.rotulo : ""}
-            </span>
-          ))}
+            // Cada rótulo fica centrado no seu ponto (mesma geometria do rastreador).
+            i % 2 === 0 ? (
+              <span
+                key={fase.valor}
+                className={[
+                  i === 0 ? styles.inicio : i === total - 1 ? styles.fim : "",
+                  i === posicao ? styles.agora : "",
+                ].join(" ")}
+                style={
+                  i === 0 || i === total - 1
+                    ? undefined
+                    : { left: `calc(var(--meio) + (100% - 2 * var(--meio)) * ${i} / ${total - 1})` }
+                }
+              >
+                {FASES.curtos[fase.valor] ?? fase.rotulo}
+              </span>
+            ) : null,
+          )}
         </div>
       ) : null}
     </div>
