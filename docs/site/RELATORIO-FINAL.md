@@ -10,9 +10,9 @@
 - **Estado dos testes:**
   - backend: 159 testes, cobertura de 97,1 %;
   - frontend: 24 testes unitários;
-  - e2e: 27 casos em 8 specs, a 1440 e a 390 px (no CI em Linux: 73 passam e 37 saltam por desenho, por exemplo os que são só de desktop ou só de móvel);
+  - e2e: 28 casos em 8 specs, a 1440 e a 390 px (no CI em Linux: 74 passam e 38 saltam por desenho, por exemplo os que são só de desktop ou só de móvel);
   - axe sem violações sérias em 14 páginas;
-  - Lighthouse CI: 100 em Performance, A11y, BP e SEO nas três páginas medidas, com LCP ≤ 1,21 s e CLS 0 (§3.3);
+  - Lighthouse CI: Performance com mediana de 99 a 100, A11y, BP e SEO a 100 nas três páginas medidas, com LCP ≤ 1,21 s e CLS 0 (§3.3);
   - JS da home: 149,0 KB gzip no total e 18,3 KB próprios, dentro do orçamento revisto (§3.4).
 - **Imagem Docker:** construída e verificada no CI (§3.5).
 - **CI do PR #2:** GitHub Actions todo verde (backend, imagem, frontend, e2e e Lighthouse). Só o preview da Vercel falha, como esperado antes da Fase 9 (§6).
@@ -37,7 +37,8 @@
 | Fecho | `1815486` | Este relatório. Job de CI que constrói a imagem Docker (§3.5). | — |
 | Orçamento | `c340fe4` | Orçamento de JS revisto pela Direcção (`CLAUDE.md` §5, `03` §8, `06`). `npm run orcamento:js` mede o total e o JS próprio no build e falha o CI se algum limite for excedido. Referência corrigida em `10` §4. | Total 149,0 KB ≤ 160 KB; próprio 18,3 KB ≤ 30 KB. |
 | CI do PR | `5ac4e56` | Rótulos da escala de fases alinhados com os pontos (§4.2). Referências visuais em Linux. Relatórios do Lighthouse incluídos no artefacto do CI. Total de JS do Lighthouse passa a aviso (§3.4). | 24 testes unitários; e2e do portfólio, da acessibilidade e visual verdes. |
-| Referências Linux | *este commit* | Referências visuais em Linux do projecto (geradas pelo CI depois da correcção da escala). Resultados finais do CI e do Lighthouse no relatório. | GitHub Actions verde; Lighthouse 100 nas três páginas. |
+| Referências Linux | `02a3c4c` | Referências visuais em Linux do projecto (geradas pelo CI depois da correcção da escala). Resultados finais do CI e do Lighthouse no relatório. | GitHub Actions verde; Lighthouse 100 nas três páginas. |
+| Cabeçalhos | `3cdd95f` | CSP e Permissions-Policy só nos documentos HTML; `nosniff` e Referrer-Policy em todas as respostas. Asserção do total de JS do Lighthouse de volta a `error`. | CI verde: JS total da home no Lighthouse com 160 385 bytes, abaixo de 163 840; 74 e2e a passar. |
 
 ## 3. Resultados dos testes e da qualidade
 
@@ -63,7 +64,7 @@
 | `navegacao` | Menu principal, menu móvel (foco preso, Esc, foco devolvido), saltar para o conteúdo | ✓ |
 | `portfolio` | Filtros no URL, ficha da Nexa (fase, separadores, sem cargos, sem aviso), rascunhos com 404 | ✓ |
 | `redirects` | Os 13 redirects de `02` §5 com **301** | ✓ |
-| `erros-e-seguranca` | 404 com layout, cabeçalhos, robots e sitemap, noindex da confirmação | ✓ |
+| `erros-e-seguranca` | 404 com layout, cabeçalhos (CSP e Permissions-Policy só nos documentos; `nosniff` e Referrer-Policy em tudo), robots e sitemap, noindex da confirmação | ✓ |
 | `acessibilidade` | **axe (WCAG 2.2 AA) sem violações sérias e consola sem erros em 14 páginas**; reduced motion sem conteúdo escondido | ✓ |
 | `contacto` | Validação, `?tipo=` e envio real com `E2E_CONTACTO=1` | ✓ 6/6. Os pedidos de teste foram apagados no fim. |
 | `visual` | Primeiro ecrã de Início, Projecto e Organização | ✓ (referências win32 e Linux guardadas) |
@@ -75,12 +76,13 @@
 
 | URL | Performance | A11y | BP | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 1,06 s | 0 |
+| `/` | 99 (84 · 99 · 100) | 100 | 100 | 100 | 1,07 s | 0 |
 | `/portfolio/nexa/` | 100 | 100 | 100 | 100 | 1,21 s | 0 |
 | `/organizacao/` | 100 | 100 | 100 | 100 | 1,06 s | 0 |
 
-- Run `47800106943` do PR #2 (commit `5ac4e56`). A Performance deu 100 nos 3 runs de cada página. LCP e CLS são medianas, e o TBT ficou entre 23 e 28 ms.
-- Todas as asserções passaram. Fica só o aviso do total de JS transferido (165 687 bytes), que não é a medida do orçamento (§3.4).
+- Run `47808850107` do PR #2 (commit `3cdd95f`). Os valores são medianas dos 3 runs de cada página. No run anterior (`47800106943`) a home deu 100 nos três.
+- Um dos três runs da home deu 84 em Performance, com um pico de TBT. O LCP e o CLS não mudaram, por isso parece variação do runner do CI. A asserção do LHCI passou com a agregação por omissão; se voltar a acontecer, convém analisar esse run.
+- **Todas as asserções passaram, incluindo o total de JS da home (`error`, ≤ 160 KB): 160 385 bytes** (§3.4).
 - Os relatórios completos estão no artefacto `relatorios-frontend` (pasta `.lighthouseci`). Antes não eram enviados, porque o `upload-artifact@v4` exclui pastas escondidas; foi corrigido com `include-hidden-files: true`.
 
 ### 3.4 Desvios de desempenho
@@ -95,7 +97,7 @@
 
   - O código da aplicação já foi reduzido: o mapa de ícones e o Zod saíram do bundle do cliente, e o Turnstile carrega só perto do ecrã.
   - O CI falha se algum dos dois limites for excedido.
-  - **O total do Lighthouse é só indicativo (aviso).** No CI, o Lighthouse contou 165 686 bytes de scripts na home, acima de 163 840 (160 KB). Reproduzi o valor localmente e decompu-lo:
+  - **O total do Lighthouse também é imposto (`error`, ≤ 160 KB = 163 840 bytes).** O Lighthouse conta os bytes transferidos, com os cabeçalhos HTTP de cada script. No primeiro run deu 165 686 bytes, acima do limite. Reproduzi o valor localmente e decompu-lo:
 
     | Parcela | Bytes |
     |---|---|
@@ -103,7 +105,8 @@
     | Cabeçalhos HTTP dos 10 scripts (~1,1 KB cada: CSP e restantes cabeçalhos de segurança) | 11 259 |
     | **Total do Lighthouse** | **165 685** |
 
-    O Lighthouse soma os cabeçalhos HTTP/1.1 de cada script e o prefetch da rota `/portfolio/` (0,9 KB), que não faz parte da primeira carga. Não é a medida do orçamento («JS … gzip»), e em produção o HTTP/2 comprime os cabeçalhos repetidos. Por isso, a asserção do Lighthouse passou a aviso, e o limite é imposto por `npm run orcamento:js`.
+    A CSP e a Permissions-Policy iam com cada ficheiro estático, onde não têm efeito. **Correcção (`3cdd95f`):** passaram a ir só nos documentos HTML (§4.3). No CI, o total desceu para **160 385 bytes** (−5 302 bytes, ≈ 0,53 KB por script) e a asserção voltou a `error` e passa.
+    - **Folga pequena: 3 455 bytes.** Um chunk novo ou cabeçalhos a mais podem fazê-la falhar antes do `npm run orcamento:js` (folga de 11 KB). Nesse caso, o relatório do Lighthouse no artefacto mostra o detalhe por pedido.
 
 ### 3.5 Imagem Docker
 - O build local (`docker build -f backend/Dockerfile .`, a partir da raiz) falhou duas vezes por timeout ao contactar `registry-1.docker.io`. É uma falha de rede da máquina, não do Dockerfile.
@@ -167,6 +170,10 @@
   - `/conhecimento/artigos/`, uma lista com categoria e paginação, e o endpoint `GET /api/v1/categorias/`; não estão em `05`, mas o filtro de artigos precisa deles;
   - `/contacto/` e `/conhecimento/artigos/` são dinâmicas por causa dos parâmetros `?tipo=`, `?categoria=` e `?pagina=`; as restantes são SSG/ISR.
 - **CSP** com `'unsafe-inline'` em `style-src` e `script-src`. É necessário para os scripts inline do Next e do Turnstile sem nonce por pedido, que tornaria as páginas dinâmicas.
+- **Cabeçalhos por tipo de resposta** (`next.config.ts`):
+  - a CSP e a Permissions-Policy só vão nos documentos: todas as rotas excepto `/_next/static/` e ficheiros `.js`, `.css`, `.woff2`, `.png`, `.svg`, `.ico` e `.webmanifest`. Não têm efeito nesses recursos;
+  - `X-Content-Type-Options: nosniff`, `X-Frame-Options`, `Referrer-Policy`, HSTS e COOP continuam em todas as respostas;
+  - o padrão de rotas foi testado com o `path-to-regexp` do Next (16 casos) e o e2e confirma os cabeçalhos num documento, numa página 404, num chunk, num PNG e no manifest.
 - **Contacto e openapi-fetch:** o POST seguia com `Transfer-Encoding: chunked` e o Django recebia o corpo vazio. `fetchComCorpo` materializa o corpo.
 - **Redirects:** `statusCode: 301` explícito, porque `permanent: true` devolve 308.
 - **`importar_legado`:**
