@@ -61,6 +61,8 @@ jobs:
       REVALIDATE_SECRET: dev-revalidate-secret
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
       NEXT_TELEMETRY_DISABLED: "1"
+      # Envio real do contacto ponta-a-ponta (o backend de dev ignora o Turnstile sem segredo).
+      E2E_CONTACTO: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -104,5 +106,7 @@ jobs:
           name: relatorios-frontend
           path: |
             frontend/playwright-report
+            frontend/test-results
+            frontend/tests/e2e/**/*-snapshots
             frontend/.lighthouseci
           retention-days: 14

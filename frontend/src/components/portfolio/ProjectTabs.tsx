@@ -17,7 +17,8 @@ export function ProjectTabs({ separadores, rotulo }: { separadores: Separador[];
     let pedido = 0;
     const calcular = () => {
       pedido = 0;
-      const limite = 76 + 52 + 40;
+      // Cabeçalho (76) + separadores (52) + margem; coincide com o destino das âncoras.
+      const limite = 76 + 52 + 48;
       let actual = separadores[0]?.id ?? "";
       for (const s of separadores) {
         const el = document.getElementById(s.id);

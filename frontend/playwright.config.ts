@@ -15,6 +15,8 @@ export default defineConfig({
     trace: "retain-on-failure",
     locale: "pt-PT",
   },
+  // Regressão visual: as referências (por plataforma) criam-se na primeira execução.
+  updateSnapshots: "missing",
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.02, animations: "disabled" } },
   projects: [
     {

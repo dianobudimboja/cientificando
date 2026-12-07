@@ -4,3 +4,4 @@ src/lib/api/schema.d.ts
 src/lib/api/schema.yaml
 playwright-report
 test-results
+.lighthouseci

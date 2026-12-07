@@ -25,7 +25,8 @@
   padding-bottom: 48px;
   margin-bottom: 48px;
   border-bottom: 1px solid var(--line-2);
-  scroll-margin-top: calc(var(--hdr) + 52px + 24px);
+  /* Soma-se ao scroll-padding-top do html (cabeçalho + 16 px): fica abaixo dos separadores. */
+  scroll-margin-top: 60px;
 }
 .block:last-child {
   border-bottom: 0;
