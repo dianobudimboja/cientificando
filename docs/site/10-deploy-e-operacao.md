@@ -121,7 +121,46 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=               # chave do SITE (0x…), pública
 | Por alteração | Actualizar a fase e a data do projecto quando muda; marcos com data e evidência | Área responsável do projecto, com a Direcção a publicar |
 | Semanal | Tratar os pedidos de contacto (estado e resposta) | Comunicação e Relações Institucionais |
 | Mensal | Rever o painel: projectos sem actualização há mais de 180 dias, participações sem evidência; correr `verificar_conteudo` | Direcção |
-| Trimestral | Testar o restauro de backup; rever dependências e acessos ao admin | Engenharia e Produto |
+| Trimestral | Testar o restauro de backup; rever os PRs do Dependabot pendentes (§8) e os acessos ao admin | Engenharia e Produto |
 | Anual | Rever os textos legais com um jurista; rever a equipa publicada e as autorizações de foto | Direcção |
 
 **Regra de ouro (Documentação Oficial §13):** antes de publicar, perguntar "isto é verificável?". Se não for, fica em rascunho.
+
+## 8. Actualizações de dependências
+
+O Dependabot (`.github/dependabot.yml`) só lê a configuração do ramo `main`. Faz o seguinte:
+
+| O quê | Como chega |
+|---|---|
+| Minor e patch do **frontend** (npm) | Um único PR por mês: `frontend-minor-patch` |
+| Minor e patch do **backend** (uv) | Um único PR por mês: `backend-minor-patch` |
+| Minor e patch das GitHub Actions | Um único PR por mês: `actions-minor-patch` |
+| **Segurança** (alertas do GitHub) | Um PR por alerta, logo que é publicado, sem esperar pelo dia 1 |
+| Majors que não estão ignoradas | Um PR por dependência |
+
+- **Limite:** no máximo 3 PRs de versão abertos por ecossistema. Os de segurança não contam para este limite.
+- **Majors ignoradas:** `typescript`, `eslint`, `next`, `react`, `react-dom`, `django` e `djangorestframework`.
+- **`@types/node`:** fica em 22.x, alinhado com o Node de produção (`engines.node`, `.nvmrc` e CI).
+- **Django 6.1:** está ignorado até haver uma decisão explícita. Só se passa para 6.1 quando django-unfold, django-simple-history, drf-spectacular, django-otp e django-axes a suportarem oficialmente. O `pyproject.toml` mantém também `django>=6.0,<6.1`.
+
+**Como rever um PR do Dependabot:**
+1. **Ler as notas de versão** de cada pacote do PR. O Dependabot põe-nas na descrição. Procurar mudanças que partem compatibilidade, descontinuações e alterações de comportamento, mesmo em minor e patch.
+2. **CI verde:**
+   - **backend:** `qualidade` e `imagem`;
+   - **frontend:** `qualidade` e `build-e2e`, com o orçamento de JS, os e2e e o Lighthouse.
+   Se uma referência visual mudar, perceber porquê antes de a aceitar.
+3. **Testar o preview da Vercel antes do merge:**
+   - navegar pelas páginas principais;
+   - enviar o formulário de contacto (Turnstile, gravação e página de confirmação);
+   - confirmar que a consola não tem erros.
+   Num PR do backend, depois do deploy, confirmar também `/gestao/login/` e um projecto no admin.
+4. **Merge** só com os passos 1 a 3 cumpridos. A seguir, verificar a produção: as rotas principais, o contacto e o admin. Se falhar, fazer o rollback de §5.
+5. **Nunca fazer merge de uma major sem plano.** O plano é um ramo próprio que diz:
+   - o que muda;
+   - que dependências têm de acompanhar (por exemplo, o Next com o `eslint-config-next`, ou o Django com as apps do admin);
+   - como se testa;
+   - como se volta atrás.
+
+   Um PR de major aberto pelo Dependabot fica fechado ou à espera até haver esse plano.
+
+**Segurança:** os PRs de segurança têm prioridade e seguem os mesmos passos, sem esperar pelo ciclo mensal. As security releases do Next.js são acompanhadas também nas notas oficiais (`03` §7).

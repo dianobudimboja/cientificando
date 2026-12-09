@@ -1,11 +1,78 @@
+# Dependabot em operação de produção (ver docs/site/10-deploy-e-operacao.md, §8).
+#
+# - Mensal: um PR agrupado com todas as minor/patch do frontend e outro com as do backend.
+# - As actualizações de SEGURANÇA não entram nos grupos: os grupos abaixo usam
+#   applies-to: version-updates, por isso cada alerta de segurança abre o seu próprio PR,
+#   assim que é publicado (não espera pela data mensal).
+# - Majors das bases da plataforma ignoradas: só mudam com um plano (ver §8 de 10).
+# - open-pull-requests-limit só limita as actualizações de versão; o GitHub não aplica este
+#   limite aos PRs de segurança.
 version: 2
 updates:
   - package-ecosystem: uv
     directory: /backend
-    schedule: { interval: weekly }
+    schedule:
+      interval: monthly
+      time: "08:00"
+      timezone: Africa/Luanda
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      backend-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # Django 6.1 (e seguintes) só por decisão explícita: passar a 6.1 apenas quando
+      # django-unfold, django-simple-history, drf-spectacular, django-otp e django-axes
+      # a suportarem oficialmente (notas de versão ou classificadores do PyPI).
+      # O pyproject.toml mantém também "django>=6.0,<6.1".
+      - dependency-name: django
+        versions: [">=6.1"]
+      - dependency-name: djangorestframework
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: npm
     directory: /frontend
-    schedule: { interval: weekly }
+    schedule:
+      interval: monthly
+      time: "08:00"
+      timezone: Africa/Luanda
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      frontend-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: next
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react-dom
+        update-types: ["version-update:semver-major"]
+      # Alinhado com o Node de produção (engines.node 22.x, .nvmrc e CI): só 22.x.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
+
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule:
+      interval: monthly
+      time: "08:00"
+      timezone: Africa/Luanda
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
