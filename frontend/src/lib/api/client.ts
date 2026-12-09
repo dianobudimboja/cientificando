@@ -30,14 +30,22 @@ export function comTags(tags: string[]) {
  * Gunicorn) não lê corpos chunked e recebe-o vazio. Aqui o corpo é materializado antes de enviar,
  * para seguir com `Content-Length`.
  */
-export async function fetchComCorpo(pedido: Request): Promise<Response> {
+export async function fetchComCorpo(pedido: Request, tempoLimiteMs?: number): Promise<Response> {
   const corpo =
     pedido.method === "GET" || pedido.method === "HEAD" ? undefined : await pedido.text();
+  const sinais = [pedido.signal, ...(tempoLimiteMs ? [AbortSignal.timeout(tempoLimiteMs)] : [])];
   return fetch(pedido.url, {
     method: pedido.method,
     headers: pedido.headers,
     body: corpo,
     cache: "no-store",
-    signal: pedido.signal,
+    signal: AbortSignal.any(sinais),
   });
 }
+
+/**
+ * Tempo máximo de espera pelo backend no envio do contacto. O Render Free adormece a API ao fim
+ * de 15 min sem pedidos e o arranque a frio (contentor + Neon) chegou a 74 s (medido em 09/12/2026):
+ * por isso 85 s (≥ 70 s). As páginas com o formulário têm `maxDuration` (Vercel) acima deste valor.
+ */
+export const TEMPO_LIMITE_CONTACTO_MS = 85_000;

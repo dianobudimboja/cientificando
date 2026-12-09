@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     "django_otp",
     "django_otp.plugins.otp_totp",
     "django_otp.plugins.otp_static",
-    "axes",
+    "apps.nucleo.apps.AxesConfig",  # django-axes com nome em PT-PT
     # Domínio
     "apps.nucleo",
     "apps.institucional",
@@ -173,6 +173,8 @@ SECURE_CSP = {
 LANGUAGE_CODE = "pt-pt"
 TIME_ZONE = "Africa/Luanda"
 USE_I18N = True
+# Catálogo próprio (prioritário): textos do admin que os pacotes não traduzem para PT-PT.
+LOCALE_PATHS = [BASE_DIR / "locale"]
 USE_TZ = True
 
 # ---------------------------------------------------------------------------

@@ -47,6 +47,12 @@ test.describe("erros e cabeçalhos", () => {
     }
   });
 
+  test("guia de estilo só em desenvolvimento: 404 e fora do sitemap", async ({ request }) => {
+    expect((await request.get("/_estilo/")).status()).toBe(404);
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).not.toContain("_estilo");
+  });
+
   test("robots e sitemap", async ({ request }) => {
     const robots = await (await request.get("/robots.txt")).text();
     expect(robots).toContain("Disallow: /contacto/enviado/");

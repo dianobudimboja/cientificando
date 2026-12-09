@@ -1,5 +1,7 @@
 """Produção. Falha no arranque se faltar uma variável obrigatória."""
 
+from config.ambiente import sem_espacos
+
 from .base import *
 from .base import UNFOLD, env
 
@@ -9,14 +11,17 @@ DEBUG = False
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS")
-DATABASES = {"default": env.db("DATABASE_URL")}
+# Variáveis sensíveis: sem espaços nem quebras de linha (config/ambiente.py).
+DATABASES = {"default": env.db_url_config(sem_espacos("DATABASE_URL", env("DATABASE_URL")))}
+# Neon Free: DATABASE_CONN_MAX_AGE=0 em produção. Ligações persistentes impedem o Neon de
+# suspender o compute e gastam as 100 CU-horas mensais do plano gratuito.
 DATABASES["default"]["CONN_MAX_AGE"] = env.int("DATABASE_CONN_MAX_AGE", default=60)
 DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
 FRONTEND_URL = env("FRONTEND_URL").rstrip("/")
-FRONTEND_API_KEY = env("FRONTEND_API_KEY")
-REVALIDATE_SECRET = env("REVALIDATE_SECRET")
+FRONTEND_API_KEY = sem_espacos("FRONTEND_API_KEY", env("FRONTEND_API_KEY"))
+REVALIDATE_SECRET = sem_espacos("REVALIDATE_SECRET", env("REVALIDATE_SECRET"))
 CONTACTO_IP_SAL = env("CONTACTO_IP_SAL")
-TURNSTILE_SECRET_KEY = env("TURNSTILE_SECRET_KEY")
+TURNSTILE_SECRET_KEY = sem_espacos("TURNSTILE_SECRET_KEY", env("TURNSTILE_SECRET_KEY"))
 CORS_ALLOWED_ORIGINS = [FRONTEND_URL]
 UNFOLD["SITE_URL"] = FRONTEND_URL
 
@@ -38,17 +43,13 @@ STORAGES = {
 }
 CLOUDINARY_URL = env("CLOUDINARY_URL")  # obrigatória; o SDK lê-a do ambiente
 
-# E-mail: Resend (SMTP) se houver chave; senão EMAIL_URL (ex.: Gmail com password de aplicação)
-RESEND_API_KEY = env("RESEND_API_KEY", default="")
-if RESEND_API_KEY:
-    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-    EMAIL_HOST = "smtp.resend.com"
-    EMAIL_PORT = 587
-    EMAIL_HOST_USER = "resend"
-    EMAIL_HOST_PASSWORD = RESEND_API_KEY
-    EMAIL_USE_TLS = True
-else:
-    globals().update(env.email_url("EMAIL_URL"))
+# E-mail: só EMAIL_URL (obrigatória). Em produção: Resend por SMTP na porta 2587, com STARTTLS:
+#   EMAIL_URL=smtp+tls://resend:<chave do Resend>@smtp.resend.com:2587
+# Porquê não uma RESEND_API_KEY com a porta 587: o Render Free bloqueia as saídas SMTP nas
+# portas 25, 465 e 587, e a ligação ficava pendurada até ao timeout. O Resend aceita SMTP
+# também nas portas 2587 (STARTTLS) e 2465 (TLS implícito). Com EMAIL_URL, a porta muda só
+# no painel, sem código. O remetente vem de DEFAULT_FROM_EMAIL (base.py).
+globals().update(env.email_url_config(sem_espacos("EMAIL_URL", env("EMAIL_URL"))))
 EMAIL_TIMEOUT = 10
 
 # Documentação navegável da API só em dev e preview

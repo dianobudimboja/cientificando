@@ -30,7 +30,7 @@ def test_carga_oficial_e_idempotente():
     """Aceitação da Fase 2: o comando corre duas vezes sem duplicar nada."""
     carregar()
     primeira = contagens()
-    carregar()
+    carregar(forcar=True)
     assert contagens() == primeira
     assert primeira["AreaActuacao"] == 7 and primeira["Projecto"] == 5 and primeira["Membro"] == 5
 
@@ -94,3 +94,22 @@ def test_verificar_conteudo():
     Projecto.objects.filter(slug="nexa").update(resumo="Solução disruptiva")
     with pytest.raises(CommandError):
         call_command("verificar_conteudo", stdout=StringIO(), stderr=StringIO())
+
+
+def test_recusa_carregar_outra_vez_sem_forcar():
+    """Fase 9, ponto 5: com projectos na BD, a carga exige --forcar e não toca em nada."""
+    carregar()
+    nexa = Projecto.objects.get(slug="nexa")
+    nexa.resumo = "Editado no admin."
+    nexa.save(update_fields=["resumo"])
+    with pytest.raises(CommandError, match="--forcar"):
+        carregar()
+    nexa.refresh_from_db()
+    assert nexa.resumo == "Editado no admin."
+
+
+def test_forcar_repoe_o_json():
+    carregar()
+    Projecto.objects.filter(slug="nexa").update(resumo="Editado no admin.")
+    carregar(forcar=True)
+    assert Projecto.objects.get(slug="nexa").resumo != "Editado no admin."

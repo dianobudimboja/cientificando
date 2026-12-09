@@ -1,5 +1,13 @@
 import type { NextConfig } from "next";
 
+import { errosDeAmbiente } from "./src/lib/validar-ambiente";
+
+// Fase 9, ponto 10: configuração inválida falha o build (nunca mostra valores).
+const errosAmbiente = errosDeAmbiente(process.env);
+if (errosAmbiente.length > 0) {
+  throw new Error(`Configuração inválida:\n- ${errosAmbiente.join("\n- ")}`);
+}
+
 const emDesenvolvimento = process.env.NODE_ENV !== "production";
 const apiUrl = new URL(process.env.API_URL ?? "http://localhost:8000");
 const apiLocal = ["localhost", "127.0.0.1"].includes(apiUrl.hostname);
@@ -50,6 +58,9 @@ const rotasDeDocumento =
   "/:path((?!_next/static/)(?!.*\\.(?:js|css|woff2|png|svg|ico|webmanifest)$).*)";
 
 const config: NextConfig = {
+  // Páginas `page.dev.tsx` (ex.: o guia de estilo em /_estilo/) só existem em desenvolvimento:
+  // no build de produção não são rotas (404 e fora do sitemap).
+  pageExtensions: emDesenvolvimento ? ["dev.tsx", "tsx", "ts"] : ["tsx", "ts"],
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,

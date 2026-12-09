@@ -19,7 +19,7 @@ from apps.nucleo.enums import ICONES_TIPO_PEDIDO, TipoPedido
 
 from .models import PedidoContacto, hash_ip
 from .serializers import PedidoContactoSerializer, RespostaOkSerializer, TipoPedidoSerializer
-from .services import notificar_pedido, verificar_turnstile
+from .services import MENSAGEM_TURNSTILE, notificar_pedido, verificar_turnstile
 
 
 def ip_do_visitante(request: Request) -> str:
@@ -72,11 +72,7 @@ class ContactoView(APIView):
         ip = ip_do_visitante(request)
         if not verificar_turnstile(dados.get("turnstile_token", ""), ip):
             return Response(
-                {
-                    "erros": {
-                        "turnstile_token": ["A verificação anti-spam falhou. Tente novamente."]
-                    }
-                },
+                {"erros": {"turnstile_token": [MENSAGEM_TURNSTILE]}},
                 status=status.HTTP_400_BAD_REQUEST,
             )
         with transaction.atomic():

@@ -1,0 +1,26 @@
+name: manter-api-acordada
+
+# Despertador da API no Render Free, que adormece ao fim de 15 min sem pedidos.
+# Pede um ficheiro estático servido pelo WhiteNoise. NUNCA /saude/ nem /api/: esses tocam na
+# base de dados e acordariam o Neon Free (limite de 100 CU-horas por mês).
+# Notas do GitHub: os agendamentos só correm no ramo por omissão (main), podem atrasar alguns
+# minutos e são suspensos ao fim de 60 dias sem actividade no repositório.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: manter-api-acordada
+  cancel-in-progress: false
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: GET de um estático do admin (sem base de dados)
+        run: curl -fsS --max-time 90 -o /dev/null -w "HTTP %{http_code} em %{time_total}s\n" https://cientificando-api.onrender.com/static/admin/css/base.css

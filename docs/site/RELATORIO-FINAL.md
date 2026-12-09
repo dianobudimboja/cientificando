@@ -1,6 +1,7 @@
 # Relatório final: Plataforma v3, Fases 0 a 8
 
-> Ramo `plataforma-v3`, de 06/12/2026 a 07/12/2026. Execução contínua, como pede `09`. **A Fase 9 (produção) não foi iniciada.** Espera pela autorização da Direcção.
+> Ramo `plataforma-v3`, de 06/12/2026 a 07/12/2026. Execução contínua, como pede `09`.
+> **Fase 9 (09/12/2026):** produção no plano gratuito, configurada pelo Diano e corrigida no código (§8). **O merge para `main` e a promoção para produção esperam pela autorização da Direcção.**
 > Nenhum conteúdo foi inventado. Os dados vêm de `docs/site/dados-iniciais/` e da Documentação Oficial. Quando houve dúvida, escolheu-se a opção mais conservadora, registada na §4.
 
 ## 1. Resumo
@@ -39,6 +40,7 @@
 | CI do PR | `5ac4e56` | Rótulos da escala de fases alinhados com os pontos (§4.2). Referências visuais em Linux. Relatórios do Lighthouse incluídos no artefacto do CI. Total de JS do Lighthouse passa a aviso (§3.4). | 24 testes unitários; e2e do portfólio, da acessibilidade e visual verdes. |
 | Referências Linux | `02a3c4c` | Referências visuais em Linux do projecto (geradas pelo CI depois da correcção da escala). Resultados finais do CI e do Lighthouse no relatório. | GitHub Actions verde; Lighthouse 100 nas três páginas. |
 | Cabeçalhos | `3cdd95f` | CSP e Permissions-Policy só nos documentos HTML; `nosniff` e Referrer-Policy em todas as respostas. Asserção do total de JS do Lighthouse de volta a `error`. | CI verde: JS total da home no Lighthouse com 160 385 bytes, abaixo de 163 840; 74 e2e a passar. |
+| Fase 9 | ver §8 | Produção no plano gratuito: estáticos de produção no build Docker, `/_estilo` só em desenvolvimento, Node 22, despertador do Render, tempo limite do contacto, protecção do `carregar_dados_oficiais`, páginas legais provisórias, admin em PT-PT, Turnstile renovável e validação da configuração. | 191 testes no backend, 44 unitários, 75 e2e; orçamento de JS cumprido (§8.3). |
 
 ## 3. Resultados dos testes e da qualidade
 
@@ -244,3 +246,74 @@ cd frontend && npm run lint && npm run typecheck && npm run test && npm run buil
 ```
 
 Contexto do build Docker: a raiz do repositório (`docker build -f backend/Dockerfile -t cientificando-api .`).
+
+## 8. Fase 9: produção no plano gratuito
+
+### 8.1 Ponto de partida (configurado e testado pelo Diano)
+- **Backend:** Render Free em `https://cientificando-api.onrender.com`, ainda no ramo `plataforma-v3`. O Health Check está em `/static/admin/css/base.css` (não toca na BD) e `DATABASE_CONN_MAX_AGE=0`.
+- **Base de dados:** Neon Free (Frankfurt).
+- **E-mail:** Resend através de `EMAIL_URL`, na porta 2587, com o remetente `onboarding@resend.dev`.
+- **Dados:** carregados uma vez a partir do PC (uv). Superutilizador com 2FA (`configurar_2fa`). Contactos antigos importados.
+- **Frontend:** Vercel com *Root Directory* `frontend`. O preview do PR #2 está em Ready, e o formulário de contacto foi testado com sucesso (Turnstile, gravação e página de confirmação).
+
+### 8.2 O que mudou no código
+
+| # | Pedido | Feito |
+|---|---|---|
+| 0 | Estáticos de produção no build | `config/settings/build.py` herda de `prod` com valores fictícios, só para o `collectstatic`, e não guarda segredos na imagem. O Dockerfile corre o `collectstatic` com essas settings e falha se faltar `staticfiles.json`. O job `imagem` do CI arranca o contentor como no Render (Postgres do CI, `migrate` e Gunicorn) e exige 200 em `/static/admin/css/base.css` e em `/gestao/login/`, com «Voltar ao site» na página. |
+| 1 | `/_estilo` só em desenvolvimento | A página passou a `page.dev.tsx`. O `pageExtensions` só inclui `dev.tsx` em `next dev`, por isso a rota nem existe no build de produção. Um e2e confirma o 404 e a ausência no sitemap. |
+| 2 | Node 22 | `engines.node` está em `22.x`, com `.nvmrc` e o CI em Node 22. |
+| 3 | Despertador | `.github/workflows/manter-api-acordada.yml`: corre de 10 em 10 minutos e também à mão. Faz `curl -fsS --max-time 90` ao CSS estático do admin; nunca chama `/saude/` nem a API. Não usa segredos e tem `permissions: {}`. |
+| 4 | Tempo limite do contacto | Em `client.ts`, `TEMPO_LIMITE_CONTACTO_MS` é de 85 s (o arranque a frio medido foi de 74 s). `maxDuration = 100` em `/` e `/contacto`. Sem resposta, ou com 502, 503 ou 504, o visitante vê: «O nosso servidor não respondeu a tempo. Aguarde um minuto e envie outra vez, ou escreva-nos por e-mail.» |
+| 5 | `carregar_dados_oficiais` | Recusa correr se a BD já tiver projectos, a menos que se passe `--forcar`. Tem dois testes novos. |
+| 6 | Páginas legais | Versões provisórias em `docs/site/legais/` (privacidade e termos, mais um README que explica como colar no admin e o que o jurista deve confirmar), com a nota «Versão de 07/12/2026 — em revisão jurídica.» no topo. O JSON da carga foi gerado a partir destes ficheiros, e um teste garante que coincidem. |
+| 7 | Documentação | `10` §1, §3 e §4 reescritos para o plano gratuito real; o §2 e o §5 também foram ajustados (preview contra o backend de produção e rollback no Render). Em `prod.py` há um comentário sobre `EMAIL_URL` e `RESEND_API_KEY`. |
+| 8 | Admin em PT-PT | `backend/locale/pt_PT/` com cerca de 190 traduções (Unfold, django-axes e simple-history), incluindo «Voltar ao site» e «Bloqueio de tentativas de entrada». O `.mo` é compilado por `manage.py compilar_traducoes`, em Python puro, porque o `msgfmt` não é necessário. Um teste garante que o `.mo` está em dia com o `.po`. |
+| 9 | Turnstile | (a) `useTurnstile` faz `turnstile.render` explícito, com callbacks. Chama `reset()` depois de cada resposta da Server Action e na expiração. O botão fica desactivado, com «A verificar…», até haver token. (b) `verificar_turnstile` regista em WARNING os `error-codes`, nunca o token nem o segredo. (c) A mensagem ao visitante é a pedida. Há testes para os três pontos. |
+| 10 | Validação da configuração | **Frontend:** `src/lib/validar-ambiente.ts`, chamado pelo `next.config.ts`, faz falhar o build com uma chave do Turnstile mal formada ou com qualquer `NEXT_PUBLIC_*` cujo nome contenha SECRET, PRIVATE ou PASSWORD. **Backend:** `config/ambiente.py` faz falhar o arranque em produção se uma das 5 variáveis tiver espaços ou quebras de linha. A mensagem nunca mostra o valor. Há testes nos dois lados. |
+
+### 8.3 Resultados (09/12/2026, local)
+- **Backend:**
+  - `pytest`: 191 testes a passar, cobertura de 96 %;
+  - `ruff check`, `ruff format --check`, `mypy` e `makemigrations --check`: sem problemas.
+- **Frontend:**
+  - `lint`, `typecheck` e `format:check`: sem problemas;
+  - `test`: 44 testes unitários a passar;
+  - `build`: verde, e `/_estilo` não aparece na lista de rotas.
+- **Orçamento de JS:** total de 149,2 KB, dos quais 18,6 KB próprios.
+- **E2E:** 75 passam e 39 saltam por desenho, entre eles os que só correm em desktop ou só em móvel. Inclui o envio real do contacto com a chave de teste do Turnstile.
+- **Lighthouse e imagem Docker:** correm no CI do PR #2, depois do push.
+
+### 8.4 Incidentes da configuração (registados pelo Diano)
+1. **Aspas no Docker Command do Render.**
+   - **O que aconteceu:** o comando só funciona escrito sem aspas.
+   - **Correcção:** a linha certa está em `10` §1, sem aspas.
+2. **Password do Neon.**
+   - **O que aconteceu:** houve um problema com a password no `DATABASE_URL`. O pedido não descreve o pormenor, por isso não é inventado aqui.
+   - **Correcção:** o arranque em produção falha agora com uma mensagem clara se o `DATABASE_URL` tiver espaços ou quebras de linha (ponto 10).
+3. **Manifesto de estáticos.**
+   - **O que aconteceu:** a imagem corria o `collectstatic` com as settings de desenvolvimento, por isso não havia `staticfiles.json`. Todas as páginas HTML do admin davam 500 («Missing staticfiles manifest entry»). O Diano contornou o problema com um `collectstatic` no arranque.
+   - **Correcção:** ponto 0. Depois do deploy desta versão, o `collectstatic` sai do Docker Command.
+4. **Chave secreta do Turnstile numa variável `NEXT_PUBLIC_`.**
+   - **O que aconteceu:** a chave ficaria embutida no JavaScript público. O Diano já a rodou.
+   - **Correcção:** o build falha agora com qualquer `NEXT_PUBLIC_*` cujo nome sugira um segredo ou com uma chave de site mal formada (ponto 10).
+
+### 8.5 Decisões e desvios
+- **Chaves de teste do Turnstile:** as chaves oficiais de teste da Cloudflare (`1x…AA`, `2x…`, `3x…`) só são aceites fora de `VERCEL_ENV=production`. São necessárias para o CI e para os previews.
+- **Política de privacidade:** além dos 6 subcontratantes pedidos, refere a caixa de correio para onde o Resend entrega as notificações (Gmail, Google). Fica assinalada para o jurista confirmar. As transferências internacionais estão marcadas como «em análise».
+- **`RESEND_API_KEY` removida:** o envio é só por `EMAIL_URL` (SMTP na porta 2587). A API HTTP precisaria de outra dependência, e o Render Free bloqueia o SMTP nas portas 25, 465 e 587.
+- **O despertador só corre no `main`.** O GitHub só executa workflows agendados no ramo por omissão. Até ao merge, o Render adormece ao fim de 15 minutos, e o primeiro pedido demora cerca de 74 s.
+- **O GitHub desactiva os workflows agendados ao fim de 60 dias sem actividade no repositório.** Se isso acontecer, reactiva-se em Actions.
+- **Limitações do plano gratuito:**
+  - o Render Free tem 512 MB de RAM e 2 workers do Gunicorn;
+  - o Neon Free tem 100 CU-horas e suspende-se ao fim de 5 minutos, por isso o despertador não toca na BD;
+  - não há backups automáticos com restauro testado, e isto continua em `10` §6.
+- **`limpar_contactos_antigos` não tem agendamento** no plano gratuito. Para cumprir os 24 meses da política, deve ser corrido à mão a partir do PC, pelo menos uma vez por mês.
+- **Ficou de fora da Fase 9:**
+  - o merge;
+  - a mudança do ramo do Render para `main`;
+  - a promoção para produção na Vercel;
+  - a Search Console;
+  - o fecho do site antigo.
+
+  Esperam pela autorização da Direcção (`10` §4, «Falta»).

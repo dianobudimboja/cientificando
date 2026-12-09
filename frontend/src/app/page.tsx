@@ -23,6 +23,12 @@ import {
 } from "@/lib/api/queries";
 import { buildMetadata } from "@/lib/seo";
 
+/**
+ * A Server Action do contacto corre na função desta página. O envio espera até 85 s pelo backend
+ * (arranque a frio do Render Free): a função tem de durar mais do que isso (Vercel).
+ */
+export const maxDuration = 100;
+
 export const metadata: Metadata = buildMetadata({ description: SITE.descricaoInicio, path: "/" });
 
 export default async function Inicio() {

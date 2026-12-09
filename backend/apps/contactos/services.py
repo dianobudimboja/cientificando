@@ -13,13 +13,24 @@ from .models import PedidoContacto
 registo = logging.getLogger("apps.contactos")
 
 
+#: Mostrada ao visitante quando o Turnstile rejeita o token (expirado, repetido ou inválido).
+MENSAGEM_TURNSTILE = (
+    "A verificação anti-spam expirou ou falhou. Aguarde o novo visto e envie outra vez."
+)
+
+
 def verificar_turnstile(token: str, ip: str) -> bool:
-    """Verifica o token no servidor da Cloudflare. Sem segredo configurado (só dev), aceita."""
+    """Verifica o token no servidor da Cloudflare. Sem segredo configurado (só dev), aceita.
+
+    Quando a Cloudflare rejeita o token, regista em WARNING os `error-codes` devolvidos
+    (ex.: `timeout-or-duplicate`, `invalid-input-secret`). Nunca regista o token nem o segredo.
+    """
     segredo = settings.TURNSTILE_SECRET_KEY
     if not segredo:
         registo.warning("Turnstile sem segredo configurado: verificação ignorada (apenas dev).")
         return True
     if not token:
+        registo.warning("Turnstile: pedido sem token (o widget não chegou a validar).")
         return False
     try:
         resposta = requests.post(
@@ -27,10 +38,19 @@ def verificar_turnstile(token: str, ip: str) -> bool:
             data={"secret": segredo, "response": token, "remoteip": ip},
             timeout=5,
         )
-        return bool(resposta.json().get("success"))
+        dados = resposta.json()
     except (requests.RequestException, ValueError):
-        registo.exception("Falha ao verificar o Turnstile")
+        registo.exception("Falha ao contactar o Turnstile")
         return False
+    if dados.get("success"):
+        return True
+    codigos = dados.get("error-codes") or []
+    registo.warning(
+        "Turnstile rejeitou o token: %s",
+        ", ".join(str(c) for c in codigos) if codigos else "sem error-codes",
+        extra={"turnstile_error_codes": [str(c) for c in codigos]},
+    )
+    return False
 
 
 def notificar_pedido(pedido_id: int) -> None:

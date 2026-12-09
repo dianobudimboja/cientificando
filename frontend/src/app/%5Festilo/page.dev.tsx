@@ -1,6 +1,5 @@
 import { Send } from "lucide-react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 import { MethodRing } from "@/components/brand/MethodRing";
 import { SocialIcon } from "@/components/brand/SocialIcon";
@@ -45,8 +44,8 @@ const CORES = [
 ];
 
 /** Guia de componentes e estados (09, Fase 4). Só existe em desenvolvimento. */
+/** Guia de estilo: só em desenvolvimento (`page.dev.tsx`, ver `pageExtensions` em next.config.ts). */
 export default async function Estilo() {
-  if (process.env.NODE_ENV === "production") notFound();
   const [institucional, projectos] = await Promise.all([getInstitucional(), getProjectos()]);
   const escala = projectos.escala_fases;
   return (

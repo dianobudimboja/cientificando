@@ -21,11 +21,15 @@ COPY docs/site/dados-iniciais/ /app/docs/site/dados-iniciais/
 COPY docs/site/brand-assets/images/ /app/docs/site/brand-assets/images/
 COPY docs/site/referencia-visual/assets/*.jp*g /app/docs/site/referencia-visual/assets/
 
-RUN DJANGO_SETTINGS_MODULE=config.settings.dev DJANGO_SECRET_KEY=build \
-    python manage.py collectstatic --noinput \
+# Estáticos com o MESMO armazenamento de produção (WhiteNoise CompressedManifestStaticFilesStorage,
+# que gera o staticfiles.json). Os settings de build herdam de prod sem exigir segredos.
+RUN DJANGO_SETTINGS_MODULE=config.settings.build python manage.py collectstatic --noinput \
+ && test -s static_collected/staticfiles.json \
  && useradd --system --uid 10001 --home /app app \
  && chown -R app /app
 USER app
 
 EXPOSE 8000
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "30", "--access-logfile", "-"]
+# O Render usa o seu próprio Docker Command (com `migrate`); este CMD é o arranque mínimo.
+# Render Free (512 MB): 2 workers; timeout de 60 s para o arranque a frio do Neon.
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "60", "--access-logfile", "-"]

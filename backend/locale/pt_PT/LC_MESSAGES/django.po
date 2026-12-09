@@ -1,0 +1,560 @@
+# Traduções PT-PT do admin de gestão (/gestao/): textos do Unfold, do django-axes e do
+# django-simple-history que estes pacotes não traduzem para português de Portugal.
+# Este catálogo (LOCALE_PATHS) tem prioridade sobre os dos pacotes.
+# Depois de editar: python manage.py compilar_traducoes (gera o django.mo; o teste
+# apps/nucleo/tests/test_traducoes.py falha se o .mo não corresponder ao .po).
+msgid ""
+msgstr ""
+"Project-Id-Version: cientificando-gestao\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Unfold: navegação e estrutura ---------------------------------------------
+
+msgid "Return to site"
+msgstr "Voltar ao site"
+
+msgid "All applications"
+msgstr "Todas as aplicações"
+
+msgid "Welcome"
+msgstr "Bem-vindo"
+
+msgid "Welcome back to"
+msgstr "Bem-vindo de volta a"
+
+msgid "You have been successfully logged out from the administration"
+msgstr "Terminou a sessão na gestão com sucesso"
+
+msgid "Toggle sidebar"
+msgstr "Mostrar ou esconder a barra lateral"
+
+msgid "Toggle dark/light mode"
+msgstr "Alternar modo claro/escuro"
+
+msgid "Dark"
+msgstr "Escuro"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Toggle password visibility"
+msgstr "Mostrar ou esconder a palavra-passe"
+
+msgid "Go back"
+msgstr "Voltar"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Default"
+msgstr "Predefinição"
+
+msgid "Reset to default"
+msgstr "Repor a predefinição"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "New"
+msgstr "Novo"
+
+msgid "Add new item"
+msgstr "Adicionar novo item"
+
+msgid "Add row"
+msgstr "Adicionar linha"
+
+msgid "Create new record"
+msgstr "Criar novo registo"
+
+msgid "Select record"
+msgstr "Seleccionar registo"
+
+msgid "Record picture"
+msgstr "Imagem do registo"
+
+msgid "Image preview"
+msgstr "Pré-visualização da imagem"
+
+msgid "This item will be deleted."
+msgstr "Este item será eliminado."
+
+msgid "You can not create nested object without parent"
+msgstr "Não é possível criar um objecto aninhado sem o objecto principal"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Submit"
+msgstr "Submeter"
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Collapse"
+msgstr "Recolher"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Seguinte"
+
+msgid "previous"
+msgstr "anterior"
+
+msgid "next"
+msgstr "seguinte"
+
+msgid "True"
+msgstr "Sim"
+
+msgid "False"
+msgstr "Não"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Group"
+msgstr "Grupo"
+
+msgid "Field"
+msgstr "Campo"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "Row"
+msgstr "Linha"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "From"
+msgstr "De"
+
+msgid "To"
+msgstr "Até"
+
+msgid "Date from"
+msgstr "Data de início"
+
+msgid "Date to"
+msgstr "Data de fim"
+
+msgid "Skipped"
+msgstr "Ignorado"
+
+msgid "No data"
+msgstr "Sem dados"
+
+msgid "Not enough data."
+msgstr "Dados insuficientes."
+
+msgid "View traceback"
+msgstr "Ver o registo do erro"
+
+msgid "hide warning"
+msgstr "esconder aviso"
+
+msgid "Choose file to upload"
+msgstr "Escolher ficheiro a carregar"
+
+msgid "Current file"
+msgstr "Ficheiro actual"
+
+msgid "Click to download"
+msgstr "Clique para descarregar"
+
+msgid "Click to cancel"
+msgstr "Clique para cancelar"
+
+msgid "Select currency"
+msgstr "Seleccionar moeda"
+
+msgid "Select value"
+msgstr "Seleccionar valor"
+
+msgid "Select"
+msgstr "Seleccionar"
+
+# --- Unfold: pesquisa, filtros e acções ----------------------------------------
+
+msgid "Search apps and models..."
+msgstr "Pesquisar aplicações e modelos…"
+
+msgid "Type to search"
+msgstr "Escreva para pesquisar"
+
+msgid "Recent searches"
+msgstr "Pesquisas recentes"
+
+msgid "No results found"
+msgstr "Sem resultados"
+
+msgid "Nothing matched your search"
+msgstr "Nada corresponde à sua pesquisa"
+
+msgid "This page yielded into no results."
+msgstr "Esta página não tem resultados."
+
+msgid "Apply Filters"
+msgstr "Aplicar filtros"
+
+msgid "Reset filters"
+msgstr "Limpar filtros"
+
+msgid "Toggle filter"
+msgstr "Mostrar ou esconder o filtro"
+
+msgid "Select action"
+msgstr "Seleccionar acção"
+
+msgid "Select action to run"
+msgstr "Seleccionar a acção a executar"
+
+msgid "Run the selected action"
+msgstr "Executar a acção seleccionada"
+
+msgid "Open selection"
+msgstr "Abrir a selecção"
+
+msgid "Open selection in new tab"
+msgstr "Abrir a selecção num novo separador"
+
+msgid "Navigate"
+msgstr "Navegar"
+
+# --- Unfold: atalhos de teclado e ferramenta de comandos -----------------------
+
+msgid "Available shortcuts"
+msgstr "Atalhos disponíveis"
+
+msgid "Global shortcuts"
+msgstr "Atalhos gerais"
+
+msgid "Changelist shortcuts"
+msgstr "Atalhos da lista"
+
+msgid "Command tool shortcuts"
+msgstr "Atalhos da ferramenta de comandos"
+
+msgid "Open command tool"
+msgstr "Abrir a ferramenta de comandos"
+
+msgid "Open shortcuts list"
+msgstr "Abrir a lista de atalhos"
+
+# --- Unfold: editor de texto ---------------------------------------------------
+
+msgid "Paragraph"
+msgstr "Parágrafo"
+
+msgid "Heading"
+msgstr "Título"
+
+msgid "Bold"
+msgstr "Negrito"
+
+msgid "Italic"
+msgstr "Itálico"
+
+msgid "Underlined"
+msgstr "Sublinhado"
+
+msgid "Strike"
+msgstr "Rasurado"
+
+msgid "Quote"
+msgstr "Citação"
+
+msgid "Code"
+msgstr "Código"
+
+msgid "Link"
+msgstr "Ligação"
+
+msgid "Unlink"
+msgstr "Remover ligação"
+
+msgid "Enter an URL"
+msgstr "Introduza um URL"
+
+msgid "Ordered list"
+msgstr "Lista numerada"
+
+msgid "Unordered list"
+msgstr "Lista com marcas"
+
+msgid "Indent increase"
+msgstr "Aumentar o avanço"
+
+msgid "Indent decrease"
+msgstr "Diminuir o avanço"
+
+msgid "Undo"
+msgstr "Anular"
+
+msgid "Redo"
+msgstr "Refazer"
+
+msgid "Line number"
+msgstr "Número da linha"
+
+# --- Unfold: utilizadores, grupos e permissões ---------------------------------
+
+msgid "After you've created a user, you’ll be able to edit more user options."
+msgstr "Depois de criar o utilizador, poderá editar mais opções."
+
+msgid "Manage user"
+msgstr "Gerir utilizador"
+
+msgid "Manage group"
+msgstr "Gerir grupo"
+
+msgid "User permissions"
+msgstr "Permissões do utilizador"
+
+msgid "Group permissions"
+msgstr "Permissões do grupo"
+
+msgid "Object permissions"
+msgstr "Permissões do objecto"
+
+msgid "impersonate"
+msgstr "entrar como este utilizador"
+
+msgid "stop impersonating"
+msgstr "voltar à sua conta"
+
+# --- Unfold: importação e exportação -------------------------------------------
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Export"
+msgstr "Exportar"
+
+msgid "Select format"
+msgstr "Seleccionar formato"
+
+msgid "Confirm import"
+msgstr "Confirmar importação"
+
+msgid "Below is a preview of data to be imported. If you are satisfied with the results, click 'Confirm import'"
+msgstr "Abaixo está uma pré-visualização dos dados a importar. Se estiver satisfeito com o resultado, clique em «Confirmar importação»"
+
+msgid "Please correct these errors in your data where possible, then reupload it using the form above."
+msgstr "Corrija estes erros nos seus dados e volte a carregá-los com o formulário acima."
+
+msgid "Some rows failed to validate"
+msgstr "Algumas linhas não passaram na validação"
+
+msgid "Non field specific"
+msgstr "Sem campo específico"
+
+msgid "This exporter will export the following fields"
+msgstr "Serão exportados os seguintes campos"
+
+msgid "This exporter will export the following fields:"
+msgstr "Serão exportados os seguintes campos:"
+
+msgid "This importer will import the following fields:"
+msgstr "Serão importados os seguintes campos:"
+
+msgid "Dataset not found. No action performed."
+msgstr "Conjunto de dados não encontrado. Nenhuma acção executada."
+
+# --- Histórico (Unfold + django-simple-history) --------------------------------
+
+msgid "Change History"
+msgstr "Histórico de alterações"
+
+msgid "Changes"
+msgstr "Alterações"
+
+msgid "Changed"
+msgstr "Alterado"
+
+msgid "Changed by"
+msgstr "Alterado por"
+
+msgid "Change reason"
+msgstr "Motivo da alteração"
+
+msgid "Deleted"
+msgstr "Eliminado"
+
+msgid "Object"
+msgstr "Objecto"
+
+msgid "Comment"
+msgstr "Comentário"
+
+msgid "Edit comment:"
+msgstr "Editar comentário:"
+
+msgid "(no comment exists)"
+msgstr "(sem comentário)"
+
+msgid "Old value"
+msgstr "Valor anterior"
+
+msgid "New value"
+msgstr "Valor novo"
+
+msgid "compare"
+msgstr "comparar"
+
+msgid "There are no differences."
+msgstr "Não há diferenças."
+
+msgid "Revert"
+msgstr "Reverter"
+
+msgid "Revert %s"
+msgstr "Reverter %s"
+
+msgid "Revert to this version"
+msgstr "Reverter para esta versão"
+
+msgid "View history: %s"
+msgstr "Ver histórico: %s"
+
+msgid "Go back to history list"
+msgstr "Voltar ao histórico"
+
+msgid "You may edit it again below"
+msgstr "Pode voltar a editá-lo abaixo"
+
+msgid "Choose a date from the list below to revert to a previous version of this object."
+msgstr "Escolha uma data na lista abaixo para reverter para uma versão anterior deste objecto."
+
+msgid "Choose a date from the list below to revert to a previous version of this object"
+msgstr "Escolha uma data na lista abaixo para reverter para uma versão anterior deste objecto"
+
+msgid "Choose a date from the list below to recover a deleted version of an object."
+msgstr "Escolha uma data na lista abaixo para recuperar uma versão eliminada de um objecto."
+
+msgid "There are no deleted objects to recover"
+msgstr "Não há objectos eliminados para recuperar"
+
+msgid "Press the 'Change History' button below to edit the history."
+msgstr "Carregue no botão «Histórico de alterações» abaixo para editar o histórico."
+
+msgid "Press the 'Revert' button below to revert to this version of the object."
+msgstr "Carregue no botão «Reverter» abaixo para reverter para esta versão do objecto."
+
+msgid "Press the save button below to revert to this version of the object."
+msgstr "Carregue no botão de gravar abaixo para reverter para esta versão do objecto."
+
+msgid "Press the save button below to recover this version of the object."
+msgstr "Carregue no botão de gravar abaixo para recuperar esta versão do objecto."
+
+msgid "This object doesn't have a change history."
+msgstr "Este objecto não tem histórico de alterações."
+
+msgid "This object doesn't have a change history. It probably wasn't added via this admin site."
+msgstr "Este objecto não tem histórico de alterações. Provavelmente não foi criado através desta gestão."
+
+# --- django-axes (bloqueio de tentativas de entrada) ---------------------------
+
+msgid "access attempt"
+msgstr "tentativa de acesso"
+
+msgid "access attempts"
+msgstr "tentativas de acesso"
+
+msgid "access failure"
+msgstr "falha de acesso"
+
+msgid "access failures"
+msgstr "falhas de acesso"
+
+msgid "access log"
+msgstr "registo de acesso"
+
+msgid "access logs"
+msgstr "registos de acesso"
+
+msgid "access attempt expiration"
+msgstr "expiração de tentativa de acesso"
+
+msgid "access attempt expirations"
+msgstr "expirações de tentativas de acesso"
+
+msgid "Access Attempt"
+msgstr "Tentativa de acesso"
+
+msgid "Access lock out"
+msgstr "Bloqueio de acesso"
+
+msgid "Account locked: too many login attempts. Contact an admin to unlock your account."
+msgstr "Conta bloqueada: demasiadas tentativas de entrada. Contacte um administrador para a desbloquear."
+
+msgid "Account locked: too many login attempts. Please try again later."
+msgstr "Conta bloqueada: demasiadas tentativas de entrada. Tente novamente mais tarde."
+
+msgid "Attempt Remaining"
+msgstr "Tentativas restantes"
+
+msgid "Attempt Time"
+msgstr "Hora da tentativa"
+
+msgid "Clean up expired attempts"
+msgstr "Limpar tentativas expiradas"
+
+msgid "Expires At"
+msgstr "Expira em"
+
+msgid "The time when access attempt expires and is no longer valid."
+msgstr "Momento em que a tentativa de acesso expira e deixa de contar."
+
+msgid "Failed Logins"
+msgstr "Entradas falhadas"
+
+msgid "Form Data"
+msgstr "Dados do formulário"
+
+msgid "GET Data"
+msgstr "Dados GET"
+
+msgid "POST Data"
+msgstr "Dados POST"
+
+msgid "Meta Data"
+msgstr "Metadados"
+
+msgid "HTTP Accept"
+msgstr "Cabeçalho HTTP Accept"
+
+msgid "IP Address"
+msgstr "Endereço IP"
+
+msgid "User Agent"
+msgstr "Navegador (user agent)"
+
+msgid "Path"
+msgstr "Caminho"
+
+msgid "Locked Out"
+msgstr "Bloqueado"
+
+msgid "Logout Time"
+msgstr "Hora de saída"
+
+msgid "Not set"
+msgstr "Não definido"
+
+msgid "Session key hash (sha256)"
+msgstr "Hash da chave de sessão (sha256)"

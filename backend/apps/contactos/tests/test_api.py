@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from unittest import mock
 
 import pytest
@@ -118,3 +119,29 @@ def test_verificar_turnstile(settings):
         assert verificar_turnstile("token", "1.2.3.4") is False
     settings.TURNSTILE_SECRET_KEY = ""
     assert verificar_turnstile("", "1.2.3.4") is True
+
+
+def test_turnstile_rejeitado_regista_error_codes_sem_token_nem_segredo(settings, caplog):
+    """Fase 9, ponto 9b: o WARNING diz porquê, sem expor o token nem o segredo."""
+    settings.TURNSTILE_SECRET_KEY = "segredo-de-teste"
+    resposta = mock.Mock()
+    resposta.json.return_value = {"success": False, "error-codes": ["timeout-or-duplicate"]}
+    with (
+        caplog.at_level(logging.WARNING, logger="apps.contactos"),
+        mock.patch("apps.contactos.services.requests.post", return_value=resposta),
+    ):
+        assert verificar_turnstile("token-do-visitante", "1.2.3.4") is False
+    avisos = [r for r in caplog.records if r.levelno == logging.WARNING]
+    assert len(avisos) == 1
+    assert "timeout-or-duplicate" in avisos[0].getMessage()
+    assert avisos[0].turnstile_error_codes == ["timeout-or-duplicate"]
+    assert "token-do-visitante" not in caplog.text
+    assert "segredo-de-teste" not in caplog.text
+
+
+def test_turnstile_rejeitado_mensagem_ao_visitante(api):
+    with mock.patch("apps.contactos.api.verificar_turnstile", return_value=False):
+        resposta = api.post(URL, corpo(), format="json", **CHAVE)
+    assert resposta.json()["erros"]["turnstile_token"] == [
+        "A verificação anti-spam expirou ou falhou. Aguarde o novo visto e envie outra vez."
+    ]

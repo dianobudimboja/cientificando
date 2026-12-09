@@ -11,6 +11,7 @@ import type { EstadoContacto } from "@/lib/contacto";
 import { ESTADO_INICIAL, MENSAGEM_MAX, MENSAGEM_MIN } from "@/lib/contacto-limites";
 
 import styles from "./ContactForm.module.css";
+import { useTurnstile } from "./useTurnstile";
 
 const ROTULOS: Record<string, string> = {
   nome: "Nome",
@@ -71,32 +72,13 @@ export function ContactForm({
     if (comErros) resumo.current?.focus();
   }, [estado, comErros]);
 
-  // O script do Turnstile só é pedido quando o formulário se aproxima do ecrã (desempenho).
-  const turnstile = useRef<HTMLDivElement>(null);
+  // Turnstile explícito: o token é de uso único, por isso renova-se depois de qualquer resposta
+  // do servidor (erro de validação, 429, recusa do Turnstile…). Sem visto, o envio espera.
+  const { alvo: turnstile, token, renovar } = useTurnstile(chaveTurnstile);
   useEffect(() => {
-    const alvo = turnstile.current;
-    if (!alvo) return;
-    const carregar = () => {
-      if (document.querySelector("script[data-turnstile]")) return;
-      const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-      script.async = true;
-      script.defer = true;
-      script.dataset.turnstile = "";
-      document.head.appendChild(script);
-    };
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        if (entradas.some((e) => e.isIntersecting)) {
-          carregar();
-          observador.disconnect();
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    observador.observe(alvo);
-    return () => observador.disconnect();
-  }, []);
+    if (estado !== ESTADO_INICIAL) renovar();
+  }, [estado, renovar]);
+  const aVerificar = Boolean(chaveTurnstile) && !token;
 
   const campo = (nome: string) => ({
     id: `${id}-${nome}`,
@@ -243,15 +225,7 @@ export function ContactForm({
         <Erro id={`${id}-consentimento-erro`} texto={erros.consentimento} />
       </div>
 
-      {chaveTurnstile ? (
-        <div
-          ref={turnstile}
-          className={`cf-turnstile ${styles.turnstile}`}
-          data-sitekey={chaveTurnstile}
-          data-language="pt"
-          data-theme="light"
-        />
-      ) : null}
+      {chaveTurnstile ? <div ref={turnstile} className={styles.turnstile} /> : null}
 
       <div className={styles.rodape}>
         <small>
@@ -262,10 +236,10 @@ export function ContactForm({
           type="submit"
           variant="primary"
           icon={Send}
-          disabled={pendente}
-          aria-disabled={pendente}
+          disabled={pendente || aVerificar}
+          aria-disabled={pendente || aVerificar}
         >
-          {pendente ? "A enviar…" : "Enviar pedido"}
+          {pendente ? "A enviar…" : aVerificar ? "A verificar…" : "Enviar pedido"}
         </Button>
       </div>
     </form>

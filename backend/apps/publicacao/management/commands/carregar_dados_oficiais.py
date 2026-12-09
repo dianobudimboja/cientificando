@@ -6,6 +6,8 @@
 - `fase_confirmada`, `papel_confirmado` e `nota` (lista interna) vão para `notas_internas`.
 - Fotos e logótipos só são carregados se autorizados e ainda não existirem.
 - As páginas legais são criadas uma única vez, em revisão (nunca publicadas sem jurista).
+- Protecção: se a BD já tiver projectos, recusa correr sem `--forcar`. Voltar a carregar repõe
+  os textos e estados do JSON por cima do que a Direcção editou no admin.
 """
 
 from __future__ import annotations
@@ -47,6 +49,11 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser: CommandParser) -> None:
         parser.add_argument("--ficheiro", type=Path, default=settings.DADOS_OFICIAIS)
+        parser.add_argument(
+            "--forcar",
+            action="store_true",
+            help="Carregar mesmo que a BD já tenha projectos (repõe o JSON por cima do admin).",
+        )
 
     # ------------------------------------------------------------------ util
     def _aviso(self, texto: str) -> None:
@@ -92,6 +99,12 @@ class Command(BaseCommand):
     # ---------------------------------------------------------------- handle
     def handle(self, *args: Any, **opcoes: Any) -> None:
         caminho: Path = opcoes["ficheiro"]
+        if Projecto.objects.exists() and not opcoes.get("forcar"):
+            raise CommandError(
+                "A base de dados já tem projectos: a carga inicial já foi feita. Voltar a "
+                "carregar repõe os textos, fases e estados do JSON por cima do que foi editado "
+                "no admin (/gestao/). Se é mesmo isso que pretende, repita com --forcar."
+            )
         if not caminho.is_file():
             raise CommandError(f"Ficheiro não encontrado: {caminho}")
         dados = json.loads(caminho.read_text(encoding="utf-8"))

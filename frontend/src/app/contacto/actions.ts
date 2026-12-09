@@ -3,8 +3,9 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { api, fetchComCorpo } from "@/lib/api/client";
+import { TEMPO_LIMITE_CONTACTO_MS, api, fetchComCorpo } from "@/lib/api/client";
 import { type EstadoContacto, errosPorCampo, esquemaContacto, lerFormulario } from "@/lib/contacto";
+import { ERRO_SEM_RESPOSTA, ERRO_TURNSTILE } from "@/lib/contacto-mensagens";
 
 const ERRO_GERAL = "Não foi possível enviar o pedido. Tente novamente ou escreva-nos por e-mail.";
 const ERRO_LIMITE = "Demasiados pedidos. Tente novamente mais tarde.";
@@ -49,16 +50,20 @@ export async function enviarContacto(
         },
       },
       headers: { "X-Visitor-UA": (cabecalhos.get("user-agent") ?? "").slice(0, 255) },
-      fetch: fetchComCorpo,
+      fetch: (pedido) => fetchComCorpo(pedido, TEMPO_LIMITE_CONTACTO_MS),
     });
     estado = response.status;
     corpo = error;
   } catch {
-    return { erros: { geral: ERRO_GERAL }, valores };
+    // Tempo esgotado (AbortSignal.timeout) ou ligação recusada: o backend não respondeu.
+    return { erros: { geral: ERRO_SEM_RESPOSTA }, valores };
   }
 
   if (estado === 201) redirect("/contacto/enviado/");
   if (estado === 429) return { erros: { geral: ERRO_LIMITE }, valores };
+  if (estado === 502 || estado === 503 || estado === 504) {
+    return { erros: { geral: ERRO_SEM_RESPOSTA }, valores };
+  }
   if (estado === 400 && corpo && typeof corpo === "object" && "erros" in corpo) {
     const erros: EstadoContacto["erros"] = {};
     for (const [campo, mensagens] of Object.entries(
@@ -67,7 +72,7 @@ export async function enviarContacto(
       const primeira = Array.isArray(mensagens) ? mensagens[0] : mensagens;
       if (typeof primeira === "string") erros[campo as keyof EstadoContacto["erros"]] = primeira;
     }
-    if (erros.turnstile_token) erros.geral = erros.turnstile_token;
+    if (erros.turnstile_token) erros.geral = ERRO_TURNSTILE;
     return { erros: Object.keys(erros).length ? erros : { geral: ERRO_GERAL }, valores };
   }
   return { erros: { geral: ERRO_GERAL }, valores };
