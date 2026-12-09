@@ -1,0 +1,68 @@
+.contact {
+  display: grid;
+  gap: 48px;
+}
+@media (min-width: 1000px) {
+  .contact {
+    grid-template-columns: 5fr 7fr;
+    gap: 80px;
+  }
+}
+.esq h2 {
+  margin-top: 22px;
+  max-width: 16ch;
+}
+.esq :global(.lead) {
+  margin-top: 22px;
+}
+.canais {
+  margin-top: 32px;
+  border-top: 1px solid var(--line-dark);
+}
+.canais li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+.canais li > svg {
+  color: var(--blue-300);
+  margin-top: 3px;
+}
+.canais b {
+  display: block;
+  font: 600 12px var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate-300);
+}
+.canais span,
+.canais a {
+  color: #fff;
+  font-size: 15.5px;
+}
+.canais a {
+  text-underline-offset: 3px;
+}
+/* Variante clara (página de contacto, sobre mist). */
+.claro {
+  margin-top: 0;
+  border-top-color: var(--line);
+}
+.claro li {
+  border-bottom-color: var(--line);
+}
+.claro li > svg {
+  color: var(--blue-600);
+}
+.claro b {
+  color: var(--slate);
+}
+.claro span,
+.claro a {
+  color: var(--navy-900);
+}
+.claro a {
+  color: var(--blue-700);
+}

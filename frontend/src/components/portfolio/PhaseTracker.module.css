@@ -1,0 +1,102 @@
+.track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 16px;
+}
+.track::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 2px;
+  background: var(--line-2);
+  transform: translateY(-50%);
+}
+.fill {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  height: 2px;
+  background: var(--blue-600);
+  transform: translateY(-50%);
+}
+.ponto {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--line);
+  flex: none;
+}
+.feito {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+}
+/* Fase actual: anel azul de 16 px com halo blue-50 (sem depender só da cor: o nome aparece ao lado). */
+.actual {
+  border-color: var(--blue-600);
+  box-shadow:
+    0 0 0 2px var(--blue-600),
+    0 0 0 6px var(--blue-50);
+}
+.grande {
+  height: 20px;
+}
+.grande .ponto {
+  width: 14px;
+  height: 14px;
+}
+.lbl {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--slate);
+}
+.lbl b {
+  font: 600 13px var(--display);
+  color: var(--navy-900);
+}
+/* Rótulos da escala: cada um centrado no seu ponto; o primeiro e o último encostados às pontas. */
+.g7 {
+  --meio: 6px;
+  position: relative;
+  height: 1.5em;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+.g7.grande {
+  --meio: 7px;
+}
+.g7 span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.g7 .inicio {
+  left: 0;
+  transform: none;
+}
+.g7 .fim {
+  right: 0;
+  transform: none;
+}
+.g7 .agora {
+  color: var(--blue-700);
+  font-weight: 600;
+}
+.parado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px var(--display);
+  color: var(--ink-2);
+}

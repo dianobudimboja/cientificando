@@ -1,0 +1,54 @@
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px;
+  margin: -4px;
+  scrollbar-width: none;
+}
+@media (min-width: 760px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+.chips button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font: 600 14px var(--display);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.16s var(--ease),
+    background-color 0.16s var(--ease),
+    color 0.16s var(--ease);
+}
+.chips button:hover {
+  border-color: var(--navy-900);
+  color: var(--navy-900);
+}
+.chips button:active {
+  background: var(--mist);
+}
+.chips button[aria-pressed="true"] {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}
+.contagem {
+  font-size: 14px;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}

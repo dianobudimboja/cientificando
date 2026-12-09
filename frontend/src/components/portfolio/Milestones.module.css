@@ -1,0 +1,43 @@
+.mls {
+  display: grid;
+  border-left: 2px solid var(--line-2);
+  margin-left: 9px;
+}
+.mls li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 0 0 26px 28px;
+}
+.mls li:last-child {
+  padding-bottom: 0;
+}
+.marca {
+  position: absolute;
+  left: -11px;
+  top: 3px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--blue-600);
+}
+.done .marca {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.mls b {
+  font: 600 16px var(--display);
+  color: var(--navy-900);
+}
+.meta {
+  font-size: 14.5px;
+  color: var(--slate);
+}
+.done .meta {
+  color: var(--ok);
+}

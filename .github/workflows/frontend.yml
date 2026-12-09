@@ -1,0 +1,110 @@
+name: frontend
+
+on:
+  push:
+    branches: [main, plataforma-v3]
+    paths: ["frontend/**", "backend/**", "docs/site/dados-iniciais/**", ".github/workflows/frontend.yml"]
+  pull_request:
+    paths: ["frontend/**", "backend/**", "docs/site/dados-iniciais/**", ".github/workflows/frontend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22  # igual a engines.node (package.json) e à Vercel
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Tipos da API sincronizados com o schema
+        run: |
+          npm run api:types
+          git diff --exit-code -- src/lib/api/schema.d.ts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm run test
+
+  build-e2e:
+    needs: qualidade
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: cientificando
+          POSTGRES_USER: cientificando
+          POSTGRES_PASSWORD: cientificando
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cientificando"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgres://cientificando:cientificando@localhost:5432/cientificando
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      REVALIDACAO_ACTIVA: "false"
+      API_URL: http://127.0.0.1:8000
+      SITE_URL: http://localhost:3000
+      FRONTEND_API_KEY: dev-frontend-key
+      REVALIDATE_SECRET: dev-revalidate-secret
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Envio real do contacto ponta-a-ponta (o backend de dev ignora o Turnstile sem segredo).
+      E2E_CONTACTO: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22  # igual a engines.node (package.json) e à Vercel
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Backend com os dados oficiais
+        working-directory: backend
+        run: |
+          uv sync --frozen
+          uv run python manage.py migrate --noinput
+          uv run python manage.py carregar_dados_oficiais
+          uv run python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/api.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/saude/ && break; sleep 1; done
+      - name: Build (falha se a API falhar)
+        working-directory: frontend
+        run: npm ci && npm run build
+      - name: Orçamento de JS da home (total ≤ 160 KB e próprio ≤ 30 KB, gzip)
+        working-directory: frontend
+        run: npm run orcamento:js
+      - name: E2E e acessibilidade (Playwright + axe)
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: Lighthouse CI
+        working-directory: frontend
+        run: npx lhci autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorios-frontend
+          # .lighthouseci é uma pasta escondida: o upload-artifact@v4 exclui-as por omissão.
+          include-hidden-files: true
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+            frontend/tests/e2e/**/*-snapshots
+            frontend/.lighthouseci
+          retention-days: 14

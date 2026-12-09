@@ -1,0 +1,19 @@
+.lnk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px var(--display);
+  color: var(--blue-700);
+  text-decoration: none;
+  min-height: 24px;
+}
+.lnk:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:global(.dark) .lnk {
+  color: #fff;
+}
+.pequeno {
+  font-size: 14px;
+}

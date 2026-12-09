@@ -1,0 +1,45 @@
+.rail {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 900px) {
+  .rail {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 18px;
+  min-height: 44px;
+  text-decoration: none;
+  font: 600 14.5px/1.3 var(--display);
+  color: var(--navy-900);
+  border-right: 1px solid var(--line-2);
+  border-top: 1px solid var(--line-2);
+  transition: color 0.16s var(--ease);
+}
+.rail a:nth-child(2n) {
+  border-right: 0;
+}
+@media (min-width: 900px) {
+  .rail a {
+    border-top: 0;
+  }
+  .rail a:nth-child(2n) {
+    border-right: 1px solid var(--line-2);
+  }
+  .rail a:first-child {
+    padding-left: 0;
+  }
+  .rail a:last-child {
+    border-right: 0;
+  }
+}
+.rail a:hover {
+  color: var(--blue-700);
+}
+.rail svg {
+  color: var(--blue-600);
+}

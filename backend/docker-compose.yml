@@ -1,0 +1,40 @@
+# Desenvolvimento local: Postgres + API (DJANGO_SETTINGS_MODULE=config.settings.dev).
+# Uso: docker compose up -d db   (só a BD)   ·   docker compose up   (BD + API em :8000)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cientificando
+      POSTGRES_USER: cientificando
+      POSTGRES_PASSWORD: cientificando
+    ports:
+      - "5433:5432"
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cientificando -d cientificando"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DATABASE_URL: postgres://cientificando:cientificando@db:5432/cientificando
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,api
+      FRONTEND_URL: http://localhost:3000
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py carregar_dados_oficiais &&
+             python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dados_postgres:

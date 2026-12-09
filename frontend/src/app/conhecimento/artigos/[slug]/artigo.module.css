@@ -1,0 +1,73 @@
+.cabecalho {
+  border-bottom: 1px solid var(--line);
+}
+.cabecalhoIn {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  padding-block: clamp(40px, 5vw, 72px) clamp(36px, 4vw, 56px);
+}
+.cabecalhoIn h1 {
+  max-width: 24ch;
+}
+.cabecalhoIn :global(.lead) {
+  max-width: 60ch;
+}
+.meta {
+  font-size: 14.5px;
+  color: var(--slate);
+}
+.meta a {
+  color: var(--blue-700);
+}
+.corpo {
+  display: grid;
+  gap: 32px;
+  justify-items: center;
+  padding-block: 56px var(--section);
+}
+.corpo > * {
+  width: 100%;
+  max-width: 68ch;
+}
+.capa {
+  max-width: 760px;
+}
+.capa img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-lg);
+}
+.rodape {
+  display: grid;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.rodape a {
+  color: var(--blue-700);
+}
+.partilha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  font: 600 14px var(--display);
+}
+.partilha span:first-child {
+  color: var(--slate);
+}
+.relTitulo {
+  margin-bottom: 28px;
+}
+.relacionados {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 760px) {
+  .relacionados {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

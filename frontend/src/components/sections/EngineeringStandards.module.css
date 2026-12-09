@@ -1,0 +1,64 @@
+.top {
+  display: grid;
+  gap: 28px;
+  margin-bottom: 56px;
+}
+@media (min-width: 1000px) {
+  .top {
+    grid-template-columns: 7fr 5fr;
+    gap: 80px;
+    align-items: end;
+  }
+}
+.titulo {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.quote {
+  font: 600 clamp(1.7rem, 1.2rem + 2vw, 2.9rem) / 1.12 var(--display);
+  letter-spacing: -0.022em;
+  color: #fff;
+  text-wrap: balance;
+}
+.quote em {
+  font-style: normal;
+  color: var(--blue-300);
+}
+.stds {
+  display: grid;
+  gap: 1px;
+  background: var(--line-dark);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+@media (min-width: 700px) {
+  .stds {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1100px) {
+  .stds {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+.stds li {
+  background: var(--navy-900);
+  padding: 26px 22px 28px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.stds li > svg {
+  color: var(--blue-500);
+}
+.stds h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.stds p {
+  font-size: 14.5px;
+  color: var(--on-dark);
+  line-height: 1.55;
+}

@@ -1,0 +1,39 @@
+.utility {
+  background: var(--navy-950);
+  color: var(--on-dark);
+  font-size: 13px;
+}
+.in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 38px;
+  gap: 24px;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.item svg {
+  color: var(--blue-300);
+  width: 14px;
+  height: 14px;
+}
+.r {
+  display: none;
+  gap: 24px;
+}
+@media (min-width: 760px) {
+  .r {
+    display: flex;
+  }
+}
+.utility a {
+  text-decoration: none;
+}
+.utility a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

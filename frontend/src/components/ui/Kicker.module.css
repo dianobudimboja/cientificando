@@ -1,0 +1,43 @@
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px/1 var(--display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+}
+.kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-600);
+}
+:global(.dark) .kicker {
+  color: var(--blue-300);
+}
+:global(.dark) .kicker::before {
+  background: var(--blue-500);
+}
+.idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 12px var(--display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.idx::after {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--line);
+}
+:global(.dark) .idx {
+  color: var(--blue-300);
+}
+:global(.dark) .idx::after {
+  background: var(--line-dark);
+}

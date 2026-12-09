@@ -1,0 +1,80 @@
+.know {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .know {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.kcard {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  transition: border-color 0.16s var(--ease);
+}
+.kcard:hover {
+  border-color: var(--navy-900);
+}
+.kcard:has(a:focus-visible) {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 3px;
+}
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--navy-900);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 12px var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.kcard h3 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+}
+.kcard h3 a {
+  text-decoration: none;
+}
+.kcard h3 a:focus-visible {
+  outline: none;
+}
+.kcard h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.kcard p {
+  color: var(--ink-2);
+  font-size: 15.5px;
+}
+.falso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px var(--display);
+  color: var(--blue-700);
+}
+.artigos {
+  margin-top: 40px;
+  display: grid;
+  gap: 16px;
+}
+.artigos h3 {
+  font: 600 12px var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}

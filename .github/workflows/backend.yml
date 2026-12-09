@@ -1,0 +1,155 @@
+name: backend
+
+on:
+  push:
+    branches: [main, plataforma-v3]
+    paths:
+      - "backend/**"
+      - "docs/site/dados-iniciais/**"
+      - "docs/site/brand-assets/images/**"
+      - "frontend/src/lib/api/schema.yaml"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "docs/site/dados-iniciais/**"
+      - "docs/site/brand-assets/images/**"
+      - "frontend/src/lib/api/schema.yaml"
+      - ".github/workflows/backend.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: cientificando
+          POSTGRES_USER: cientificando
+          POSTGRES_PASSWORD: cientificando
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cientificando"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgres://cientificando:cientificando@localhost:5432/cientificando
+      DJANGO_SETTINGS_MODULE: config.settings.test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Ruff
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: mypy
+        run: uv run mypy .
+      - name: Migrações em falta
+        run: uv run python manage.py makemigrations --check --dry-run
+      - name: Testes (cobertura ≥ 85%)
+        run: uv run pytest --create-db --cov --cov-report=term-missing
+      - name: Schema OpenAPI válido e sincronizado com o frontend
+        run: |
+          uv run python manage.py spectacular --validate --fail-on-warn --file /tmp/schema.yaml
+          diff -u ../frontend/src/lib/api/schema.yaml /tmp/schema.yaml
+      - name: Conteúdo publicado cumpre as regras (verificar_conteudo)
+        run: |
+          uv run python manage.py migrate --noinput
+          uv run python manage.py carregar_dados_oficiais
+          uv run python manage.py verificar_conteudo
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.dev
+          REVALIDACAO_ACTIVA: "false"
+      - name: check --deploy (settings de produção)
+        run: uv run python manage.py check --deploy --fail-level WARNING
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          DJANGO_SECRET_KEY: ci-${{ github.run_id }}-chave-longa-apenas-para-verificacao-do-check-deploy-0123456789
+          DJANGO_ALLOWED_HOSTS: api.exemplo.ao
+          DJANGO_CSRF_TRUSTED_ORIGINS: https://api.exemplo.ao
+          FRONTEND_URL: https://cientificando.vercel.app
+          FRONTEND_API_KEY: ci
+          REVALIDATE_SECRET: ci
+          CONTACTO_IP_SAL: ci
+          TURNSTILE_SECRET_KEY: ci
+          CLOUDINARY_URL: cloudinary://chave:segredo@nuvem
+          EMAIL_URL: consolemail://
+
+  imagem:
+    # Verifica que a imagem de produção constrói e arranca como no Render (sem publicar).
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: cientificando
+          POSTGRES_USER: cientificando
+          POSTGRES_PASSWORD: cientificando
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cientificando"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DJANGO_SECRET_KEY: ci-${{ github.run_id }}-chave-longa-apenas-para-verificacao-0123456789
+      DJANGO_ALLOWED_HOSTS: api.exemplo.ao
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://api.exemplo.ao
+      DATABASE_URL: postgres://cientificando:cientificando@localhost:5432/cientificando
+      DATABASE_CONN_MAX_AGE: "0"
+      FRONTEND_URL: https://cientificando.vercel.app
+      FRONTEND_API_KEY: ci
+      REVALIDATE_SECRET: ci
+      CONTACTO_IP_SAL: ci
+      TURNSTILE_SECRET_KEY: ci
+      CLOUDINARY_URL: cloudinary://chave:segredo@nuvem
+      EMAIL_URL: consolemail://
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker build (contexto = raiz do repositório)
+        run: docker build -f backend/Dockerfile -t cientificando-api:ci .
+      - name: Imagem sem ficheiros .env
+        run: |
+          if docker run --rm --entrypoint sh cientificando-api:ci -c 'find / -xdev -name ".env" 2>/dev/null | grep -q .'; then
+            echo "A imagem contém ficheiros .env" && exit 1
+          fi
+      - name: Manifesto de estáticos gerado no build (WhiteNoise)
+        run: docker run --rm --entrypoint sh cientificando-api:ci -c 'test -s /app/backend/static_collected/staticfiles.json'
+      - name: Django arranca na imagem (check de sistema)
+        run: >-
+          docker run --rm --network host
+          -e DJANGO_SETTINGS_MODULE -e DJANGO_SECRET_KEY -e DJANGO_ALLOWED_HOSTS
+          -e DJANGO_CSRF_TRUSTED_ORIGINS -e DATABASE_URL -e DATABASE_CONN_MAX_AGE -e FRONTEND_URL
+          -e FRONTEND_API_KEY -e REVALIDATE_SECRET -e CONTACTO_IP_SAL
+          -e TURNSTILE_SECRET_KEY -e CLOUDINARY_URL -e EMAIL_URL
+          cientificando-api:ci python manage.py check --deploy --fail-level ERROR
+      - name: Arranque como no Render e GET /gestao/login/ = 200 (sem collectstatic no arranque)
+        run: |
+          variaveis=""
+          for v in DJANGO_SETTINGS_MODULE DJANGO_SECRET_KEY DJANGO_ALLOWED_HOSTS DJANGO_CSRF_TRUSTED_ORIGINS \
+            DATABASE_URL DATABASE_CONN_MAX_AGE FRONTEND_URL FRONTEND_API_KEY REVALIDATE_SECRET \
+            CONTACTO_IP_SAL TURNSTILE_SECRET_KEY CLOUDINARY_URL EMAIL_URL; do
+            variaveis="$variaveis -e $v"
+          done
+          # Mesmo comando que o Docker Command do Render, sem collectstatic (já feito no build).
+          docker run -d --name api --network host $variaveis cientificando-api:ci \
+            /bin/sh -c "python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 60 --access-logfile -"
+          pedir() { curl -s -o "$2" -w "%{http_code}" -H "Host: api.exemplo.ao" -H "X-Forwarded-Proto: https" "http://127.0.0.1:8000$1"; }
+          for i in $(seq 1 45); do [ "$(pedir /static/admin/css/base.css /dev/null)" = "200" ] && break; sleep 2; done
+          estaticos=$(pedir /static/admin/css/base.css /dev/null)
+          login=$(pedir /gestao/login/ /tmp/login.html)
+          echo "health check (estáticos, sem BD): $estaticos · /gestao/login/: $login"
+          docker logs api 2>&1 | tail -25
+          test "$estaticos" = "200"
+          test "$login" = "200"
+          grep -q "Voltar ao site" /tmp/login.html

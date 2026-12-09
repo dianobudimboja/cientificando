@@ -1,0 +1,45 @@
+.lista {
+  display: grid;
+  gap: 12px;
+}
+.item {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.data {
+  font-size: 13px;
+  color: var(--slate);
+}
+.programa {
+  font: 600 1.125rem/1.3 var(--display);
+  letter-spacing: -0.01em;
+}
+.programa a {
+  text-decoration: none;
+}
+.programa a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detalhes {
+  font-size: 14.5px;
+  color: var(--slate);
+}
+.detalhes a {
+  color: var(--blue-700);
+}
+.nota {
+  font-size: 15px;
+  color: var(--ink-2);
+}

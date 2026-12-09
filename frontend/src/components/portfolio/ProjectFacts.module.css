@@ -1,0 +1,64 @@
+.fact {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  align-self: start;
+  background: #fff;
+}
+@media (min-width: 1040px) {
+  .fact {
+    position: sticky;
+    top: calc(var(--hdr) + 72px);
+  }
+}
+.fact h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 22px;
+  background: var(--mist);
+  border-bottom: 1px solid var(--line);
+  font: 600 12px var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.fact dl div {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 12px;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 14.5px;
+}
+.fact dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--slate);
+}
+.fact dt svg {
+  flex: none;
+  margin-top: 3px;
+}
+.fact dd {
+  color: var(--navy-900);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.fact dd a {
+  color: var(--blue-700);
+  text-underline-offset: 3px;
+}
+.lista {
+  display: grid;
+  gap: 4px;
+}
+.act {
+  padding: 18px 22px;
+  display: grid;
+}
+.act a {
+  width: 100%;
+}

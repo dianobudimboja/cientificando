@@ -1,0 +1,79 @@
+.grelha {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 1024px) {
+  .grelha {
+    grid-template-columns: 5fr 7fr;
+    gap: 88px;
+    align-items: start;
+  }
+}
+.topo {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  margin-bottom: 28px;
+}
+.email {
+  font-size: 14px;
+  color: var(--slate);
+}
+.passos {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.passos li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 6px 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.passos span {
+  grid-row: span 2;
+  font: 600 13px var(--display);
+  letter-spacing: 0.08em;
+  color: var(--blue-700);
+  padding-top: 4px;
+}
+.passos h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.passos p {
+  color: var(--ink-2);
+}
+.areas {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 760px) {
+  .areas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.areas li {
+  display: grid;
+  gap: 6px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.areas h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.areas p {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.vazio {
+  max-width: 60ch;
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  color: var(--ink-2);
+}

@@ -1,13 +1,47 @@
-__pycache__/
-*.pyc
-db.sqlite3
+# Segredos (nunca versionar)
 .env
-venv/
-.vercel
+.env.*
+!.env.example
+*.pem
 
-.vercel
-venv/
+# Python
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.sqlite3
+
+# Django
+staticfiles/
 media/
+backend/static_collected/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+
+# Ferramentas e SO
+.vercel
+.DS_Store
+Thumbs.db
+.idea/
+*.log
+
+# Site antigo: só os ficheiros já versionados (consulta até à Fase 9)
+legacy/db.sqlite3
+legacy/node_modules/
+legacy/staticfiles/
+legacy/media/

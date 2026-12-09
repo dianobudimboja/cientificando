@@ -1,0 +1,76 @@
+.grupos {
+  display: grid;
+  gap: 32px;
+}
+@media (min-width: 1024px) {
+  .grupos {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .grupo {
+    flex-basis: 0;
+    min-width: 0;
+  }
+}
+.cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 2px solid var(--blue-600);
+  font: 600 12px var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cab b {
+  color: var(--navy-900);
+}
+.cab span {
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+.passos {
+  display: grid;
+  gap: 0;
+}
+@media (min-width: 560px) {
+  .passos {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0 20px;
+  }
+}
+.passos li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+@media (min-width: 1024px) {
+  .passos {
+    grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  }
+}
+@media (min-width: 560px) {
+  .passos li {
+    border-bottom: 0;
+  }
+}
+.num {
+  font: 600 13px var(--display);
+  letter-spacing: 0.08em;
+  color: var(--blue-700);
+}
+.passos h3,
+.passos h4 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.passos p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
