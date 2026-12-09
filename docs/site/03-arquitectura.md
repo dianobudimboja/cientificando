@@ -105,7 +105,7 @@ Vantagens: os pedidos ficam **guardados na BD** (mini-CRM no admin, com estados:
   - Postgres com utilizador de privilégios mínimos;
   - backups diários do fornecedor, com teste de restauro trimestral (§10 da Documentação Oficial).
 - **Frontend:** CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` e `frame-ancestors 'none'`.
-- **Segredos:** variáveis de ambiente dos fornecedores. `.env.example` sem valores. Dependabot semanal nos dois projectos. Acompanhar as security releases do Next.js (mensais em 2026).
+- **Segredos:** variáveis de ambiente dos fornecedores. `.env.example` sem valores. Dependabot mensal e agrupado nos dois projectos, com PRs de segurança imediatos e separados (`10` §8). Acompanhar as security releases do Next.js (mensais em 2026).
 
 ## 8. Desempenho
 
