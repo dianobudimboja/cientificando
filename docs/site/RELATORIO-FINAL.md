@@ -40,7 +40,7 @@
 | CI do PR | `5ac4e56` | Rótulos da escala de fases alinhados com os pontos (§4.2). Referências visuais em Linux. Relatórios do Lighthouse incluídos no artefacto do CI. Total de JS do Lighthouse passa a aviso (§3.4). | 24 testes unitários; e2e do portfólio, da acessibilidade e visual verdes. |
 | Referências Linux | `02a3c4c` | Referências visuais em Linux do projecto (geradas pelo CI depois da correcção da escala). Resultados finais do CI e do Lighthouse no relatório. | GitHub Actions verde; Lighthouse 100 nas três páginas. |
 | Cabeçalhos | `3cdd95f` | CSP e Permissions-Policy só nos documentos HTML; `nosniff` e Referrer-Policy em todas as respostas. Asserção do total de JS do Lighthouse de volta a `error`. | CI verde: JS total da home no Lighthouse com 160 385 bytes, abaixo de 163 840; 74 e2e a passar. |
-| Fase 9 | ver §8 | Produção no plano gratuito: estáticos de produção no build Docker, `/_estilo` só em desenvolvimento, Node 22, despertador do Render, tempo limite do contacto, protecção do `carregar_dados_oficiais`, páginas legais provisórias, admin em PT-PT, Turnstile renovável e validação da configuração. | 191 testes no backend, 44 unitários, 75 e2e; orçamento de JS cumprido (§8.3). |
+| Fase 9 | `f12ae26` | Produção no plano gratuito: estáticos de produção no build Docker, `/_estilo` só em desenvolvimento, Node 22, despertador do Render, tempo limite do contacto, protecção do `carregar_dados_oficiais`, páginas legais provisórias, admin em PT-PT, Turnstile renovável e validação da configuração. | 191 testes no backend, 44 unitários, 75 e2e; orçamento de JS cumprido (§8.3). |
 
 ## 3. Resultados dos testes e da qualidade
 
@@ -282,7 +282,11 @@ Contexto do build Docker: a raiz do repositório (`docker build -f backend/Docke
   - `build`: verde, e `/_estilo` não aparece na lista de rotas.
 - **Orçamento de JS:** total de 149,2 KB, dos quais 18,6 KB próprios.
 - **E2E:** 75 passam e 39 saltam por desenho, entre eles os que só correm em desktop ou só em móvel. Inclui o envio real do contacto com a chave de teste do Turnstile.
-- **Lighthouse e imagem Docker:** correm no CI do PR #2, depois do push.
+- **CI do PR #2** (commit `f12ae26`, runs `48298175662` e `48298175792`), tudo verde:
+  - backend (`qualidade`): verde;
+  - `imagem`: o contentor arranca com as settings de produção, e `/static/admin/css/base.css` e `/gestao/login/` respondem 200, com «Voltar ao site»;
+  - frontend (`qualidade` e `build-e2e`): orçamento de JS com 149,2 KB no total e 18,6 KB próprios; 75 e2e a passar e 39 saltados em Linux; as asserções do Lighthouse nas 3 páginas (9 runs) passam;
+  - o preview da Vercel passa, já com a validação do ambiente activa.
 
 ### 8.4 Incidentes da configuração (registados pelo Diano)
 1. **Aspas no Docker Command do Render.**
