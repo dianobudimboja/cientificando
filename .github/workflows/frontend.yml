@@ -21,7 +21,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22  # igual a engines.node (package.json) e à Vercel
@@ -64,7 +64,7 @@ jobs:
       # Envio real do contacto ponta-a-ponta (o backend de dev ignora o Turnstile sem segredo).
       E2E_CONTACTO: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"

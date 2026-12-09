@@ -45,7 +45,7 @@ jobs:
       DATABASE_URL: postgres://cientificando:cientificando@localhost:5432/cientificando
       DJANGO_SETTINGS_MODULE: config.settings.test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
@@ -115,7 +115,7 @@ jobs:
       CLOUDINARY_URL: cloudinary://chave:segredo@nuvem
       EMAIL_URL: consolemail://
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: docker build (contexto = raiz do repositório)
         run: docker build -f backend/Dockerfile -t cientificando-api:ci .
       - name: Imagem sem ficheiros .env
